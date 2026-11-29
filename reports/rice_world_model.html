@@ -506,12 +506,40 @@
     .honesty-strip {
       background: var(--sand);
       border: 1px solid var(--line);
-      border-left: 3px solid var(--teal);
-      border-radius: 0 6px 6px 0;
+      border-radius: 6px;
       padding: 10px 14px;
       font-size: 13px;
       margin-bottom: 12px;
     }
+    .suite-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--sand);
+      padding: 3px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      gap: 3px;
+    }
+    .suite-step {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .suite-step:visited { color: var(--ink); }
+    .suite-step:hover { background: var(--paper); }
+    .suite-step.active {
+      background: var(--teal);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .suite-step.active:visited { color: #ffffff; }
 
     /* Built-in Accessible CORUM Side-Sheet */
     #corum-scrim {
@@ -558,7 +586,7 @@
       nav.subnav { padding: 6px 14px; }
       main.desk-wrap { padding: 14px 14px 40px; }
       .lead-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      button.ctrl-btn, .nav-link-btn, .jump-pill { min-height: 40px; }
+      button.ctrl-btn, .nav-link-btn, .jump-pill, .suite-step { min-height: 44px; }
       aside#corum-sheet, aside#corum-sheet.wide { width: 100vw; border-left: none; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -569,28 +597,27 @@
 <body>
   <header class="topbar">
     <div class="brand-group">
-      <span class="wordmark">Global Rice World Model · Geopolitical, Weather &amp; Value-Chain Atlas</span>
-      <div class="status-chips">
-        <span class="chip chip-fresh">FRESH · 2026-11-20</span>
-        <span class="chip chip-info">538.4M MT Output · 57.8M MT Traded (10.7%)</span>
-        <span class="chip chip-warn">NINO34 +3.25°C · El Nino Alert</span>
-      </div>
-      <span class="advisory-note">advisory only · nothing sized</span>
+      <span class="wordmark">CORUM · Global Rice Ecosystem</span>
+      <span class="chip chip-fresh">Updated Nov 20, 2026</span>
+      <span class="chip chip-info">90% Eaten Locally · 10.7% Traded</span>
     </div>
+    <nav class="suite-switcher" aria-label="Rice ecosystem chapters">
+      <a href="rice_world_model.html" class="suite-step active" aria-current="page">① World Map &amp; Supply Chain</a>
+      <a href="rice_network.html" class="suite-step">② What Moves Prices &amp; 14 US Stocks</a>
+      <a href="rice_ecosystem_deep_research_report.html" data-panel="Global &amp; Vietnam Rice Supply Chain · Full Report" data-panel-wide="1" class="suite-step">③ Full Written Report</a>
+    </nav>
     <div class="top-links">
-      ← Commodities Outlook
+      ← Commodities
       <a id="lnk-corum" href="../index.html" target="_top" class="nav-link-btn">← CORUM Board</a>
-      <a href="rice_network.html" class="nav-link-btn">PANG Causal Graph &amp; Quorum Desk</a>
-      <a href="rice_ecosystem_deep_research_report.html" data-panel="Global &amp; Vietnam Rice Supply Chain · Institutional Report" data-panel-wide="1" class="nav-link-btn primary">Full Institutional Report</a>
     </div>
   </header>
 
   <nav class="subnav" aria-label="Atlas sections">
-    <a href="#atlas" class="jump-pill active">1 · World Map &amp; Regime Simulator</a>
-    <a href="#consumption" class="jump-pill">2 · Production, Consumption &amp; Imports</a>
-    <a href="#prices" class="jump-pill">3 · 24-Year Price Fluctuations &amp; Seasonality</a>
-    <a href="#value-chain" class="jump-pill">4 · 55.1% Mass-Balance &amp; Value Chain</a>
-    <a href="#worldmodel" class="jump-pill">5 · 3-Round Sovereign Actor Model</a>
+    <a href="#atlas" class="jump-pill active">1 · Global Map &amp; Scenarios</a>
+    <a href="#consumption" class="jump-pill">2 · Who Grows, Eats &amp; Imports Rice</a>
+    <a href="#prices" class="jump-pill">3 · 24 Years of Boom &amp; Bust Prices</a>
+    <a href="#value-chain" class="jump-pill">4 · Farm-to-Shelf Profit Chain</a>
+    <a href="#worldmodel" class="jump-pill">5 · Government Game-Theory Model</a>
   </nav>
 
   <main class="desk-wrap" id="desk-main">
@@ -600,8 +627,11 @@
     <!-- SECTION 1: INTERACTIVE WORLD MAP & SCENARIO REGIME SIMULATOR -->
     <section id="atlas" class="desk-section">
       <div class="sec-head">
-        <h1>1 · How Rice Is Grown, Moved, Choked &amp; Consumed Across the World</h1>
-        <span class="sec-meta">176 Natural Earth countries · 14 trade corridors · 9 chokepoints · 18 listed company hubs</span>
+        <h1>1 · Global Map: Where Rice Is Grown, Shipped &amp; Choked by Weather or Bans</h1>
+        <span class="sec-meta">176 countries · 14 shipping corridors · 9 chokepoints · 18 listed companies</span>
+      </div>
+      <div class="honesty-strip">
+        <strong>How to use this map:</strong> Pick a scenario on the right (such as <em>India Re-Imposes Ban</em> or <em>Severe El Niño</em>) to watch shipping lanes thicken or choke, see export prices react, and click any highlighted country or company pin to inspect its role. Then open <a href="rice_network.html"><strong>② What Moves Prices &amp; 14 US Stocks ›</strong></a> to see how this translates into stock valuations.
       </div>
 
       <div class="atlas-grid">
@@ -1396,5 +1426,5 @@
     renderValueChain();
     renderWorldModelSection();
   </script>
-<div id='corum-public-bar' style='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;gap:14px;align-items:center;padding:7px 14px;background:#15172e;color:#f3f4fb;font:14px/1.35 system-ui,sans-serif'><span style='flex:1'>CORUM research snapshot, 26 Nov 2026. Research notes produced with AI assistance. Not investment advice. May be wrong or out of date.</span><a href='../reports.html' style='color:#9db4ff'>All reports</a><button type='button' aria-label='Hide this notice' onclick='this.parentNode.remove()' style='background:none;border:1px solid #656b87;color:inherit;border-radius:4px;padding:2px 9px;cursor:pointer'>Hide</button></div><script>if(window.top!==window.self){var b=document.getElementById('corum-public-bar');if(b)b.remove()}</script><script>(function(){var ok=["ai_for_engineers_network.html", "ai_legal_ecosystem_deep_research_report.html", "ai_legal_network.html", "ai_security_cyber_network.html", "ai_security_cybersecurity_ecosystem_deep_research_report.html", "ai_startup_landscape_network.html", "ai_startup_landscape_three_circles_oct2026_report.html", "cell_and_gene_network.html", "cell_and_gene_therapies_ecosystem_deep_research_report.html", "corum_ai_for_engineers_deep_dive_report_oct2026.html", "corum_external_overview_and_economic_trends_oct2026.html", "corum_physical_ai_and_robotics_deep_dive_report_nov2026.html", "corum_sector_board_behavior_and_drivers_deep_report.html", "cyrx_cryoport_cgt_cold_chain_monopoly_deep_research_report.html", "defense_ecosystem_network.html", "energy_utilities_grid_ecosystem_deep_research_report.html", "energy_utilities_network.html", "financials_ecosystem_network.html", "financials_private_credit_insurance_ecosystem_deep_research_report.html", "fintech_crypto_blockchain_ecosystem_deep_research_report.html", "fintech_crypto_network.html", "industrials_comms_consumer_reits_ecosystem_deep_research_report.html", "longevity_biotech_ecosystem_deep_research_report.html", "materials_critical_minerals_ecosystem_deep_research_report.html", "materials_ecosystem_network.html", "memory_datacenter_cloud_network.html", "memory_dram_hbm_hyperscaler_cloud_ecosystem_deep_research_report.html", "mxct_maxcyte_electroporation_spl_royalty_engine_deep_research_report.html", "neurodegenerative_diseases_ecosystem_deep_research_report.html", "neurodegenerative_diseases_network.html", "neurodegenerative_network.html", "parkinsons_disease_network.html", "quantum_ecosystem_deep_research_report.html", "quantum_ecosystem_network.html", "real_economy_network.html", "rice_ecosystem_deep_research_report.html", "rice_network.html", "rice_world_model.html", "sector_agents_scenario_analysis.html", "space_ecosystem_deep_research_report.html", "space_ecosystem_network.html", "state_of_global_photonics_manufacturing_and_vietnam_strategy_2026.html", "thermal_acoustic_sensing_ecosystem_deep_research_report.html", "thermal_acoustic_sensing_network.html", "us_government_power_company_network.html", "us_government_secretaries_undersecretaries_congress_company_graph_report.html", "us_healthcare_system_ecosystem_deep_research_report.html", "us_healthcare_system_network.html"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^(https?:|mailto:|#)/i.test(h))return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;var p=u.pathname.split('/').pop().toLowerCase();if(/\.(html|md)$/.test(p)||p===''){if(/\/reports\//.test(u.pathname)&&ok.indexOf(p)<0){e.preventDefault();a.title='Not published'}}},true)})();</script></body>
+<div id='corum-public-bar' style='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;gap:14px;align-items:center;padding:7px 14px;background:#15172e;color:#f3f4fb;font:14px/1.35 system-ui,sans-serif'><span style='flex:1'>CORUM research snapshot, 29 Nov 2026. Research notes produced with AI assistance. Not investment advice. May be wrong or out of date.</span><a href='../reports.html' style='color:#9db4ff'>All reports</a><button type='button' aria-label='Hide this notice' onclick='this.parentNode.remove()' style='background:none;border:1px solid #656b87;color:inherit;border-radius:4px;padding:2px 9px;cursor:pointer'>Hide</button></div><script>if(window.top!==window.self){var b=document.getElementById('corum-public-bar');if(b)b.remove()}</script><script>(function(){var ok=["ai_for_engineers_network.html", "ai_legal_ecosystem_deep_research_report.html", "ai_legal_network.html", "ai_security_cyber_network.html", "ai_security_cybersecurity_ecosystem_deep_research_report.html", "ai_startup_landscape_network.html", "ai_startup_landscape_three_circles_oct2026_report.html", "cell_and_gene_network.html", "cell_and_gene_therapies_ecosystem_deep_research_report.html", "corum_ai_for_engineers_deep_dive_report_oct2026.html", "corum_external_overview_and_economic_trends_oct2026.html", "corum_physical_ai_and_robotics_deep_dive_report_nov2026.html", "corum_sector_board_behavior_and_drivers_deep_report.html", "cyrx_cryoport_cgt_cold_chain_monopoly_deep_research_report.html", "defense_ecosystem_network.html", "energy_utilities_grid_ecosystem_deep_research_report.html", "energy_utilities_network.html", "financials_ecosystem_network.html", "financials_private_credit_insurance_ecosystem_deep_research_report.html", "fintech_crypto_blockchain_ecosystem_deep_research_report.html", "fintech_crypto_network.html", "industrials_comms_consumer_reits_ecosystem_deep_research_report.html", "longevity_biotech_ecosystem_deep_research_report.html", "materials_critical_minerals_ecosystem_deep_research_report.html", "materials_ecosystem_network.html", "memory_datacenter_cloud_network.html", "memory_dram_hbm_hyperscaler_cloud_ecosystem_deep_research_report.html", "mxct_maxcyte_electroporation_spl_royalty_engine_deep_research_report.html", "neurodegenerative_diseases_ecosystem_deep_research_report.html", "neurodegenerative_diseases_network.html", "neurodegenerative_network.html", "parkinsons_disease_network.html", "quantum_ecosystem_deep_research_report.html", "quantum_ecosystem_network.html", "real_economy_network.html", "rice_ecosystem_deep_research_report.html", "rice_network.html", "rice_world_model.html", "sector_agents_scenario_analysis.html", "space_ecosystem_deep_research_report.html", "space_ecosystem_network.html", "state_of_global_photonics_manufacturing_and_vietnam_strategy_2026.html", "thermal_acoustic_sensing_ecosystem_deep_research_report.html", "thermal_acoustic_sensing_network.html", "us_government_power_company_network.html", "us_government_secretaries_undersecretaries_congress_company_graph_report.html", "us_healthcare_system_ecosystem_deep_research_report.html", "us_healthcare_system_network.html"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^(https?:|mailto:|#)/i.test(h))return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;var p=u.pathname.split('/').pop().toLowerCase();if(/\.(html|md)$/.test(p)||p===''){if(/\/reports\//.test(u.pathname)&&ok.indexOf(p)<0){e.preventDefault();a.title='Not published'}}},true)})();</script></body>
 </html>

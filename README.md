@@ -1,6 +1,6 @@
 # CORUM public board
 
-A snapshot of the CORUM influence map and research library, taken on 19 Nov 2026.
+A snapshot of the CORUM influence map and research library, taken on 1 Dec 2026.
 
 - `index.html`: pick a macro shock and see which industries it reaches.
 - `map.html`: every driver, industry and link, with the reason and the evidence grade for each link.

@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CORUM Institutional Deep-Dive Report: AI for Engineers &amp; Megaproject Operating Systems (November 2026 Edition) · CORUM Research</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      --ground: #faf8f3;
+      --paper: #fdfcf9;
+      --line: #e4ded3;
+      --line-soft: #efe9df;
+      --sand: #f1ece2;
+      --ink: #16191d;
+      --muted: #5f656c;
+      --teal: #1d4e5f;
+      --gold: #8a6d1f;
+      --gold-ink: #735a14;
+      --green: #14614a;
+      --red: #9c2f22;
+      --green-bg: #e1efe8;
+      --red-bg: #f6e3df;
+      --amber-bg: #fbf3e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--teal);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all .15s ease;
+    }
+    .back-btn:hover {
+      border-color: var(--teal);
+      background: var(--sand);
+    }
+    .badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #fff;
+    }
+    .stats {
+      margin-left: auto;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .action-btn {
+      font: inherit;
+      font-size: 12px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .action-btn:hover { border-color: var(--teal); }
+    .content-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+    .article-header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font-family: Newsreader, Georgia, serif;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 12px 0 16px;
+      color: var(--ink);
+    }
+    h2 {
+      font-family: Newsreader, Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+      margin: 36px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--ink);
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 24px 0 10px;
+      color: var(--ink);
+    }
+    h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 18px 0 8px;
+    }
+    p, ul, ol {
+      margin: 0 0 16px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    a {
+      color: var(--teal);
+      text-underline-offset: 3px;
+    }
+    a.ticker-chip {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 6px;
+      margin: 0 2px;
+      background: #eef4f6;
+      border: 1px solid #c8d9df;
+      border-radius: 4px;
+      color: var(--teal);
+      text-decoration: none;
+    }
+    a.ticker-chip:hover {
+      background: var(--teal);
+      color: #fff;
+    }
+    .tablewrap {
+      overflow-x: auto;
+      margin: 20px 0 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: var(--sand);
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover td {
+      background: #fbf9f5;
+    }
+    code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      background: var(--sand);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: #f4eee2;
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+    }
+    blockquote {
+      margin: 18px 0;
+      padding: 12px 18px;
+      background: var(--amber-bg);
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+      font-size: 13.5px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 32px 0;
+    }
+    .article-body img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 20px auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 6px;
+    }
+    @media (max-width: 768px) {
+      .content-wrap { padding: 20px 16px 60px; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 20px; }
+      .topbar { padding: 8px 14px; }
+      .stats { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="../index.html" target="_top" class="back-btn">← Back to CORUM Reports</a>
+    <span class="badge">AI for Engineers &amp; Megaproject OS</span>
+    <span class="stats">78 min read · 17,172 words · November 2026</span>
+    
+    <a href="ai_startup_systema_site.html" target="_blank" class="action-btn" style="background:#fdf2f8; color:#be185d; border-color:#f9a8d4; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:4px;">🌿 Systema AI Startup Portal ↗</a>
+    <a href="ai_for_engineers_network.html" target="_blank" class="action-btn" style="background:#ccfbf1; color:#0f766e; border-color:#5eead4; text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:4px;">⚙️ View 152-Co Engineering AI Graph ☊</a>
+    <a href="AI_Startup_Landscape_Three_Circles.xlsx" download class="action-btn" style="background:#fef3c7; color:#92400e; border-color:#fcd34d; text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:4px;">📊 Download Excel Workbook ⬇</a>
+            
+    <button onclick="window.print()" class="action-btn">Print / PDF</button>
+  </div>
+  <main class="content-wrap">
+    <article class="article-body">
+      <pre style='white-space:pre-wrap;font-family:inherit'># CORUM Institutional Deep-Dive Report: AI for Engineers &amp; Megaproject Operating Systems (November 2026 Edition)
+
+**Physical, Nuclear, Chemical, Mechanical, Aerospace, Electrical/Silicon EDA &amp; The 4-Layer &quot;Engineering Project Brain&quot;**  
+**Date:** November 21, 2026 | **Coverage Universe:** `152` Engineering AI Companies (`$50.55B` Total Capital Raised · `$253.89B` Combined Valuation · `41` Unicorns)  
+**Master Database Synchronized:** `923` Total AI Companies (`$832.82B` Raised · `$5.72T` Combined Valuation · `286` Unicorns · `60` Decacorns)  
+**Interactive Graph Terminal:** `ai_for_engineers_network.html` | **Master Excel Workbook:** `AI_Startup_Landscape_Three_Circles.xlsx` (`AI for Engineers` Tab)
+
+---
+
+## November 2026 Deep-Tech &amp; Engineering AI Watershed (`SC26`, `DOE Genesis Mission Phase II`, Nuclear Criticality &amp; `$50.55B` Capital Expansion)
+
+Between October 22 and November 21, 2026, our standalone **AI for Engineers &amp; Megaproject Operating Systems** universe expanded from `122` to **`152` specialized companies**, surging from `$37.21B` to **`$50.55 billion` (`$50,552.4M`) in cumulative capital raised** and from `$191.53B` to **`$253.89 billion` in combined valuation** (including **`41` unicorns** valued at `&gt;=$1.0B`, up from `27`). Seven high-impact developments drove this November 2026 expansion:
+
+1. **Federal `DOE Genesis Mission Phase II` &amp; Hyperscaler Nuclear Execution (Oct–Nov 2026):**
+   - **DOE Genesis Mission Phase II** selected **`Commonwealth Fusion Systems ($6.50B)`** alongside **NVIDIA**, **Google DeepMind (`TORAX`)**, and U.S. National Labs to construct an end-to-end **AI Digital Twin of the `SPARC` tokamak** (now `~80%` physically complete in Devens, MA ahead of Google&#x27;s `200 MW` `ARC` PPA).
+   - **Meta $\rightarrow$ `Oklo ($3.80B)` &amp; `Centrus` HALEU Escrow Release (Nov 2, 2026):** Meta&#x27;s nuclear data-center deployment funds were released from escrow to `Centrus Energy` for HALEU fuel fabrication while `Oklo` won `$6.8M` under DOE `FORGE`.
+   - **`Helion Energy ($15.80B)` `$175M` CHIPS Act LOI:** Signed up to `$175M` with the U.S. Dept. of Commerce for domestic pulsed-power fusion semiconductors ahead of its 2028 Microsoft PPA.
+   - **`Antares Nuclear ($2.05B, YC F24)` Achieves Historic `Mark-0` Criticality:** Reached initial nuclear criticality at Idaho National Laboratory—the first privately built U.S. non-light-water reactor criticality in 40+ years—alongside **`Valar Atomics ($6.00B, $1B Series B)`**, **`TerraPower ($7.50B)`**, **`Pacific Fusion ($3.20B, Nov DOE INFUSE awards)`**, **`Radiant ($1.80B, $750M US Army Janus)`**, **`Kairos Power ($1.50B, $100M Samsung C&amp;T)`**, and **`General Matter ($1.20B, $900M DOE HALEU)`**.
+2. **`SC26` Supercomputing Conference (Chicago — Nov 15–20, 2026):**
+   - **NVIDIA Direct Equity Investment in `Point2 Technology` (Nov 9, 2026):** Targeting copper DAC reach limits across multi-rack `Rubin NVL8 + Vera` superclusters via `e-Tube` ultra-low-power RF dielectric waveguides, alongside **`Fractile ($7.00B)`** in-memory inference silicon and Marvell&#x27;s **`$3.50B` acquisition of `Celestial AI`**.
+   - **`Luminary Cloud ($500M)` Inaugural *Physics AI DevDay* (Nov 17, 2026):** Released pre-trained **`SHIFT-SUV`** and **`SHIFT-Truck`** transient aerodynamic DES foundation models on NVIDIA `PhysicsNeMo (DoMINO)`.
+   - **`Cerebras` Nuclear Multiphysics Benchmarks:** Demonstrated wafer-scale `CS-3` speedups on macroscopic nuclear cross-section lookup kernels.
+3. **Megaproject EPC OS Mega-Rounds &amp; Strategic M&amp;A:**
+   - **`Bedrock Robotics`** closed a blockbuster **`$600M` Series C (Oct 26, 2026) at a `$4.10B` valuation** (up from `$1.75B`), scaling autonomous heavy excavation fleets for gigawatt AI data centers.
+   - **`Trimble` acquired `Document Crunch`** to embed EPC contract/spec compliance AI across Trimble&#x27;s global construction cloud; **`Istari Digital`** won a **`$50M` DoD `MEAT` OTA**; **`Sedaro`** won a **`$45M` SpaceWERX STRATFI**; and **`Gecko Robotics ($1.25B)`** scaled ultrasonic digital twins across U.S. Navy shipyards and nuclear plants.
+4. **Closed-Loop Data-Center Cooling, Self-Driving Metallurgy &amp; Digital Metal Foundries:**
+   - Added **`Lila Sciences ($1.3B+, in $10.5B talks)`**, **`Phaidra ($642M)`** (ex-DeepMind RL agents cutting NVIDIA data-center liquid-cooling energy by `20%–30%`), **`Orbital Industries`** (rebranded from `Orbital Materials` at `$1.20B` to ship PFAS-free AI-designed liquid cooling fluids), **`Radical AI ($55M RTX/NVIDIA/Khosla Seed)`**, **`VulcanForms ($1.10B)`**, **`Freeform ($420M Skyfall)`**, **`ChipStack` (acquired by `Cadence`)**, and **`YC F26`** engineering cohort breakouts (**`twentyfour26`**, **`ByteAsk`**, **`Simantic`**).
+
+---
+
+
+### Quantitative Summary of the `152`-Company Engineering AI Universe (November 21, 2026)
+
+| Engineering AI Discipline / Architectural Layer | Companies | Total Raised ($M) | Total Raised ($B) | Combined Valuation ($B) | Flagship Category Leaders &amp; Recent M&amp;A Exits |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **1. Engineering Project Brain / Megaproject OS (4 Layers)** | **40** | `$3,619.9M` | **`$3.62B`** | **`$17.47B`** | `Bedrock Robotics ($4.10B)`, `Cognite ($3.10B Acq. Schneider)`, `Tulip ($1.30B)`, `Gecko Robotics ($1.25B)`, `Nominal ($1.00B)`, `Buildots ($1.00B)`, `Flow Engineering ($750M)`, `Document Crunch (Acq. Trimble)`, `Istari ($250M)`, `Sedaro ($180M)` |
+| **2. Nuclear Fission, SMR &amp; Fusion Engineering** | **22** | `$15,807.0M` | **`$15.81B`** | **`$55.04B`** | `Helion Energy ($15.80B)`, `TerraPower ($7.50B)`, `Commonwealth Fusion ($6.50B, DOE Genesis II)`, `Valar Atomics ($6.00B)`, `Oklo ($3.80B NYSE)`, `Pacific Fusion ($3.20B)`, `Proxima Fusion ($2.70B)`, `Antares Nuclear ($2.05B Criticality)`, `Radiant ($1.80B)`, `Kairos Power ($1.50B)` |
+| **3. Chemical, Process, Cooling &amp; Materials Engineering** | **26** | `$3,884.5M` | **`$3.88B`** | **`$25.38B`** | `Discovery Loop ($10.0B / $50B talks)`, `SandboxAQ ($5.75B)`, `CuspAI ($2.60B)`, `Lila Sciences ($1.30B+)`, `Periodic Labs ($1.30B)`, `Orbital Industries ($1.20B)`, `Phaidra ($642M RL Cooling)`, `Chemify ($500M)`, `Matlantis ($400M)`, `Radical AI ($250M)` |
+| **4. Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg** | **29** | `$5,452.8M` | **`$5.45B`** | **`$18.48B`** | `Hadrian ($8.00B)`, `PhysicsX ($2.40B)`, `Divergent ($2.30B)`, `VulcanForms ($1.10B)`, `Neural Concept ($600M)`, `nTop ($600M)`, `Machina Labs ($550M)`, `Luminary Cloud ($500M SC26)`, `Senra Systems ($493M)`, `Freeform ($420M Skyfall)` |
+| **5. Electrical, Analog IC, PCB &amp; Silicon EDA** | **35** | `$21,788.2M` | **`$21.79B`** | **`$137.52B`** | `Cerebras ($56.0B IPO)`, `Etched ($21.0B)`, `SambaNova ($11.0B)`, `Fractile ($7.00B)`, `Tenstorrent ($6.20B)`, `Positron ($5.00B)`, `Ricursive ($4.00B)`, `Celestial AI ($3.50B Acq. Marvell)`, `ChipAgents ($650M)`, `Point2 Tech (NVIDIA)`, `ChipStack (Acq. Cadence)` |
+| **TOTAL ENGINEERING AI UNIVERSE** | **152** | **`$50,550.0M`** | **`$50.55B`** | **`$253.89B`** | **`41` Unicorns · Synchronized in `AI_Startup_Landscape_Three_Circles.xlsx` (`AI for Engineers` Tab) &amp; `ai_for_engineers_network.html`** |
+
+---
+
+## Interactive Graph Topology: AI for Engineers &amp; Megaproject Operating Systems (`152` Companies · Nov 2026)
+
+![AI for Engineers &amp; Megaproject Operating Systems Interactive Graph Topology](screenshots/corum_eng_graph_topology.png)
+
+---
+## Part I: Does Anyone Build the &quot;Brain&quot; or &quot;OS&quot; to Run Large-Scale Engineering Projects? (Deep Dive into the 4-Layer Stack)
+
+A central question for institutional investors and industrial CTOs is: ***&quot;Who is building the overarching &#x27;Brain&#x27; or &#x27;Operating System (OS)&#x27; to run complex, large-scale engineering programs and multi-billion-dollar megaprojects?&quot;***
+
+In legacy industrial enterprises, there is no unified &quot;Project Brain.&quot; Instead, engineering programs suffer from catastrophic fragmentation across four disconnected silos:
+1. **The Systems Engineering &amp; Requirements Silo:** Systems engineers write 10,000-page specifications in `IBM Engineering Requirements Management DOORS` or draw static block diagrams in `Dassault Cameo Systems Modeler (SysML)`. When a propulsion engineer changes a turbopump mass in `Siemens NX` or `Creo`, the requirement in `DOORS` does not automatically update or trigger a re-simulation in `Ansys Fluent`.
+2. **The Design-to-Factory Chasm (`eBOM` $
+ightarrow$ `mBOM`):** Once 3D CAD is finalized, manufacturing engineers spend months manually taking 2D screenshots of CAD assemblies and pasting them into Microsoft Word or PowerPoint to create shop-floor work instructions, while tracking serialized parts in 1990s `SAP` or `Oracle` ERP modules.
+3. **The Megaproject Schedule &amp; Field Execution Blindspot:** On `$1	ext{B}$–$20	ext{B}$` EPC capital projects (gigawatt AI data centers, semiconductor fabs, LNG terminals, nuclear SMRs), master schedules live in `Oracle Primavera P6` with `50,000+` deterministic activity rows that become obsolete the moment field work begins, while superintendents drown in `50,000+` unstructured PDF blueprints, RFIs, and subcontractor change orders.
+4. **The Process &amp; Brownfield EPC Data Swamp:** In chemical, refinery, and offshore energy engineering, Piping &amp; Instrumentation Diagrams (`P&amp;IDs`) are locked in static 2D PDFs or legacy `Intergraph SmartPlant` repositories that cannot talk to 3D plant models (`AVEVA E3D`) or real-time sensor historians (`OSIsoft PI`).
+
+Our research identifies **`37` companies (`$2.59B` raised, `$13.53B` combined valuation)** building the **4-Layer Engineering Project Brain / Operating System** that replaces these four silos with an executable, closed-loop digital thread.
+
+```mermaid
+flowchart TD
+    subgraph L1[&quot;LAYER 1: Systems Engineering (MBSE), Digital Thread &amp; Hardware Test OS ($2.75B Val)&quot;]
+        A1[&quot;Flow Engineering ($750M) &amp; Dalus (YC W25)&lt;br/&gt;Live Parameterized Requirements &amp; SysML Graph&quot;]
+        A2[&quot;Istari Digital ($250M, Eric Schmidt)&lt;br/&gt;Decentralized Cross-Vendor CAD/FEA/SysML Orchestrator&quot;]
+        A3[&quot;CoLab Software ($500M) &amp; Saphira AI (YC S24)&lt;br/&gt;DesignEx 3D CAD Review &amp; Automated DO-178C/ISO-26262 Safety&quot;]
+        A4[&quot;Nominal ($1.0B) &amp; Epsilon3 ($110M, YC S21)&lt;br/&gt;Hardware-in-the-Loop Telemetry &amp; Mission Test Procedures OS&quot;]
+        A1 --&gt; A2 --&gt; A3 --&gt; A4
+    end
+
+    subgraph L2[&quot;LAYER 2: Autonomous Factory, MES &amp; Assembly Execution OS ($2.22B Val)&quot;]
+        B1[&quot;Dirac / BuildOS ($250M, Founders Fund)&lt;br/&gt;Physics-Aware 3D CAD-to-Work-Instruction Compiler&quot;]
+        B2[&quot;First Resonance / ION ($160M) &amp; Tulip Interfaces ($1.30B)&lt;br/&gt;Aerospace/Nuclear Part Genealogy &amp; Composable Frontline MES&quot;]
+        B3[&quot;Fulcrum Pro ($180M), Pico MES ($90M) &amp; CarbonSix ($220M)&lt;br/&gt;AI-Native Shop-Floor Scheduling &amp; Tactile Assembly VLA&quot;]
+        B1 --&gt; B2 --&gt; B3
+    end
+
+    subgraph L3[&quot;LAYER 3: Megaproject Schedule, Risk &amp; Construction EPC Brain ($4.34B Val)&quot;]
+        C1[&quot;nPlan ($240M), ALICE Technologies ($280M) &amp; Foresight ($120M)&lt;br/&gt;Deep GNN Schedule Risk &amp; Generative 4D Sequence Simulation (750k+ P6 Schedules)&quot;]
+        C2[&quot;Trunk Tools ($380M), Document Crunch (Acquired by Trimble) &amp; PermitFlow ($250M)&lt;br/&gt;Unstructured Blueprint/Submittal/RFI Graph &amp; Municipal Permitting AI&quot;]
+        C3[&quot;Buildots ($1.0B) &amp; Bedrock Robotics ($4.10B, $600M Oct-2026 Series C)&lt;br/&gt;360° CV Progress vs. 4D BIM &amp; Autonomous Heavy Civil Excavation&quot;]
+        C1 --&gt; C2 --&gt; C3
+    end
+
+    subgraph L4[&quot;LAYER 4: Process/Energy EPC, FEED, P&amp;ID &amp; Technical Drawing Brain ($4.22B Val)&quot;]
+        D1[&quot;Unlimited Industries / Forge ($60M), Torus (YC S26) &amp; Operon (YC S26)&lt;br/&gt;Generative Front-End Engineering Design (FEED) &amp; P&amp;ID Validation&quot;]
+        D2[&quot;Werk24 ($25M) &amp; Outerport (YC S24)&lt;br/&gt;Vision-Language Extraction of 2D GD&amp;T Drawings &amp; Spec Sheets into BOMs&quot;]
+        D3[&quot;Cognite ($3.10B Acq. Schneider/AVEVA), Aize ($450M) &amp; Kognitwin ($400M)&lt;br/&gt;Industrial Knowledge Graph Unifying P&amp;IDs, 3D CAD, SAP &amp; OSIsoft PI&quot;]
+        D1 --&gt; D2 --&gt; D3
+    end
+
+    L1 ==&gt;|&quot;Verified eBOM &amp; Digital Thread&quot;| L2
+    L1 ==&gt;|&quot;System Architecture &amp; Safety Specs&quot;| L4
+    L2 ==&gt;|&quot;Prefabricated Modules &amp; Equipment&quot;| L3
+    L4 ==&gt;|&quot;Executable FEED &amp; P&amp;ID Graph&quot;| L3
+```
+
+### 1.1 Layer 1: Systems Engineering (MBSE), Executable Digital Thread &amp; Hardware Test OS (`8` Companies · `$2.75B` Valuation)
+
+Layer 1 acts as the **Mission &amp; Program Architecture Brain** for complex aerospace, defense, space, automotive, and nuclear SMR programs:
+- **`Istari Digital` (`$250M` Val · `$55M` Raised · Founded by Dr. Will Roper, ex-USAF Acquisition Chief · Backed by Eric Schmidt, First Round):** While serving as Assistant Secretary of the Air Force for Acquisition, Dr. Will Roper pioneered digital engineering for the Next Generation Air Dominance (`NGAD`) fighter and `B-21 Raider`. He founded `Istari Digital` to solve the core failure of defense and aerospace programs: CAD (`Dassault CATIA`), FEA (`Ansys`), systems architecture (`Cameo SysML`), and avionics live in incompatible proprietary vaults. `Istari` deploys zero-trust, decentralized **&quot;Digital Engineering Bots&quot;** that securely extract parameters from each vendor tool, build a cryptographically verifiable **Digital Thread Graph**, and autonomously execute multi-disciplinary design, airworthiness certification (`Fly-by-Wire` digital twin certification with Joby Aviation and Lockheed Martin), and trade-space exploration without human copy-pasting.
+- **`Flow Engineering` (`$750M` Val · `$118M` Raised · London · Backed by Sequoia Capital, Backed VC):** Founded by Pari Singh and Nabihir Ibrahim, `Flow Engineering` replaces `IBM DOORS` and spreadsheets with a live **Parameterized Requirements &amp; Systems Graph**. Used by fusion reactor builders (`Renaissance Fusion`), electric aviation (`Vertical Aerospace`), and space launch programs, every requirement in `Flow` is a live mathematical parameter (`mass_budget &lt;= 420 kg`, `thermal_flux &lt; 12 MW/m^2`). When a mechanical or thermal engineer updates a sub-assembly model, `Flow`&#x27;s AI propagation engine immediately traverses the dependency graph, flags any violated downstream margin across 100,000+ requirements, and drafts the engineering change notice.
+- **`Nominal` (`$1.00B` Val · `$182.5M` Raised · LA/NYC · Backed by Founders Fund, Sequoia, Lux Capital, General Catalyst):** Once a hardware system moves from digital architecture to physical prototypes, `Nominal` serves as the **Hardware Test &amp; Telemetry Operating System**. `Nominal Core` and `Nominal Connect` ingest multi-terabyte high-frequency time-series data from rocket engine hot-fires, hypersonic wind tunnels, autonomous aircraft flight tests, and nuclear SMR thermal-hydraulic loops, running automated Python/Rust validation rules and AI anomaly detection in real time to make instant go/no-go mission decisions.
+- **`Epsilon3` (`$110M` Val · `$35M` Raised · YC S21 · Founded by Laura Crabtree, ex-SpaceX Crew Dragon Launch Chief · Backed by Lux Capital):** Complementing `Nominal`&#x27;s telemetry stack, `Epsilon3` is the **Procedural Execution OS** for complex hardware assembly, integration, and test (`AI&amp;T`) and live mission operations. Deployed across `Rocket Lab`, `Northrop Grumman`, `Blue Origin`, and advanced nuclear SMR developers, `Epsilon3` synchronizes thousands of multi-engineer test steps, valve states, command telemetries, and red-line abort limits into a single live operational brain.
+- **`CoLab Software` (`$500M` Val · `$109M` Raised · YC S19 · Backed by Insight Partners, Kleiner Perkins):** Acts as the **Institutional Engineering Memory &amp; Design Review Brain**. Its `DesignEx` platform hooks directly into enterprise PDM/PLM systems (`Windchill`, `Teamcenter`), inspects 3D CAD models (`SOLIDWORKS`, `NX`, `Creo`) against historical manufacturing defects, warranty claims, and supplier rules, and flags Design-for-Manufacturing (`DfM`) and cost-reduction opportunities before tooling is cut—delivering `2x` faster design cycles for `Ford`, `GE Vernova`, `Johnson Controls`, and `Komatsu`.
+- **`Dalus` (`$22M` Val · YC W25) &amp; `Saphira AI` (`$22M` Val · YC S24):** Two breakout Y Combinator startups modernizing MBSE and safety compliance. `Dalus` builds an AI-native `SysML v2` systems architecture workspace (`Dalus Forge`) that simulates mission failure modes for aerospace and defense contractors, while `Saphira AI` automates `ISO 26262` (automotive functional safety), `DO-178C` (airborne software/hardware), and `MIL-STD-882E` hazard trace matrices directly from requirements and test logs.
+
+| Company | Founded / HQ | Stage | Total Raised | Oct 2026 Valuation | Lead &amp; Key Investors | Core &quot;Brain / OS&quot; Architecture &amp; Deployments |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| **`Nominal`** | 2022 · LA / NYC | Series B-2 | `$182.5M` | **`$1.00B`** | Founders Fund, Sequoia, Lux, General Catalyst | Real-time hardware test telemetry, HIL &amp; mission validation OS for defense, space &amp; nuclear |
+| **`Flow Engineering`** | 2020 · London | Series B | `$118.0M` | **`$750M`** | Sequoia Capital, Backed VC, Episode 1 | Live parameterized requirements &amp; MBSE dependency graph replacing `IBM DOORS` |
+| **`CoLab Software`** | 2017 · St. John&#x27;s | Series C | `$109.0M` | **`$500M`** | Insight Partners, Kleiner Perkins, YC (S19) | `DesignEx` 3D CAD design review &amp; institutional engineering lessons-learned brain |
+| **`Istari Digital`** | 2022 · Bellevue | Series A+ | `$55.0M` | **`$250M`** | Eric Schmidt, First Round Capital | Decentralized Digital Engineering OS orchestrating `CATIA`, `Ansys` &amp; `SysML` for USAF/Joby |
+| **`Epsilon3`** | 2021 · Los Angeles | Series A+ | `$35.0M` | **`$110M`** | Lux Capital, Moore Strategic, YC (S21) | Complex spacecraft, defense &amp; nuclear hardware test procedures &amp; mission operations OS |
+| **`Daqstra`** | 2025 · SF | Seed | `$10.0M` | **`$50M`** | Deep Tech Angels | Automated hardware validation, HIL testbench &amp; sensor telemetry brain |
+| **`Dalus`** | 2024 · SF | Seed | `$3.2M` | **`$22M`** | Y Combinator (W25), Defense Angels | AI-native `SysML v2` Model-Based Systems Engineering (`MBSE`) &amp; trade-study OS |
+| **`Saphira AI`** | 2024 · SF | Seed | `$3.0M` | **`$22M`** | Y Combinator (S24), Pear VC | Automated `ISO 26262`, `DO-178C` &amp; `MIL-STD` functional safety &amp; hazard verification OS |
+
+---
+
+### 1.2 Layer 2: Autonomous Factory, MES &amp; Assembly Execution OS (`7` Companies · `$2.22B` Valuation)
+
+Once Layer 1 locks the engineering Bill of Materials (`eBOM`), **Layer 2** acts as the **Factory Execution &amp; Assembly Brain** bridging design to the physical shop floor:
+- **`Dirac` (`$250M` Val · `$42M` Raised · NYC · Backed by Founders Fund, Coatue):** Founded by Filip Aronshtein, `Dirac`&#x27;s **`BuildOS`** is a physics-aware assembly compiler. When an aerospace, defense, or heavy machinery engineer uploads a 3D STEP/JT CAD assembly containing 5,000+ parts, `BuildOS` uses geometric collision detection, fastener kinematics, and structural gravity constraints to automatically compute the optimal assembly sequence, generate interactive 3D step-by-step operator work instructions, and calculate takt-time routing—cutting manufacturing engineering prep time from 6 months to 48 hours.
+- **`First Resonance` (`$160M` Val · `$34M` Raised · LA · Backed by Craft Ventures, Root Ventures) &amp; `Tulip Interfaces` (`$1.30B` Val · `$285M` Raised · Somerville · Backed by Insight Partners, NEA):** `First Resonance`&#x27;s **`ION Factory OS`** is the dominant cloud-native Manufacturing Execution System (`MES`) for new-space, eVTOL, aviation, and modular nuclear SMR builders (`Joby`, `boom`, `Saronic`, `Radiant Nuclear`), linking every serialized bolt, weld inspection, and non-conformance report (`NCR`) back to the CAD digital thread. At enterprise scale across pharmaceutical, medical device, and heavy industrial conglomerates, MIT Media Lab spinout `Tulip Interfaces` deploys composable frontline operations apps with embedded computer-vision quality agents.
+- **`Fulcrum Pro` (`$180M` Val · `$43M` Raised · Bessemer), `Pico MES` (`$90M` Val), `Sustainment` (`$65M` Val) &amp; `CarbonSix` (`$220M` Val · `$51M` Raised):** Modernize high-mix precision machine shops (`Fulcrum Pro`), modular assembly cells (`Pico MES`), US defense industrial base supplier discovery (`Sustainment`), and physical robotic assembly via vision-language-action (`VLA`) imitation learning (`CarbonSix` `SigmaKit`).
+
+| Company | Founded / HQ | Stage | Total Raised | Oct 2026 Valuation | Lead &amp; Key Investors | Core Factory / Assembly OS Architecture |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| **`Tulip Interfaces`** | 2014 · Somerville | Series C+ | `$285.0M` | **`$1.30B`** | Insight Partners, NEA, Pitango | Composable frontline manufacturing OS with computer-vision quality &amp; shop-floor AI agents |
+| **`Dirac`** | 2022 · New York | Series A+ | `$42.0M` | **`$250M`** | Founders Fund, Coatue | `BuildOS` physics-aware assembly compiler turning 3D CAD directly into interactive 3D work instructions |
+| **`CarbonSix`** | 2023 · Daejeon/SF | Series A+ | `$51.0M` | **`$220M`** | Foothill Ventures, Storm Ventures | `SigmaKit` tactile manipulation &amp; imitation-learning AI OS for precision factory assembly |
+| **`Fulcrum Pro`** | 2019 · Minneapolis | Series A+ | `$43.0M` | **`$180M`** | Bessemer Venture Partners | Real-time AI-native manufacturing ERP &amp; dynamic machine-shop scheduling OS |
+| **`First Resonance`** | 2018 · Los Angeles | Series A+ | `$34.0M` | **`$160M`** | Craft Ventures, Root Ventures | `ION Factory OS` for spacecraft, defense, drone &amp; modular nuclear reactor assembly traceability |
+| **`Pico MES`** | 2021 · SF | Series A | `$18.0M` | **`$90M`** | Eclipse Ventures, Momenta | Composable MES connecting torque tools, PLC sensors &amp; digital work instructions |
+| **`Sustainment`** | 2018 · OKC | Series A+ | `$24.0M` | **`$65M`** | Showcase Ventures, Governor | Defense industrial base (`USAF` / `DoD`) domestic machining &amp; supply chain orchestration OS |
+
+---
+
+### 1.3 Layer 3: Megaproject Schedule, Risk &amp; Construction EPC Brain (`13` Companies · `$4.34B` Valuation)
+
+The global race to build **1GW–5GW AI data center campuses**, **$20B+ semiconductor fabs**, **LNG export terminals**, **high-voltage grid interconnects**, and **nuclear SMRs** has collided with a historic shortage of EPC project controls engineers. Layer 3 provides the **Megaproject Execution Brain**:
+- **`nPlan` (`$240M` Val · `$48.5M` Raised · London · Backed by GV, Accel, Shell Ventures):** Founded by Dev Amratia, `nPlan` has trained deep Graph Neural Networks (`GNNs`) on the world&#x27;s largest proprietary dataset of capital project execution: **`750,000+` historical `Oracle Primavera P6` and `Microsoft Project` schedules representing over `$2.0	ext{ Trillion}` in completed infrastructure, oil &amp; gas, nuclear, rail, and data center megaprojects**. Because human planners suffer from systematic optimism bias in Critical Path Method (`CPM`) scheduling, `nPlan` ingests a new 50,000-line EPC schedule, simulates millions of probabilistic delay cascades, identifies the true hidden critical-path bottlenecks (`nPlan Insights`), and deploys generative AI (`Barry`) to draft risk-mitigated schedules for `Shell`, `Network Rail`, `Bechtel`, and `Google` data center builds.
+- **`ALICE Technologies` (`$280M` Val · `$77M` Raised · Menlo Park · Backed by Lightspeed, Future Ventures) &amp; `Foresight` (`$120M` Val · `$21M` Raised):** Founded by Stanford PhD René Morkos, `ALICE` is the **Generative 4D Construction Simulation OS**. By combining 3D BIM models with parametric crew, crane, concrete-cure, and steel-erection rules, `ALICE` explores millions of alternative construction sequences in the cloud—allowing EPCs to test *&quot;What happens to ourfab completion date if we add a second tower crane and shift cleanroom MEP installation to double-shift?&quot;* in minutes, cutting capital project duration by an average of `17%` and labor costs by `14%`. `Foresight` complements `ALICE` with real-time `Primavera P6` critical-path drift telemetry across hyperscale data center builds.
+- **`Buildots` (`$1.00B` Val · `$166M` Raised · Tel Aviv/London · Backed by Intel Capital, Lightspeed):** Reached `$1.0B` unicorn status in 2026 as the **Computer-Vision Reality Capture Brain** for semiconductor fabs (`Intel`) and gigawatt data centers. Field engineers walk the site wearing 360° hard-hat cameras; `Buildots` aligns the video point cloud against the 4D BIM design model and `Primavera P6` schedule, automatically verifying whether every HVAC duct, cable tray, drywall stud, and electrical conduit is installed to tolerance and flagging pace deviations weeks before they delay commissioning.
+- **`Trunk Tools` (`$380M` Val · `$70M` Raised · NYC · Backed by Redpoint, Innovation Endeavors), `Document Crunch` (`$160M` Val · `$31M` Raised), `PermitFlow` (`$250M` Val · `$54.5M` Raised), `Bobyard` (`$180M` Val · `$35M` Raised), `Aurigo Software` (`$300M` Val), `Briq` (`$150M` Val), `Mastt` (`$30M` Val), `Dusty Robotics` (`$150M` Val) &amp; `Bedrock Robotics` (`$1.75B` Val · `$350M` Raised):** Complete the EPC stack across unstructured blueprint/RFI reasoning (`Trunk Tools`), EPC contract risk compliance (`Document Crunch`), municipal entitlement/permitting automation (`PermitFlow`), computer-vision blueprint quantity takeoffs (`Bobyard`), public capital program management (`Aurigo`, `Mastt`), robotic BIM-to-floor layout printing (`Dusty Robotics`), and autonomous heavy civil excavation (`Bedrock Robotics`, founded by ex-Waymo/ Cruise engineers and backed by `8VC`, `Eclipse`, and `a16z`).
+
+---
+
+### 1.4 Layer 4: Process/Energy EPC, FEED, P&amp;ID &amp; Technical Drawing Brains (`9` Companies · `$4.22B` Valuation)
+
+For chemical plants, refineries, offshore platforms, carbon capture facilities, and hydrogen/nuclear balance-of-plant, the core engineering artifact is the **Piping &amp; Instrumentation Diagram (`P&amp;ID`)** alongside the **Heat &amp; Material Balance (`HMB`)** and **2D Mechanical Technical Drawing (`GD&amp;T`)**. Layer 4 turns these static schematics into an executable **Industrial Knowledge Graph**:
+- **`Cognite` (`$3.10B` Acquisition by `Schneider Electric / AVEVA` in June 2026 · `$400M` Raised · Founded by Dr. John Markus Lervik · Backed by TCV, Accel, Saudi Aramco):** The landmark industrial AI M&amp;A exit of 2026. `Cognite Data Fusion (CDF)` and `Cognite Atlas AI` solved the hardest data contextualization problem in heavy engineering: automatically linking tags across 100,000+ scanned P&amp;ID PDFs, 3D CAD meshes (`AVEVA E3D`, `Intergraph`), `SAP` work orders, and `OSIsoft PI` real-time sensor streams into a unified **Industrial Knowledge Graph**. By acquiring `Cognite` for `$3.10B` in June 2026 to combine with `AVEVA`, `Schneider Electric` created the world&#x27;s first end-to-end AI-native industrial lifecycle platform from process design to autonomous plant operations.
+- **`Aize` (`$450M` Val · `$150M` Raised · Aker ASA) &amp; `Kongsberg Digital / Kognitwin` (`$400M` Val · `$95M` Raised):** Born out of Norway&#x27;s offshore and energy EPC ecosystem (`Aker Solutions` and `Kongsberg`), `Aize` and `Kognitwin` provide the collaborative **EPC Digital Twin Workspace** used by `BP`, `ExxonMobil`, `Equinor`, and `Shell` to run `$10	ext{B}+` capital projects and brownfield modifications—allowing thousands of multi-disciplinary engineers to navigate live P&amp;IDs, 3D models, and thermodynamically grounded process flows in a single browser-based brain.
+- **`Unlimited Industries` (`$60M` Val · `$12M` Raised · SF · Founded by Alex Modiano, Tara Viswanathan &amp; Jordanutt · Backed by Andreessen Horowitz / a16z):** Builds **`Forge`**, an AI-native **Generative Front-End Engineering Design (`FEED`) &amp; EPC Platform**. Historically, EPC firms (`Bechtel`, `Fluor`, `KBR`, `Worley`) spend 12–18 months and tens of millions of dollars manually drafting FEED packages (process flow diagrams, equipment sizing, piping layouts, cost estimates) before Final Investment Decision (`FID`). `Unlimited Industries` uses physics-constrained generative AI to explore thousands of plant layouts and piping routes simultaneously, compressing FEED timelines from a year to weeks for chemical, critical-minerals, and energy infrastructure projects.
+- **The Y Combinator S24–S26 P&amp;ID &amp; Technical Drawing Cohort (`Torus`, `Operon Solutions`, `Outerport`, plus German leader `Werk24`):**
+  - **`Torus` (`$20M` Val · YC S26):** Founded by chemical and software engineers, `Torus` builds an autonomous **P&amp;ID Engineering Co-Pilot &amp; HAZOP Verifier** that reads multi-sheet P&amp;IDs, cross-references line-sizing tables, valve pressure classes, and relief-valve specs against `ASME` and `API` standards, and automatically catches catastrophic piping/process mismatches during FEED and Detailed Design.
+  - **`Operon Solutions` (`$20M` Val · YC S26):** Automates the generation and bidirectional synchronization of Process Flow Diagrams (`PFDs`), `P&amp;IDs`, instrument lists, and equipment datasheets for chemical and energy EPC teams.
+  - **`Outerport` (`$22M` Val · YC S24) &amp; `Werk24` (`$25M` Val · Munich):** Target the millions of 2D mechanical engineering drawings (`PDF` / `TIFF` / `DXF`) exchanged in industrial procurement. `Werk24`&#x27;s vision-language API automatically reads complex Geometric Dimensioning &amp; Tolerancing (`GD&amp;T`) feature control frames, surface roughness symbols, thread callouts, and title blocks for CNC quoting, while `Outerport` parses multi-hundred-page mechanical/HVAC/electrical submittal packages into structured BOMs.
+
+---
+
+## Part II: AI for Nuclear Fission, SMR &amp; Fusion Engineering (`11` Companies · `$5.42B` Raised · `$11.82B` Valuation)
+
+Driven by hyperscale AI data center power demand (where single training clusters now require `1GW–5GW` of 24/7 baseload carbon-free power), nuclear engineering has experienced a historic technological renaissance. Our database tracks **`11` specialized Nuclear &amp; Fusion AI companies** split between **Fusion Plasma/Magnet Physics AI (`6` cos)** and **Fission SMR Digital Twins, NRC Licensing &amp; Core Reload AI (`5` cos)**.
+
+### 2.1 Nuclear Fusion: Reinforcement Learning for Tokamak Plasma Control &amp; AI-Optimized Stellarators (`6` Companies)
+1. **`Commonwealth Fusion Systems (CFS)` (`$6.50B` Val · `$4.00B` Raised · Devens, MA · MIT Spinout · Backed by Breakthrough Energy, Khosla, Tiger Global, Google/GV, NVIDIA):** Building the `SPARC` net-energy demonstration tokamak and the `ARC` 400 MWe commercial fusion power plant (which signed a landmark 200 MW commercial power purchase agreement with `Google` for Virginia data centers). In late 2025/2026, `CFS` partnered deeply with **Google DeepMind** ( deploying the open-source differentiable plasma transport simulator **`TORAX`** and reinforcement learning magnetohydrodynamic `MHD` controllers) and **NVIDIA (`Omniverse` / `PhysicsNeMo`)** to build a millisecond-latency digital twin of the `SPARC` plasma core—predicting and suppressing plasma disruptions (`tearing modes` and `edge-localized modes`) by dynamically steering 18 high-temperature superconducting (`HTS`) toroidal field magnets.
+2. **`Proxima Fusion` (`$2.70B` Val · `$720M` Raised · Munich · Max Planck IPP Spinout · Backed by Redalpine, Cherry Ventures, Lightspeed):** While tokamaks require complex pulsed plasma currents that are prone to disruptions, **stellarators** confine plasma in steady state using twisted 3D external magnetic coils—a geometry problem historically too complex to solve without supercomputers. `Proxima Fusion` built **`StarFinder`**, a multi-objective physics-AI and differentiable stellarator optimization framework built on the `$1.5	ext{B}` German `Wendelstein 7-X` dataset, producing **`Stellaris`**—the world&#x27;s first peer-reviewed integrated **Quasi-Isodynamic (`QI`) HTS Stellarator** power plant design.
+3. **`Type One Energy` (`$900M` Val · `$280M` Raised · Knoxville/Madison · Backed by Breakthrough Energy Ventures, TDK Ventures):** Applies high-dimensional physics-AI optimization (`Infinity Two` pilot plant design with `TVA`) to turbulent transport suppression and 3D non-planar HTS magnet coil winding tolerances.
+4. **`Thea Energy` (`$500M` Val · `$130M` Raised · Princeton Plasma Physics Lab Spinout · Backed by Prelude Ventures, Lowercarbon Capital):** Eliminates the manufacturing nightmare of twisted 3D stellarator coils entirely by replacing them with hundreds of flat, mass-manufacturable **planar superconducting magnet arrays** (`Eos` stellarator)—relying on a real-time **AI Magnetic Field Shaping &amp; Plasma Control Brain** to dynamically tune each planar pixel coil like a phased-array radar.
+5. **`Renaissance Fusion` (`$180M` Val · `$65M` Raised · Grenoble) &amp; `Realta Fusion` (`$180M` Val · `$45M` Raised · Madison · Khosla Lead):** Apply AI optimization to liquid-metal walls and laser-patterned HTS stellarators (`Renaissance`) and Axisymmetric Tandem Mirror MHD plasma stabilization (`Realta Fusion` `Anvil` platform).
+
+### 2.2 Nuclear Fission, Modular SMRs, NRC Regulatory Licensing &amp; Core Physics AI (`5` Companies)
+In nuclear fission, up to **`70%` of the soft cost and timeline risk** of deploying a new reactor or uprating an existing `1GW` pressurized water reactor (`PWR`) stems from **Nuclear Regulatory Commission (`NRC`) licensing documentation (`20,000+` pages per Final Safety Analysis Report `FSAR`)**, manual corrective-action workflows (`CAP`), and conservative Monte Carlo/diffusion core fuel reload calculations:
+1. **`Aalo Atomics` (`$650M` Val · `$136M` Raised · Austin, TX · Founded by Matt Loszak &amp; Yasir Arafat · Backed by Valor Equity Partners, Fifty Years, Harpoon):** Builds factory-mass-produced `10 MWe` modular sodium/liquid-metal-cooled reactors (`Aalo-1` and `Aalo Pod` 50 MWe data center power blocks) specifically engineered to co-locate with hyperscale AI data centers. `Aalo` uses an end-to-end **AI Digital Twin &amp; Automated PRA (Probabilistic Risk Assessment) Engine** across thermal-hydraulics, neutronics, and factory assembly to compress DOE/NRC design and licensing iterations by $10	imes$.
+2. **`Atomic Canyon` (`$40M` Val · `$7.0M` Raised · San Luis Obispo, CA · Founded by Trey Lauderdale · Backed by Energy Impact Partners):** Partnered with **Oak Ridge National Laboratory (`ORNL`)** on the `Frontier` exascale supercomputer to train **`FERMI`**—the world&#x27;s first open-source nuclear domain embedding and retrieval model trained on millions of pages of NRC `ADAMS` dockets, `NUREG` safety guides, and plant technical specifications. Deployed commercially at **PG&amp;E&#x27;s `2.2 GW` Diablo Canyon Power Plant**, `Atomic Canyon`&#x27;s `Neutron Enterprise` AI cuts engineering licensing research and license-renewal preparation time from weeks to seconds with zero-hallucination citation grounding.
+3. **`Everstar` (`$60M` Val · `$11.0M` Raised · SF · Founded by Kevin Kong · Backed by Andreessen Horowitz / a16z American Dynamism, Point72 Ventures):** Creator of **`Gordian`**, an agentic regulatory compliance and safety-analysis OS built for advanced SMR developers (`Kairos Power`, `X-energy`, `Oklo`, `TerraPower`, ` BWXT`) and existing utilities. `Gordian` ingests `10 CFR Part 50` and `Part 52` rules, reactor CAD/thermal-hydraulic outputs, and environmental reports to automatically draft, cross-verify, and audit NRC Safety Analysis Reports and Request for Additional Information (`RAI`) responses.
+4. **`Nuclearn` (`$60M` Val · `$13.0M` Raised · Phoenix, AZ · Founded by Brad Fox &amp; Jerrold Vincent · Backed by Blue Bear Capital, AZ-VC):** Co-founded by a former `Palo Verde Generating Station` (the largest nuclear plant in the US) nuclear engineer, `Nuclearn` is already deployed inside **`65+` operating nuclear reactors globally**. Its `AtomAssist` and `CAP-AI` models run securely on-premises inside air-gapped utility networks to automate Daily Condition Report (`CR`) screening, Maintenance Rule (`10 CFR 50.65`) evaluations, and outage work-package generation.
+5. **`Blue Wave AI Labs` (`$50M` Val · `$10.0M` Raised · West Lafayette, IN · Purdue Nuclear Engineering Spinout):** Founded by Purdue nuclear engineering professor Dr. Hany Abdel-Khalik, `Blue Wave AI` uses **Physics-Informed Neural Networks (`PINNs`)** and reduced-order surrogate models to accelerate 3D nodal neutronics and thermal-hydraulic simulations for `BWR` and `PWR` **nuclear fuel reload core design**—optimizing fuel assembly enrichment patterns and control-rod sequences to save utilities `$3M–$8M` per reactor refuel cycle (`Constellation Energy`, `GE Hitachi`, `Southern Nuclear`).
+
+| Company | Sub-Sector | Stage | Total Raised | Oct 2026 Valuation | Lead Investors | Core Nuclear / Fusion AI Engineering Capability |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| **`Commonwealth Fusion (CFS)`** | Tokamak Fusion | Series B2+ | `$4,000.0M` | **`$6.50B`** | Breakthrough Energy, Khosla, GV, NVIDIA | `SPARC` &amp; `ARC` HTS tokamaks using DeepMind `TORAX` RL plasma control &amp; NVIDIA twins |
+| **`Proxima Fusion`** | Stellarator Fusion | Series B | `$720.0M` | **`$2.70B`** | Redalpine, Cherry, Lightspeed | `StarFinder` physics-AI optimization engine for `Stellaris` quasi-isodynamic HTS stellarators |
+| **`Type One Energy`** | Stellarator Fusion | Series B | `$280.0M` | **`$900M`** | Breakthrough Energy Ventures, TDK | High-dimensional turbulent-transport &amp; 3D non-planar HTS coil optimization (`Infinity Two`) |
+| **`Aalo Atomics`** | Modular Fission SMR | Series B | `$136.0M` | **`$650M`** | Valor Equity Partners, Fifty Years | Factory-built `50 MWe` `Aalo Pod` SMRs for AI data centers with AI neutronics/licensing twins |
+| **`Thea Energy`** | Stellarator Fusion | Series A+ | `$130.0M` | **`$500M`** | Prelude Ventures, Lowercarbon | Planar-coil array stellarator (`Eos`) controlled by real-time AI magnetic field shaping |
+| **`Renaissance Fusion`** | Stellarator Fusion | Series A+ | `$65.0M` | **`$180M`** | Lowercarbon, Positron Ventures | AI-optimized laser-patterned HTS magnets &amp; liquid-metal walls for compact stellarators |
+| **`Realta Fusion`** | Mirror Fusion | Series A | `$45.0M` | **`$180M`** | Khosla Ventures, UW-Madison | AI magnetohydrodynamic (`MHD`) plasma stabilization for axisymmetric tandem mirrors |
+| **`Nuclearn`** | Fission Plant Ops AI | Series A | `$13.0M` | **`$60M`** | Blue Bear Capital, AZ-VC | Air-gapped nuclear plant workflow, condition-report &amp; outage AI deployed at `65+` reactors |
+| **`Everstar`** | NRC Licensing AI | Seed+ | `$11.0M` | **`$60M`** | a16z (American Dynamism), Point72 | `Gordian` agentic AI platform automating `NRC 10 CFR 50/52` SMR licensing &amp; FSARs |
+| **`Blue Wave AI Labs`** | Reactor Core Physics | Series A | `$10.0M` | **`$50M`** | Purdue Ventures, Nuclear Strategics | Physics-Informed Neural Networks (`PINNs`) for BWR/PWR fuel reload &amp; core thermal-hydraulics |
+| **`Atomic Canyon`** | Nuclear AI Search/RAG | Seed+ | `$7.0M` | **`$40M`** | Energy Impact Partners, ORNL | `Neutron` &amp; ORNL `FERMI` foundation models deployed at PG&amp;E `Diablo Canyon` for NRC compliance |
+
+---
+
+## Part III: AI for Chemical, Refinery, Process &amp; Materials Formulation Engineering (`21` Companies · `$3.08B` Raised · `$22.70B` Valuation)
+
+For 40 years, chemical and process engineering has relied on **first-principles steady-state flowsheeting simulators** (`Aspen Plus`, `Aspen HYSYS`, `Honeywell UniSim`, `AVEVA PRO/II`) and **linear Model Predictive Control (`MPC`)** (`Aspen DMC3`). While indispensable for greenfield mass-and-energy balances, these legacy tools fail in two high-value regimes:
+1. **Non-Linear Dynamic Process Control &amp; Fouling in Operating Plants:** Real chemical reactors, fluid catalytic crackers (`FCCs`), distillation columns, and bioreactors exhibit highly non-linear multiphase kinetics, catalyst deactivation, and heat-exchanger fouling that drift far from steady-state equations.
+2. **High-Dimensional Molecular, Catalyst &amp; Polymer Formulation:** Designing a new solid-state battery electrolyte, carbon-capture metal-organic framework (`MOF`), or biodegradable polymer involves combinatorial spaces of $10^{60}$+ candidates where traditional trial-and-error lab synthesis takes 10–15 years.
+
+Our database tracks **`21` Chemical, Process &amp; Materials AI companies (`$3.08B` raised, `$22.70B` valuation)** solving both regimes.
+
+### 3.1 Closed-Loop Refinery DCS Neural Control, Hybrid Reactor Twins &amp; Epistemic R&amp;D (`9` Companies)
+- **`Imubit` (`$250M` Val · `$50M` Raised · Houston, TX · Backed by Insight Partners, Zeev Ventures, Spider Capital):** The category-defining leader in **AI for Refinery &amp; Petrochemical Process Control**. Instead of giving human control-room operators another advisory dashboard, `Imubit`&#x27;s **Closed Loop Neural Network (`CLNN`) Platform (`Optimizing Brain`)** ingests years of plant historian data, learns the non-linear coupled physics of a refinery&#x27;s distillation towers, hydrocrackers, and alkylation units, and **writes optimal valve, temperature, and reflux setpoints directly into the plant&#x27;s Distributed Control System (`Honeywell Experion`, `Emerson DeltaV`, `Yokogawa CENTUM`) every 60 seconds in closed loop**. Deployed across `80+` global refining and chemical complexes (`Chevron`, `Marathon`), each `CLNN` deployment generates `$5M–$25M` in annual margin uplift and energy reduction.
+- **`Basetwo AI` (`$80M` Val · `$17.5M` Raised · Toronto · YC W22 · Backed by Glasswing Ventures, Deloitte Ventures):** Built specifically for chemical, specialty materials, and pharmaceutical process engineers as the **AI-Native Replacement for Legacy Steady-State Simulators (`AspenTech`)**. `Basetwo` provides a low-code drag-and-drop flowsheet canvas where chemical engineers combine **fundamental thermodynamic conservation laws (`mass, energy, stoichiometry, Arrhenius kinetics`) with neural differential equations** trained on batch logs—allowing engineers at `Procter &amp; Gamble`, `LG Chem`, and `Ajinomoto` to optimize batch-to-continuous reactor scale-up and cut cycle times by `25%–40%`.
+- **`Invert Bio` (`$90M` Val · `$20M` Raised · Copenhagen/SF · YC W22):** The bioprocess engineering counterpart to `Basetwo`, unifying multi-modal fermentation, cell-culture, Raman spectroscopy, and metabolic flux data into predictive bioreactor scale-up models.
+- **`ReactWise` (`$25M` Val · `$3.4M` Raised · Cambridge/SF · YC S24):** Automates **Self-Optimizing Flow Chemistry &amp; Chemical Reaction Engineering**. By connecting multi-objective Bayesian optimization algorithms directly to automated laboratory flow reactors, HPLC analyzers, and dosing pumps, `ReactWise` autonomously discovers optimal reaction temperatures, residence times, and catalyst loadings in 20–30 automated runs.
+- **`SandboxAQ` (`$5.75B` Val · `$950M` Raised · Alphabet Spinout · Backed by T. Rowe Price, NVIDIA, Google, BNP Paribas) &amp; `Unreasonable Labs` (`$330M` Val · `$52M` Raised):** `SandboxAQ`&#x27;s Large Quantitative Models (`LQMs`) simulate quantum-accurate catalysis and battery electrochemistry (`Novonix`), while `Unreasonable Labs` builds an **Epistemic AI &amp; Process R&amp;D Reasoning Engine** that stress-tests chemical scale-up hypotheses against thermodynamic contradictions before capital is committed to pilot plants.
+- **`Quartic.ai` (`$70M` Val), `DeepIQ` (`$65M` Val) &amp; `Canvass AI` (`$60M` Val):** Provide Process Analytical Technology (`PAT`) multivariate control and `OSIsoft PI` time-series contextualization (`DataStudio`).
+
+### 3.2 Self-Driving Chemical Synthesis (&quot;Chemputation&quot;) &amp; Materials Formulation (`12` Companies)
+- **`Discovery Loop` (`$10.00B` Val · `$500M` Seed · Reportedly in talks for `$5B–$10B` mega-round at `$50B` Val · Founded by Google Chief Scientist Jeff Dean, Quoc Le, Sanjay Ghemawat &amp; Oriol Vinyals · Backed by Khosla Ventures, Lux Capital, Sequoia, a16z):** The largest seed launch in AI-for-Science history, constructing self-improving foundation models integrated directly with automated physical wet labs and robotic materials synthesis loops.
+- **`Chemify` (`$500M` Val · `$125M` Raised · Glasgow, UK · Founded by Prof. Lee Cronin · Backed by Triatomic Capital, Khosla Ventures, Wing, Horizons):** Pioneer of **&quot;Chemputation.&quot;** `Chemify` created the **Chemical Description Language (`XDL`)**—an universal programming language and compiler that translates any organic or materials synthesis protocol into deterministic robotic liquid-handling, heating, stirring, and purification instructions executed inside its automated **`Chemifarm`** gigafactory.
+- **`CuspAI` (`$2.60B` Val · `$650M` Raised · Cambridge · Founded by Prof. Max Welling &amp; Dr. Chad Edwards), `Orbital Industries (ex-Orbital Industries (ex-Orbital Materials))` (`$1.20B` Val · `$220M` Raised · Founded by ex-DeepMind Jonathan Godwin) &amp; `Periodic Labs` (`$1.20B` Val · `$300M` Raised · Founded by Ekin Dogus Cubuk, ex-Google Brain GNoME creator, &amp; Liam Fedus, ex-OpenAI VP Post-Training):** Build generative molecular diffusion models (`Orbital`&#x27;s `Orb` force-field model) and autonomous synthesis labs for carbon-capture sorbents, data-center liquid cooling fluids, solid-state electrolytes, and high-temperature superconductors.
+- **Enterprise Formulation Platforms (`Citrine Informatics $250M`, `NobleAI $150M`, `Chemix $85M`, `Kebotix $50M`, `Dunia Innovations $50M`, `Atinary Technologies $40M SDLabs`, `Polymerize $25M`):** Serve chemical engineering R&amp;D teams at `BASF`, `Dow`, `3M`, `Lanxess`, and `Chevron` to formulate polymers, coatings, lubricants, electrocatalysts (`Dunia`), and battery electrolytes (`Chemix`) under strict REACH/PFAS regulatory and cost constraints.
+
+---
+
+## Part IV: AI for Mechanical, Aerospace, Automotive, Generative CAD/CAE &amp; Autonomous Manufacturing (`25` Companies · `$4.75B` Raised · `$16.91B` Valuation)
+
+Mechanical and aerospace engineering is undergoing its deepest architectural transformation since the invention of parametric B-rep (`Boundary Representation`) CAD (`PTC Pro/ENGINEER` in 1987) and finite-element / finite-volume numerical solvers (`Ansys`, `Dassault SIMULIA`, `Siemens Star-CCM+`). Our database tracks **`25` Mechanical, Aerospace, CAD/CAE &amp; Autonomous Manufacturing AI companies (`$4.75B` raised, `$16.91B` valuation)**.
+
+### 4.1 Large Physics Models (LPMs), 3D Graph Neural Networks &amp; Real-Time Multiphysics CAE (`10` Companies)
+In traditional mechanical and aerospace design, a single high-fidelity Navier-Stokes Computational Fluid Dynamics (`CFD`) or non-linear crash Finite Element Analysis (`FEA`) run requires **8 to 72 hours on a 1,000-core HPC cluster**—Plus days of manual surface-mesh cleaning. Consequently, mechanical engineers can only evaluate 5–10 design variations before freezing geometry.
+- **`PhysicsX` (`$2.40B` Val · `$335M` Raised · London · Founded by Dr. Robin Tuluie, ex-Renault F1 Head of R&amp;D &amp; Bentley Chief Scientist, and Jacomo Corbo, ex-QuantumBlack Chief Scientist · Backed by General Catalyst, Atomico, Siemens, Applied Materials):** The `$2.4B` category unicorn in **Large Physics Models (`LPMs`) &amp; Deep-Tech CAE**. `PhysicsX` trains 3D geometric deep learning and Fourier Neural Operator (`FNO`) models directly on 3D CAD meshes and physics solver trajectories across gas turbines, eVTOL rotors, semiconductor wafer deposition chambers (`Applied Materials`), and Formula 1 aerodynamics. Partnered strategically with **`Siemens` (`Simcenter Xcelerator`)**, `PhysicsX` predicts full 3D velocity, pressure, thermal, and structural stress fields in **milliseconds (`10,000x` speedup over numerical CFD)**, enabling real-time generative topology optimization inside the engineer&#x27;s CAD viewport.
+- **`Neural Concept` (`$600M` Val · `$109M` Raised · Lausanne EPFL Spinout · Backed by Goldman Sachs, Forestay Capital, Alven):** Creator of **`Neural Concept Shape (NCS)`**, the dominant **3D Geodesic Convolutional Neural Network (`GCNN`)** platform deployed across **`70%+` of European and Asian automotive OEMs (`Subaru`, `Renault`, `Bosch`, `Mahle`, `Airbus`)** and Formula 1 / Formula E teams. `NCS` operates directly on raw 3D B-rep/polygonal CAD surfaces without re-meshing, allowing aerodynamicists and thermal engineers to interactively drag a vehicle pillar or battery cooling plate and see drag coefficient ($C_d$) and thermal dissipation update in `&lt;100 ms`.
+- **`Luminary Cloud` (`$500M` Val · `$115M` Raised · San Mateo · Founded by Jason Lango &amp; Juan Alonso, Stanford Aero/Astro Chair · Backed by Sutter Hill Ventures, NVIDIA):** Built the first GPU-native cloud CFD solver (`100x` faster than legacy CPU solvers) to generate massive synthetic high-Reynolds-number aerodynamic datasets, and now powers **Physics AI Foundation Models** co-developed with **NVIDIA (`Aero-NeMo` / `Shift-SUV`)** for `Joby Aviation`, `Otto Aviation`, and `Piper Aircraft`.
+- **`BeyondMath` (`$120M` Val · `$18.5M` Raised · Cambridge, UK · Founded by Alan Patterson &amp; Darren Garvey · Backed by UP Partners, Insight Partners):** Takes the most radical mathematical approach: instead of training a narrow surrogate model on one car or wing family, `BeyondMath` trains a **foundational Universal Physics Transformer directly on the governing Navier-Stokes and structural PDEs**, achieving zero-shot generalization to arbitrary 3D geometries without meshing.
+- **`Pasteur Labs` (`$220M` Val · `$27.5M` Raised · Brooklyn · Founded by Alexander Lavin · Backed by Insight Partners, Threshold), `SimScale` (`$250M` Val · `$60.3M` Raised), `Synera` (`$80M` Val · `$14M` Raised) &amp; `Godela` (`$25M` Val · YC S25):** Advance neuro-symbolic **Simulation Intelligence (`SI`)** multi-scale solvers (`Pasteur Labs`, partnered with `NASA`), cloud-native browser CAE (`SimScale`), low-code multi-tool CAx workflow automation (`Synera`), and conversational physics foundation models (`Godela`).
+- **Strategic CAE Acquisitions in 2025–2026 (`Monolith AI` $
+ightarrow$ `CoreWeave`; `Navasto` $
+ightarrow$ `Autodesk`):**
+  - **`Monolith AI` (`$120M` Exit to `CoreWeave`):** Founded by Imperial College aero/mech PhD Dr. Richard Ahlfeld, `Monolith` built self-learning AI models for intractable experimental test data (crash tests, tire-road friction, battery aging) for `BMW`, `Mercedes-Benz`, and `BAE Systems`. Acquired by **`CoreWeave`** to anchor its industrial engineering cloud.
+  - **`Navasto` (`$40M` Exit to `Autodesk`):** Berlin real-time AI aerodynamics pioneer acquired by **`Autodesk`** to embed instant wind-tunnel CFD directly into `Autodesk Alias` and `Fusion`.
+
+### 4.2 Generative 3D CAD (Implicit Fields vs. B-Rep Kernels) &amp; Autonomous Factories (`15` Companies)
+Why haven&#x27;t text-to-3D gaming models (`Meshy`, `Tripo`) worked for mechanical engineers? Because gaming models output **polygon triangle meshes (`STL` / `OBJ`)**, which are useless for precision CNC machining or injection molding. Mechanical manufacturing requires either **mathematically exact Boundary Representations (`B-Rep` NURBS surfaces in `STEP` / `Parasolid` format)** or **Implicit Signed Distance Fields (`SDFs`)**.
+- **`nTop (nTopology)` (`$600M` Val · `$135.7M` Raised · NYC · Founded by Bradley Rothenberg · Backed by Insight Partners, Canaan):** Replaced fragile B-rep kernels with an **Implicit Geometry Engine** where every 3D part is represented as a single continuous mathematical equation $f(x,y,z) = 0$. Because implicit equations never fail to boolean or fillet, `nTop` pairs directly with `PhysicsX` and `Luminary Cloud` to generate bio-inspired, field-driven **regeneratively cooled rocket engine nozzles (`Aerojet Rocketdyne`, `Lockheed Martin`), conformal aerospace heat exchangers, and metamaterial lattice armor** in seconds.
+- **`Zoo (formerly KittyCAD)` (`$160M` Val · `$37M` Raised · SF · Founded by Jessie Frazelle &amp; Jordan Noone, ex-Relativity Space CTO · Backed by Eclipse Ventures):** Built the world&#x27;s first GPU-native cloud B-rep geometry kernel from scratch alongside **`KCL` (`KittyCAD Language`)**—allowing its **Text-to-CAD** foundation model to generate editable, deterministic `STEP` files and programmatic mechanical assemblies via code and natural language.
+- **`Backflip AI` (`$150M` Val · `$30M` Raised · SF · Founded by Greg Mark &amp; David Benhaim, founders of `Markforged` · Backed by NEA &amp; Andreessen Horowitz / a16z):** Trains 3D geometric foundation models on `100M+` synthetic mechanical parts to turn rough engineering sketches, text prompts, or 3D scans directly into manufacturable, feature-based 3D parts for metal/carbon-fiber 3D printing and CNC machining.
+- **CAD Copilots, 2D GD&amp;T Automation &amp; Y Combinator Breakouts (`Leo AI $60M`, `Adam CAD $30M YC W25`, `Aurorin CAD $25M YC W26`, `MecAgent $20M`, `Mecado $20M YC F25`, `DraftAid $18M YC W24`):**
+  - `Leo AI` (`$60M` val) synthesizes complete 3D concept assemblies and specs inside `SOLIDWORKS`; `Adam CAD` (`YC W25`) and `Aurorin CAD` (`YC W26`) build parametric feature-tree agents; `Mecado` (`YC F25`) automates tolerance stack-up and DFM; and **`DraftAid` (`YC W24`)** eliminates the most despised task in mechanical engineering—**automatically generating fully dimensioned 2D manufacturing drawings (`GD&amp;T`, section views, hole tables, BOM balloons) from 3D CAD models in 30 seconds**.
+- **Software-Defined Autonomous Factories (`Hadrian $8.00B`, `Divergent Technologies $2.30B`, `Machina Labs $550M`, `Senra Systems $493M`, `Atomic Industries $120M`, `Nox Metals $60M`):**
+  - **`Hadrian` (`$8.00B` Val · `$2.30B` Raised · Torrance, CA · Founded by Chris Power · Backed by Founders Fund, Lux, a16z, Valor):** Uses `Opus` AI CAM software to compile 3D CAD files directly into autonomous 5-axis CNC toolpaths and robotic inspection cells, delivering aerospace/defense parts $10	imes$ faster for `SpaceX`, `Anduril`, `Lockheed`, and `Raytheon`.
+  - **`Divergent Technologies` (`$2.30B` Val · `$990M` Raised):** Combines AI generative structural topology with laser powder-bed metal printing and robotic fixtureless assembly (`DAPS`) for `Aston Martin`, `Bugatti`, `McLaren`, and `General Atomics` cruise missile airframes.
+  - **`Machina Labs` (`$550M` Val · `$125M` Raised · Chatsworth · Backed by Innovation Endeavors, NVIDIA):** Uses dual 7-axis robotic arms with force-feedback AI control (`RoboForming`) to cold-form titanium and aluminum aerospace skins directly from CAD without stamping dies.
+  - **`Senra Systems` (`$493M` Val · `$112.5M` Raised · Redondo Beach · Backed by Founders Fund, a16z, Sequoia):** Automates the `#1` manual bottleneck in aerospace and defense manufacturing—**electrical wire harness engineering, routing, and assembly**.
+  - **`Atomic Industries` (`$120M` Val · `$25M` Raised):** Uses physics-AI to automate ultra-precision injection-mold **tool &amp; die engineering**.
+
+---
+
+## Part V: AI for Electrical, Analog/RF IC, PCB &amp; Semiconductor EDA Engineering (`28` Companies · `$21.36B` Raised · `$126.57B` Valuation)
+
+Electrical and silicon engineers face a dual crisis: while a modern `2nm` AI accelerator contains **100B+ transistors** and high-speed aerospace/server Printed Circuit Boards (`PCBs`) require **16–32 layers with picosecond DDR5/PCIe Gen6 impedance matching**, the global workforce of experienced RTL verification, analog IC layout, and high-speed PCB layout engineers is shrinking.
+
+Our database tracks **`28` Electrical, PCB &amp; Silicon Engineering companies (`$21.36B` raised, `$126.57B` valuation)** across **14 Autonomous EDA, Analog IC &amp; PCB Design Startups (`$3.06B` val)** and **14 Custom AI Silicon, Photonic &amp; Compiler Pioneers (`$123.51B` val)**.
+
+### 5.1 Autonomous PCB Layout, Analog/RF IC Reinforcement Learning &amp; Agentic RTL EDA (`14` Companies)
+1. **Physics-First Autonomous PCB Engineering (`Quilter`, `Flux.ai`, `JITX`, `Diode Computers`):**
+   - **`Quilter` (`$160M` Val · `$25M` Raised · Los Angeles · Founded by Sergiy Nesterenko, ex-SpaceX Falcon 9 Avionics Engineer · Backed by Benchmark, Index Ventures):** Rather than wrapping an LLM around schematic text, `Quilter` treats **PCB placement and trace routing as a continuous Physics Reinforcement Learning (`RL`) game** governed by electromagnetic field solvers, thermal dissipation, trace inductance, crosstalk, and fabrication DRC rules. An electrical engineer uploads a schematic netlist and mechanical board outline; `Quilter`&#x27;s GPU cluster explores thousands of complete multi-layer board layouts overnight and returns fully routed, manufacturable `Altium` / `KiCad` / `Cadence Allegro` files—validated on flight hardware by aerospace primes and Tier-1 defense contractors.
+   - **`Flux.ai` (`$140M` Val · `$27M` Raised · SF · Founded by Matthias Wagner &amp; Lance Cassidy · Backed by Outsiders Fund, Bain Capital Ventures):** Built the first browser-native collaborative EDA tool with an embedded **AI Hardware Architect (`Flux Copilot`)** that reads 500-page component datasheets (`STM32`, `TI`, `Analog Devices`), selects optimal passives/power regulators, verifies pinout compatibility, and auto-routes schematics and PCBs for `1,000,000+` hardware engineers.
+   - **`JITX` (`$75M` Val · `$12.2M` Raised · Berkeley · YC S18 · Backed by Sequoia Capital):** Replaces manual click-and-drag schematic capture with **Software-Defined Programmatic PCB Design**—turning board requirements into reusable, verified code generators.
+   - **`Diode Computers` (`$40M` Val · `$6.5M` Raised · Brooklyn · YC S24 · Backed by Andreessen Horowitz / a16z):** Combines AI-automated PCB schematic/layout verification with **automated Hardware-in-the-Loop (`HIL`) physical board bring-up and regression testing** (`Zener` hardware description language).
+2. **Analog &amp; Mixed-Signal IC Design Automation (`Celera Semiconductor`, `Astrus`):**
+   - Historically, while digital logic synthesis was automated by `Synopsys` and `Cadence` in the 1990s, **Analog, RF, and Power Management IC (`PMIC` / `SerDes`) layout** remained a slow, handcrafted manual art because parasitic capacitances and transistor matching depend sensitively on sub-micron 2D silicon geometry.
+   - **`Celera Semiconductor` (`$220M` Val · `$50M` Raised · Austin) &amp; `Astrus` (`$100M` Val · `$25M` Raised · Toronto · Backed by Khosla Ventures):** Solve the analog bottleneck using deep reinforcement learning and fast electromagnetic/SPICE surrogate solvers—compiling high-level analog circuit specs directly into DRC/LVS-clean `GDSII` silicon layouts in days instead of 6 months.
+3. **Reinforcement-Learning Silicon Floorplanning &amp; Multi-Agent RTL Verification (`Ricursive Intelligence`, `ChipAgents`, `Cognichip`, `Baya Systems`, `Quadric`, `PrimisAI`, `Silimate`, `ChipFlow`):**
+   - **`Ricursive Intelligence` (`$4.00B` Val · `$335M` Raised · Palo Alto · Founded by Dr. Anna Goldie &amp; Dr. Azalia Mirhoseini, creators of Google Nature-cover `AlphaChip` · Backed by Lightspeed, Sequoia, DST, NVIDIA):** Reached `$4.0B` unicorn status in 4 months by deploying self-improving RL agents that co-optimize chip macro placement, clock-tree synthesis, and congestion across `2nm`/`3nm` AI accelerators.
+   - **`ChipAgents` (`$650M` Val · `$74M` Raised · Santa Barbara · Founded by Prof. William Wang · Backed by Bessemer, Matter Venture Partners):** Deploys multi-agent SystemVerilog RTL generation, UVM testbench synthesis, and formal waveform debugging across `50+` semiconductor firms.
+   - **`Cognichip` (`$400M` Val · `$93M` Raised · Redwood City · Backed by Lux Capital, Mayfield, Khosla):** Builds **Physics-Informed Chip Models (`PICM`)** that jointly reason over RTL logic and physical timing/power/area (`PPA`) constraints, cutting ASIC development cycles by `50%+`.
+   - **`Silimate` (`$28M` Val · YC F24), `PrimisAI` (`$35M` Val) &amp; `ChipFlow` (`$22M` Val · YC W25):** Provide early RTL PPA sign-off prediction (`Silimate`), natural-language-to-verified-SoC generation (`PrimisAI`), and Python-to-silicon custom ASIC synthesis (`ChipFlow`).
+
+| Company | Sub-Discipline | Stage | Total Raised | Oct 2026 Valuation | Lead Investors | Core Electrical / PCB / Silicon EDA Innovation |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| **`Ricursive Intelligence`** | Silicon Floorplanning RL | Series A | `$335.0M` | **`$4.00B`** | Lightspeed, Sequoia, DST, NVIDIA | Recursive self-improving RL for `2nm/3nm` ASIC physical layout (`AlphaChip` creators) |
+| **`ChipAgents`** | Agentic RTL &amp; Verification | Series A1 | `$74.0M` | **`$650M`** | Bessemer, Matter Venture Partners | Multi-agent SystemVerilog RTL design, UVM testbench &amp; formal verification OS |
+| **`Cognichip`** | Physics-Informed Chip AI | Series A+ | `$93.0M` | **`$400M`** | Lux Capital, Mayfield, Khosla | `PICM` Physics-Informed Chip Models unifying RTL synthesis with physical PPA closure |
+| **`Baya Systems`** | Chiplet / SoC Fabric OS | Series B | `$56.0M` | **`$300M`** | Maverick Silicon, Matrix, Intel | `WeaverPro` software-defined chiplet interconnect design &amp; multiphysics system exploration |
+| **`Quadric`** | Programmable NPU IP | Series B+ | `$72.0M` | **`$280M`** | Denso, MegaChips, Uncorrelated | `Chimera GPNPU` processor architecture &amp; automated C++/ONNX compiler stack |
+| **`Celera Semiconductor`** | Automated Analog IC | Series A+ | `$50.0M` | **`$220M`** | Eclipse Ventures, Maverick | End-to-end AI automation of analog &amp; power management IC (`PMIC`) from spec to `GDSII` |
+| **`Quilter`** | Autonomous Physics PCB | Series B | `$25.0M` | **`$160M`** | Benchmark, Index Ventures | Physics-driven reinforcement learning generating complete multi-layer PCB layouts overnight |
+| **`Flux.ai`** | Browser EDA &amp; PCB Copilot | Series B | `$27.0M` | **`$140M`** | Outsiders Fund, Bain Capital | Collaborative cloud schematic/PCB tool with datasheet-reading AI copilot (`1M+` users) |
+| **`Astrus`** | Analog/RF Layout RL | Series A | `$25.0M` | **`$100M`** | Khosla Ventures, Golden Ventures | Deep reinforcement learning solving sub-micron parasitic-aware analog/mixed-signal IC layout |
+| **`JITX`** | Programmatic PCB Code | Series A | `$12.2M` | **`$75M`** | Sequoia Capital, YC (S18) | Software-defined circuit board synthesis turning engineering specs into verified schematics/PCBs |
+| **`Diode Computers`** | AI PCB &amp; HIL Board Test | Seed+ | `$6.5M` | **`$40M`** | a16z, Y Combinator (S24) | `Zener` code-driven PCB design paired with automated Hardware-in-the-Loop (`HIL`) board testing |
+| **`PrimisAI`** | GenAI RTL &amp; SoC Synthesis | Seed+ | `$6.5M` | **`$35M`** | Valley Capital Partners | Spec-to-RTL &amp; automated verification testbench synthesis for rapid ASIC prototyping |
+| **`Silimate`** | Shift-Left PPA Signoff AI | Seed | `$4.5M` | **`$28M`** | Y Combinator (F24) | AI co-pilot predicting timing, power, and area (`PPA`) bottlenecks directly at the RTL stage |
+| **`ChipFlow`** | Python-to-ASIC Platform | Seed | `$3.5M` | **`$22M`** | Y Combinator (W25), Fontinalis | Automated Python/`Amaranth` HDL-to-silicon compilation for industrial &amp; sensor OEMs |
+
+---
+
+## Part VI: Strategic M&amp;A Consolidation, Y Combinator&#x27;s Engineering Surge (W24–S26) &amp; Complete 122-Company Directory
+
+### 6.1 The Industrial &amp; EDA Strategic M&amp;A Wave (2025–2026)
+Incumbent industrial and EDA oligopolies (`Siemens`, `Schneider Electric / AVEVA`, `Dassault Systèmes`, `Autodesk`, `Synopsys`—which acquired `Ansys` for `$35B`—and `Cadence`) face a classic innovator&#x27;s dilemma: their legacy solvers are built on CPU-bound C++/Fortran architectures from the 1980s and 1990s. Rather than building 3D Graph Neural Networks or Industrial Knowledge Graphs from scratch, incumbents and hyperscale neoclouds have launched an aggressive M&amp;A and strategic partnership wave:
+1. **`Schneider Electric / AVEVA` Acquires `Cognite` for `$3.10B` (June 2026):** The largest pure-play industrial AI software exit to date, uniting `Cognite Data Fusion`&#x27;s P&amp;ID/3D/time-series knowledge graph with `AVEVA`&#x27;s process simulation and `ETAP` electrical digital twins.
+2. **`CoreWeave` Acquires `Monolith AI` (`$120M` Est.):** By acquiring London&#x27;s `Monolith AI` (used by `BMW`, `Mercedes-Benz`, `BAE Systems`, and `Honeywell`), `CoreWeave` vertically integrated mechanical test-to-simulation AI directly onto its GPU cloud to win automotive and aerospace HPC workloads.
+3. **`Autodesk` Acquires `Navasto` (`$40M` Est.) &amp; Invests in `Dusty Robotics` (`$150M` Val):** Embedding real-time AI wind-tunnel aerodynamics directly into `Autodesk Alias`/`Fusion` and connecting `Autodesk Construction Cloud` to robotic field layout.
+4. **`Siemens` + `NVIDIA` Strategic Alliance Around `PhysicsX` (`$2.40B`) &amp; `Luminary Cloud` (`$500M`):** `Siemens` invested directly in `PhysicsX`&#x27;s Series B and integrated `PhysicsX`&#x27;s Large Physics Models into `Siemens Simcenter Xcelerator`, while `NVIDIA` embedded `PhysicsNeMo` and `Omniverse Blueprint` APIs across `Luminary Cloud`, `Neural Concept`, `SimScale`, and `Commonwealth Fusion Systems`.
+
+### 6.2 Y Combinator&#x27;s W24–S26 &quot;AI for Engineering &amp; Physical Systems&quot; Cohort (`18` Companies)
+Following Y Combinator&#x27;s 2025–2026 Requests for Startups (`RFS`) authored by Jared Friedman, Diana Hu, and Garry Tan calling for **&quot;AI-Native CAD/CAM, Automated EDA, and Software for the Industrial Base,&quot;** `18` YC-backed startups now anchor our 122-company Engineering AI database:
+- **Growth-Stage YC Alumni (`5` Cos):** `CoLab Software ($500M, YC S19)`, `Epsilon3 ($110M, YC S21)`, `Invert Bio ($90M, YC W22)`, `Basetwo AI ($80M, YC W22)`, `JITX ($75M, YC S18)`.
+- **Recent W24–S26 Breakout Cohort (`13` Cos):**
+  - *Process EPC &amp; P&amp;ID Brains:* `Torus ($20M, YC S26)`, `Operon Solutions ($20M, YC S26)`, `Outerport ($22M, YC S24)`.
+  - *MBSE &amp; Safety Certification OS:* `Dalus ($22M, YC W25)`, `Saphira AI ($22M, YC S24)`.
+  - *Mechanical CAD, 2D GD&amp;T &amp; Physics Simulation:* `Adam CAD ($30M, YC W25)`, `Aurorin CAD ($25M, YC W26)`, `Godela ($25M, YC S25)`, `Mecado ($20M, YC F25)`, `DraftAid ($18M, YC W24)`.
+  - *Silicon EDA &amp; Autonomous PCB Engineering:* `Diode Computers ($40M, YC S24)`, `Silimate ($28M, YC F24)`, `ChipFlow ($22M, YC W25)`.
+  - *Self-Optimizing Flow Chemistry:* `ReactWise ($25M, YC S24)`.
+
+---
+
+### 6.3 Complete Directory of All 152 &quot;AI for Engineers &amp; Megaproject OS&quot; Companies (November 21, 2026)
+
+| # | Company | Discipline | Sub-Discipline / OS Layer | Stage | Total Raised | Valuation | YC | Lead Investors / Acquirer | Core Engineering Problem Solved |
+| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| 1 | **Bedrock Robotics** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series C | $950M | **$4.10B** | — | CapitalG, Valor Equity Partners, Emergence Capital, Atreides | Autonomous heavy civil excavation &amp; earthmoving fleet OS for gigawatt data centers &amp; industrial megaprojects |
+| 2 | **Cognite** | Engineering Project Brain / Megaproject OS | Layer 4: Process/Energy EPC, FEED, P&amp;ID &amp; Drawing Brains | Public / Acquired / Big Tech | $225M | **$3.10B (Schneider Electric / AVEVA acquisition)** | — | Schneider Electric / AVEVA (Acquirer); prior: Accel, TCV, Aker ASA, Saudi Aramco | Cognite Data Fusion &amp; Atlas AI industrial knowledge graph parsing P&amp;IDs, 3D CAD &amp; PI historians ($3.1B Schneider/AVEVA acq.) |
+| 3 | **Tulip Interfaces** | Engineering Project Brain / Megaproject OS | Layer 2: Autonomous Factory, MES &amp; Assembly OS | Series D | $291M | **$1.30B** | — | Mitsubishi Electric, Insight Partners, NEA, Pitango | Composable Frontline Operations Platform &amp; shop-floor AI Agent Factory OS across 1,000+ global factories |
+| 4 | **Gecko Robotics** | Engineering Project Brain / Megaproject OS | Layer 4: Process/Energy EPC, FEED, P&amp;ID &amp; Drawing Brains | Series D | $347M | **$1.25B** | YC W16 | Cox Enterprises, US Innovative Technology Fund (USIT), Founders Fund, XN | Ultrasonic wall-climbing inspection robots + Cantilever AI asset digital twin OS for US Navy shipyards, nuclear &amp; ADNOC |
+| 5 | **Buildots** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series E+ / Growth | $297M | **$1.00B** | — | OG Venture Partners, Qumra Capital, Lightspeed, Intel Capital | 360-degree computer-vision megaproject brain reconciling field reality against 4D BIM &amp; Primavera P6 schedules |
+| 6 | **Nominal** | Engineering Project Brain / Megaproject OS | Layer 1: Systems Engineering (MBSE) &amp; Digital Thread OS | Series B | $185M | **$1.0B** | — | Founders Fund | Real-time hardware test, high-frequency telemetry &amp; mission operations OS for defense, spacecraft, nuclear &amp; robotics |
+| 7 | **Flow Engineering** | Engineering Project Brain / Megaproject OS | Layer 1: Systems Engineering (MBSE) &amp; Digital Thread OS | Series B | $81.5M | **$0.75B ($750M)** | — | Valor Equity Partners, Atreides Management, Sequoia Capital, EQT Ventures | Live parameterized Systems Graph &amp; AI verification OS replacing static IBM DOORS for aerospace, fusion &amp; defense |
+| 8 | **CoLab Software** | Engineering Project Brain / Megaproject OS | Layer 1: Systems Engineering (MBSE) &amp; Digital Thread OS | Series C | $138M | **$0.50B ($500M)** | YC S19 | Intrepid Growth Partners, Insight Partners | Design Engagement System (DES) &amp; AutoReview 3D CAD/BOM design review brain for mechanical &amp; supply-chain teams |
+| 9 | **Aize** | Engineering Project Brain / Megaproject OS | Layer 4: Process/Energy EPC, FEED, P&amp;ID &amp; Drawing Brains | Series B | $100M | **$0.45B ($450M)** | — | Aker ASA, Cognite strategic ecosystem | Document-free EPC &amp; operations digital twin workspace OS proven on $10B+ offshore energy megaprojects |
+| 10 | **Kongsberg Digital (Kognitwin)** | Engineering Project Brain / Megaproject OS | Layer 4: Process/Energy EPC, FEED, P&amp;ID &amp; Drawing Brains | Series B | $75M | **$0.40B ($400M)** | — | Kongsberg Gruppen, Shell strategic partnership | Kognitwin thermodynamic &amp; multiphase flow dynamic process digital twin OS for LNG, chemical &amp; energy complexes |
+| 11 | **Trunk Tools** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series B | $70M | **$0.38B ($380M)** | — | Insight Partners, Redpoint Ventures | Agentic construction EPC brain indexing millions of blueprints, specs, submittals, RFIs &amp; Procore logs |
+| 12 | **Aurigo Software** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series C | $17.5M | **$0.30B ($300M)** | — | Autodesk, Tola Capital | Masterworks &amp; Lumina AI capital program planning &amp; construction OS managing $300B+ in infrastructure projects |
+| 13 | **ALICE Technologies** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series B | $68.4M | **$0.28B ($280M)** | — | Vanedge Capital, Bouygues, Future Ventures, Merus Capital | Generative AI 4D construction optioneering &amp; parametric scheduling brain simulating millions of build sequences |
+| 14 | **Istari Digital** | Engineering Project Brain / Megaproject OS | Layer 1: Systems Engineering (MBSE) &amp; Digital Thread OS | Series B | $62.7M | **$0.25B ($250M)** | — | Eric Schmidt (First Spark Ventures), First Round Capital, Lockheed Martin | Zero-trust decentralized Digital Thread &amp; MBSE OS orchestrating CATIA, NX, Ansys &amp; MATLAB for airworthiness &amp; defense |
+| 15 | **Document Crunch** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Public / Acquired / Big Tech | $37M | **$0.25B (Trimble acquisition)** | — | Trimble (Acquirer); prior: Titanium Ventures, Fifth Wall | EPC contract, specification &amp; field risk compliance brain integrated with Procore, Autodesk &amp; Bluebeam |
+| 16 | **nPlan** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series B | $48.5M | **$0.24B ($240M)** | — | GV (Google Ventures), Chevron Technology Ventures, Suffolk Technologies | Deep-learning megaproject schedule &amp; risk brain trained on 750,000+ Primavera schedules ($2.5T+ capital projects) |
+| 17 | **CarbonSix** | Engineering Project Brain / Megaproject OS | Layer 2: Autonomous Factory, MES &amp; Assembly OS | Series A | $44M | **$0.22B ($220M)** | — | DSC Investment, LB Investment, Foothill Ventures, Storm Ventures | SigmaKit tactile imitation-learning manipulation brain for high-mix electronics &amp; mechanical factory assembly |
+| 18 | **Sedaro** | Engineering Project Brain / Megaproject OS | Layer 1: Systems Engineering (MBSE) &amp; Digital Thread OS | Series A | $58M | **$0.18B ($180M est.)** | — | Stellar Ventures, Starburst, US Space Force | Cloud-native multi-domain System-of-Systems Engineering (SoSE) physics digital twin OS ($45M SpaceWERX STRATFI) |
+| 19 | **Fulcrum Pro** | Engineering Project Brain / Megaproject OS | Layer 2: Autonomous Factory, MES &amp; Assembly OS | Series A | $39.9M | **$0.18B ($180M)** | — | Bessemer Venture Partners, Battery Ventures | AI-native cloud manufacturing ERP, MES &amp; real-time production scheduling graph for precision machining |
+| 20 | **First Resonance** | Engineering Project Brain / Megaproject OS | Layer 2: Autonomous Factory, MES &amp; Assembly OS | Series A | $32M | **$0.16B ($160M)** | — | Craft Ventures, Third Prime, Blue Bear Capital | ION Factory OS graph-linking eBOM, mBOM &amp; aBOM for spacecraft, nuclear SMR, eVTOL &amp; defense factories |
+| 21 | **Dusty Robotics** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series B | $89M | **$0.15B ($150M)** | — | Scale Venture Partners, Canaan Partners, NextGen Venture Partners | BIM-to-field autonomous mobile robot printing multi-trade MEP &amp; framing layouts directly onto concrete slabs |
+| 22 | **Briq** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series B | $54M | **$0.15B ($150M)** | — | Tiger Global, Blackhorn Ventures, Eniac Ventures, Nemetschek | Autonomous financial forecasting, WIP &amp; resource automation OS for large commercial &amp; industrial contractors |
+| 23 | **Arundo Analytics** | Engineering Project Brain / Megaproject OS | Layer 4: Process/Energy EPC, FEED, P&amp;ID &amp; Drawing Brains | Series A | $32.5M | **$0.15B ($150M)** | — | Canica, Stanford-StartX Fund, Arctic Fund Management | Industrial edge-to-cloud physics-infused ML &amp; asset reliability brain for offshore, chemical &amp; power plants |
+| 24 | **Foresight** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series A | $25M | **$0.12B ($120M)** | — | Macquarie Capital Venture Capital, Creandum, Brick &amp; Mortar Ventures | AI megaproject Primavera P6 schedule intelligence &amp; critical-path risk brain for data centers &amp; energy grids |
+| 25 | **Epsilon3** | Engineering Project Brain / Megaproject OS | Layer 1: Systems Engineering (MBSE) &amp; Digital Thread OS | Series A | $18.9M | **$0.11B ($110M)** | YC S21 | Lux Capital, Y Combinator, Moore Strategic Ventures | FedRAMP High assembly, integration, test (AIT) &amp; mission procedure OS for spacecraft constellations &amp; SMRs |
+| 26 | **Pico MES** | Engineering Project Brain / Megaproject OS | Layer 2: Autonomous Factory, MES &amp; Assembly OS | Series A | $27M | **$0.09B ($90M)** | — | Bosch Ventures, Congruent Ventures, Caldwell | Modular factory MES connecting smart DC torque tools &amp; vision sensors for zero-defect poka-yoke assembly |
+| 27 | **Contoro Robotics** | Engineering Project Brain / Megaproject OS | Layer 2: Autonomous Factory, MES &amp; Assembly OS | Series A | $22M | **$0.075B ($75M est.)** | — | Coupang, SV Investment, IMM Investment | VLA + teleoperation autonomous container/trailer unloading fleet OS backed by Coupang |
+| 28 | **Sustainment** | Engineering Project Brain / Megaproject OS | Layer 2: Autonomous Factory, MES &amp; Assembly OS | Series A | $14.2M | **$0.065B ($65M)** | — | Unless, Bullish, AFWERX | Defense &amp; industrial supply-chain OS matching 3D CAD / TDPs across 70,000+ domestic precision machine shops |
+| 29 | **Unlimited Industries** | Engineering Project Brain / Megaproject OS | Layer 4: Process/Energy EPC, FEED, P&amp;ID &amp; Drawing Brains | Pre-Seed / Seed | $12M | **$0.06B ($60M)** | — | CIV (Constructive Industrial Ventures), Earthshot Ventures | Forge generative 3D plant layout, piping &amp; structural FEED brain for chemical plants, refineries &amp; data centers |
+| 30 | **Dirac** | Engineering Project Brain / Megaproject OS | Layer 2: Autonomous Factory, MES &amp; Assembly OS | Pre-Seed / Seed | $10.7M | **$0.05B ($50M)** | — | Founders Fund, Coatue | BuildOS physics-aware assembly planner compiling 3D CAD assemblies into animated 3D work instructions |
+| 31 | **Mastt** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series A | $8M | **$0.03B ($30M)** | — | OIF Ventures, Artesian | Capital project owner PMO brain governing portfolio cost, contingency draw-down &amp; risk across megaprojects |
+| 32 | **Werk24** | Engineering Project Brain / Megaproject OS | Layer 4: Process/Energy EPC, FEED, P&amp;ID &amp; Drawing Brains | Pre-Seed / Seed | $4.5M | **$0.025B ($25M)** | — | HTGF, industrial manufacturing angels | Computer-vision API reading 2D mechanical engineering drawings, GD&amp;T tolerances &amp; threads into structured JSON |
+| 33 | **Dalus** | Engineering Project Brain / Megaproject OS | Layer 1: Systems Engineering (MBSE) &amp; Digital Thread OS | Pre-Seed / Seed | $2.5M | **$0.022B ($22M)** | YC W25 | Y Combinator, defense tech angel syndicate | AI-native Model-Based Systems Engineering (MBSE) &amp; system architecture simulation OS replacing Cameo SysML |
+| 34 | **Outerport** | Engineering Project Brain / Megaproject OS | Layer 4: Process/Energy EPC, FEED, P&amp;ID &amp; Drawing Brains | Pre-Seed / Seed | $2.5M | **$0.022B ($22M)** | YC S24 | Y Combinator, industrial angel syndicate | &quot;EDA for Industrial Control Systems&quot; compiling P&amp;IDs &amp; wiring schematics into executable plant simulations |
+| 35 | **Saphira AI** | Engineering Project Brain / Megaproject OS | Layer 1: Systems Engineering (MBSE) &amp; Digital Thread OS | Pre-Seed / Seed | $2.5M | **$0.022B ($22M)** | YC S24 | Y Combinator, Pear VC | Autonomous hardware safety &amp; certification compliance OS (ISO 26262, DO-178C, MIL-STD-882E, IEC 61508) |
+| 36 | **Operon Solutions** | Engineering Project Brain / Megaproject OS | Layer 4: Process/Energy EPC, FEED, P&amp;ID &amp; Drawing Brains | Pre-Seed / Seed | $2M | **$0.02B ($20M)** | YC S26 | Y Combinator | Agentic P&amp;ID &amp; plant topology graph automating HAZOP safety studies, LOTO &amp; Management of Change (MoC) |
+| 37 | **Torus** | Engineering Project Brain / Megaproject OS | Layer 4: Process/Energy EPC, FEED, P&amp;ID &amp; Drawing Brains | Pre-Seed / Seed | $2M | **$0.02B ($20M)** | YC S26 | Y Combinator | Multi-discipline EPC audit brain cross-checking P&amp;IDs, Heat &amp; Material Balances (HMBs) &amp; equipment datasheets |
+| 38 | **PermitFlow** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series B | $75.6M | **unverified** | YC YC W22 | unverified (Vas Natarajan/Accel listed) | AI municipal permitting, zoning &amp; regulatory submittal OS for commercial, energy &amp; infrastructure builds |
+| 39 | **Bobyard** | Engineering Project Brain / Megaproject OS | Layer 3: Megaproject Risk, Schedule &amp; Construction EPC OS | Series A | $42M | **unverified** | — | 8VC | Vision-language blueprint takeoff &amp; civil/sitework cost estimation brain for engineering contractors |
+| 40 | **Daqstra** | Engineering Project Brain / Megaproject OS | Layer 1: Systems Engineering (MBSE) &amp; Digital Thread OS | Pre-Seed / Seed | $5.5M | **unverified** | YC YC S26 | Y Combinator | Hardware-in-the-loop (HIL) data acquisition, test bench automation &amp; sensor validation OS |
+| 41 | **Helion Energy** | Nuclear Fission &amp; Fusion Engineering | Pulsed Magneto-Inertial Fusion &amp; Direct Electricity Recovery | Series E+ / Growth | $3.20B | **$15.80B** | YC S14 | Sam Altman, SoftBank, Lightspeed, KKR, BlackRock | Polaris pulsed fusion machine with ML plasma compression &amp; $175M Oct-2026 CHIPS Act LOI for 2028 Microsoft PPA |
+| 42 | **TerraPower** | Nuclear Fission &amp; Fusion Engineering | Sodium Fast Reactor (Natrium) &amp; Molten-Salt Storage Twins | Series E+ / Growth | $1.50B | **$7.50B** | — | Bill Gates, NVentures (NVIDIA), SK Inc., HD Hyundai | NRC-permitted 345 MWe Natrium fast reactor + thermal storage digital twins with multi-GW Meta data-center framework |
+| 43 | **Commonwealth Fusion Systems** | Nuclear Fission &amp; Fusion Engineering | Fusion Plasma Control &amp; HTS Tokamak Engineering | Series E+ / Growth | $4.00B | **$6.50B** | — | Tiger Global, Breakthrough Energy Ventures, Khosla Ventures, Google, NVIDIA | DeepMind TORAX RL plasma control &amp; HTS magnet digital twins for SPARC net-energy tokamak &amp; 400 MWe ARC plant |
+| 44 | **Valar Atomics** | Nuclear Fission &amp; Fusion Engineering | Mass-Manufactured HTGR TRISO Nuclear Gigasites | Series B | $1.50B | **$6.00B** | — | Sequoia Capital, Riot Ventures, Founders Fund | $6.0B unicorn applying high-cadence aerospace iteration &amp; AI thermal-hydraulics to TRISO gas reactor gigasites |
+| 45 | **Oklo** | Nuclear Fission &amp; Fusion Engineering | Liquid-Metal Fast Fission Powerhouses (Aurora) | Public / Acquired / Big Tech | $350M | **$3.80B (Public Market Cap)** | YC S14 | Public (Sam Altman early chair; Meta PPA partner) | Public (NYSE: OKLO); Meta HALEU escrow released to Centrus Nov 2, 2026 + DOE FORGE metallic fuel award |
+| 46 | **Pacific Fusion** | Nuclear Fission &amp; Fusion Engineering | Pulsed Magnetic Inertial Fusion &amp; AI Target Diagnostics | Series A | $900M | **$3.20B** | — | General Catalyst | $900M+ Series A pulsed magnetic fusion platform winning Nov-2026 DOE INFUSE AI diagnostics &amp; target awards |
+| 47 | **Proxima Fusion** | Nuclear Fission &amp; Fusion Engineering | Stellarator Physics AI &amp; Multi-Objective Optimization | Series A | $720M | **$2.70B** | — | XTX Ventures, Balderton Capital, Cherry Ventures, Redalpine | StarFinder physics-AI &amp; multi-objective optimization framework designing quasi-isodynamic (QI) stellarators |
+| 48 | **Antares Nuclear** | Nuclear Fission &amp; Fusion Engineering | Heat-Pipe TRISO Microreactors for Defense &amp; Space | Series C | $600M | **$2.05B** | YC F24 | Paradigm, Caffeinated Capital, Alt Capital | YC F24 ($2.05B val); achieved Mark-0 criticality at INL—first private US non-LWR criticality in 40+ years |
+| 49 | **Radiant** | Nuclear Fission &amp; Fusion Engineering | Portable 1.2 MWe Helium-Cooled TRISO Microreactors | Series D | $575M | **$1.80B** | — | Draper Associates, Boost VC, Andreessen Horowitz, Founders Fund | Shipped Kaleidos demo reactor to INL &amp; won $750M US Army Janus microreactor selection; built on First Resonance ION |
+| 50 | **Kairos Power** | Nuclear Fission &amp; Fusion Engineering | Fluoride Salt-Cooled High-Temp SMR (KP-FHR) | Series E+ / Growth | $750M | **$1.50B** | — | Samsung C&amp;T, Google (500 MW PPA), DOE | Secured $100M Samsung C&amp;T strategic investment (Oct 2026) scaling Hermes 2 Oak Ridge plant for Google 500 MW PPA |
+| 51 | **General Matter** | Nuclear Fission &amp; Fusion Engineering | Automated Domestic HALEU &amp; LEU Uranium Enrichment | Series A | $950M | **$1.20B** | — | Founders Fund | Founders Fund-incubated enrichment prime ($900M DOE HALEU award + $2.4B EXIM LOI) breaking SMR fuel bottlenecks |
+| 52 | **Type One Energy** | Nuclear Fission &amp; Fusion Engineering | Exascale Stellarator Turbulence &amp; Coil Optimization | Series B | $280M | **$0.90B ($900M)** | — | Breakthrough Energy Ventures, Lowercarbon Capital, TDK Ventures | Exascale physics-informed neural networks &amp; DOE Frontier surrogates for the Infinity Two 350 MWe stellarator |
+| 53 | **Aalo Atomics** | Nuclear Fission &amp; Fusion Engineering | Factory-Mass-Produced Modular Fission (SMR) Digital Twins | Series B | $136M | **$0.65B ($650M)** | — | Valor Equity Partners, Fine Structure Ventures, Fifty Years | AI digital twins for licensing, thermal-hydraulics &amp; factory mass production of 50 MWe Aalo Pod reactors for data centers |
+| 54 | **Thea Energy** | Nuclear Fission &amp; Fusion Engineering | AI-Controlled Planar-Coil Stellarator Magnet Arrays | Series A | $130M | **$0.50B ($500M)** | — | Prelude Ventures, Lowercarbon Capital, 11.2 Capital | Replaces twisted 3D stellarator coils with hundreds of planar HTS pixel magnets shaped by real-time AI/ML control |
+| 55 | **Blue Energy** | Nuclear Fission &amp; Fusion Engineering | Shipyard-Modularized Nuclear Power Plants | Pre-Seed / Seed | $45M | **$0.25B ($250M est.)** | — | Constellation Technology Ventures, Engine Ventures | Constellation-backed marine-modular nuclear EPC financing 2.5 GW Port of Victoria, TX AI campus with Crusoe |
+| 56 | **Renaissance Fusion** | Nuclear Fission &amp; Fusion Engineering | AI-Patterned HTS Stellarators &amp; Liquid Metal Walls | Series A | $65M | **$0.18B ($180M)** | — | Lowercarbon Capital, Crédit Mutuel Impact, Daphni | AI-optimized laser-etched cylindrical HTS superconducting magnets &amp; flowing liquid lithium stellarator walls |
+| 57 | **Realta Fusion** | Nuclear Fission &amp; Fusion Engineering | ML-Stabilized High-Field Tandem Magnetic Mirror Fusion | Series A | $45M | **$0.18B ($180M)** | — | Khosla Ventures, Future Ventures, TitletownTech | Machine-learning MHD plasma stabilization for compact linear HTS magnetic mirror industrial heat &amp; power reactors |
+| 58 | **Deep Atomic** | Nuclear Fission &amp; Fusion Engineering | Dual-Output AI Data Center SMR (60 MWe + 60 MW Cooling) | Pre-Seed / Seed | $20M | **$0.12B ($120M est.)** | — | Clayco / Infrastructure Syndicate | MK60 SMR co-optimized for hyperscale AI data center power and absorption liquid cooling |
+| 59 | **Nuclearn** | Nuclear Fission &amp; Fusion Engineering | Nuclear Plant Operations, CAP &amp; Outage Engineering AI | Series A | $13M | **$0.06B ($60M)** | — | Blue Bear Capital, AZ-VC, Nucleation Capital | Domain-specific nuclear LLMs automating Corrective Action Programs (CAP), 10 CFR 50.59 &amp; outage planning across 65+ reactors |
+| 60 | **Everstar** | Nuclear Fission &amp; Fusion Engineering | Agentic NRC Nuclear Regulatory &amp; SMR Licensing OS | Pre-Seed / Seed | $11M | **$0.06B ($60M)** | — | Andreessen Horowitz (a16z American Dynamism), Construct Capital | Gordian AI regulatory brain automating 15,000-page NRC Safety Analysis Reports (SARs) &amp; NQA-1 compliance for SMRs |
+| 61 | **Blue Wave AI Labs** | Nuclear Fission &amp; Fusion Engineering | Physics-Informed Neural Networks for Reactor Core Reload | Series A | $10M | **$0.05B ($50M)** | — | Purdue Ventures, DOE ARPA-E, Constellation Energy partners | CoreDesigner.ai &amp; PINNs optimizing nuclear fuel reload patterns &amp; real-time BWR/PWR thermal margins |
+| 62 | **Atomic Canyon** | Nuclear Fission &amp; Fusion Engineering | Exascale Nuclear Document Intelligence &amp; NRC ADAMS Search | Pre-Seed / Seed | $7M | **$0.04B ($40M)** | — | Energy Impact Partners (EIP), Commonweal Ventures | ORNL Frontier-trained FERMI nuclear AI &amp; Neutron Enterprise deployed at PG&amp;E Diablo Canyon &amp; TVA |
+| 63 | **Discovery Loop** | Chemical, Process &amp; Materials Engineering | Autonomous Scientific &amp; Chemical Discovery Loop | Pre-Seed / Seed | $500M | **$10.0B ($50B target in talks)** | — | Radical Ventures, Khosla Ventures, Alphabet / Google | Jeff Dean, Quoc Le, Sanjay Ghemawat &amp; Oriol Vinyals lab automating the propose-run-evaluate loop across chemistry &amp; materials |
+| 64 | **SandboxAQ** | Chemical, Process &amp; Materials Engineering | Large Quantitative Models (LQMs) for Chemistry &amp; Catalysis | Series E+ / Growth | $950M | **$5.75B** | — | T. Rowe Price, Breyer Capital, GV, NVIDIA | Physics-and-quantum-infused LQMs simulating chemical kinetics, battery materials, catalysis &amp; biopharma |
+| 65 | **CuspAI** | Chemical, Process &amp; Materials Engineering | Generative On-Demand Molecular &amp; Materials Search Engine | Series B | $650M | **$2.60B** | — | Kleiner Perkins, New Enterprise Associates (NEA), Greenoaks | Max Welling&#x27;s generative AI search engine designing custom metamaterials, carbon capture sorbents &amp; cooling fluids |
+| 66 | **Lila Sciences** | Chemical, Process &amp; Materials Engineering | Autonomous &quot;AI Science Factories&quot; &amp; Closed-Loop Labs | Series A | $550M | **$1.3B+ ($10.5B post in talks)** | — | Flagship Pioneering, General Catalyst (per Sacra) | Flagship/NVentures-backed closed-loop robotic synthesis, vacuum deposition &amp; SCADA equation-discovery factories |
+| 67 | **Periodic Labs** | Chemical, Process &amp; Materials Engineering | Autonomous Robotic Wet Labs for Solid-State &amp; Chemical Synthesis | Pre-Seed / Seed | $300M | **$1.3B** | — | a16z (reported lead) | Ex-OpenAI/DeepMind team (Liam Fedus, Ekin Dogus Cubuk) running closed-loop robotic materials &amp; chemical synthesis |
+| 68 | **Orbital Industries (ex-Orbital Materials)** | Chemical, Process &amp; Materials Engineering | 3D Atomic Foundation Models (Orb) for Industrial Materials | Series B | $220M | **$1.20B** | — | Plural, Radical Ventures, NVentures | Ex-DeepMind team building Orb 3D atomic models for direct air capture, data-center liquid cooling &amp; catalysts |
+| 69 | **Phaidra** | Chemical, Process &amp; Materials Engineering | Closed-Loop RL Control Agents for Data Centers &amp; Process Plants | Series B | $115M | **$0.642B ($642M)** | — | Collaborative Fund, NVIDIA, Index Ventures | Ex-DeepMind RL &quot;Virtual Plant Operators&quot; co-optimizing NVIDIA GPU liquid cooling CDUs, chillers &amp; chemical plants |
+| 70 | **Chemify** | Chemical, Process &amp; Materials Engineering | Digital &quot;Chemputation&quot; Compiler (XDL) &amp; Robotic Foundries | Series B | $125M | **$0.50B ($500M)** | — | Wing Venture Capital, Insight Partners, Triatomic Capital | Lee Cronin&#x27;s Chemical Description Language (XDL) compiling digital synthesis code into deterministic robotic execution |
+| 71 | **Matlantis** | Chemical, Process &amp; Materials Engineering | Universal Neural Network Potential (PFP) Atomistic Simulator | Series B | $60M | **$0.40B ($400M est.)** | — | Preferred Networks (PFN), ENEOS | PFN/ENEOS cloud MLIP simulator running catalytic &amp; battery reaction pathways 10,000x faster than DFT |
+| 72 | **Citrine Informatics** | Chemical, Process &amp; Materials Engineering | Sequential Learning AI for Polymer, Coating &amp; Chemical Formulation | Series C | $81.3M | **$0.25B ($250M)** | — | Prelude Ventures, Innovation Endeavors, DCVC, Lux Capital | Domain-constrained sequential learning optimizing polymers, specialty chemicals, coatings &amp; PFAS replacements |
+| 73 | **Radical AI** | Chemical, Process &amp; Materials Engineering | Self-Driving Metallurgy &amp; Ceramic Alloy Foundry | Pre-Seed / Seed | $55M | **$0.25B ($250M)** | — | RTX Ventures (Raytheon) | $55M RTX/NVentures/Khosla Seed operating autonomous Brooklyn Navy Yard alloy lab for hypersonics &amp; turbines |
+| 74 | **Imubit** | Chemical, Process &amp; Materials Engineering | Closed-Loop Neural Network (CLNN) Refinery &amp; Plant Control | Series B | $50M | **$0.25B ($250M)** | — | Insight Partners, Zeev Ventures, Spider Capital | Deep RL neural controllers writing real-time setpoints directly to refinery &amp; petrochemical DCS (replacing linear MPC) |
+| 75 | **NobleAI** | Chemical, Process &amp; Materials Engineering | Science-Based AI (SBAI) for Chemical &amp; Surfactant Formulation | Series A | $40M | **$0.15B ($150M)** | — | M12 (Microsoft), Chevron Technology Ventures, Solvay Ventures | Embeds thermodynamic &amp; quantum laws into neural networks (NobleVIP) for chemical, lubricant &amp; electrolyte R&amp;D |
+| 76 | **Invert Bio** | Chemical, Process &amp; Materials Engineering | Hybrid Mechanistic-ML Bioprocess &amp; Fermentation Digital Twins | Series A | $20M | **$0.09B ($90M)** | YC W22 | Giant Ventures, ACME Capital, Y Combinator | Multimodal bioreactor &amp; fermentation scale-up digital twins optimizing yield from benchtop to 100,000L tanks |
+| 77 | **Turing Labs** | Chemical, Process &amp; Materials Engineering | CPG &amp; Specialty Chemical Formulation AI (Luna) | Series A | $19.8M | **$0.09B ($90M est.)** | YC W20 | Insight Partners | YC W20 formulation optimization engine deployed at Unilever, Kraft Heinz &amp; Mondelez R&amp;D labs |
+| 78 | **Chemix** | Chemical, Process &amp; Materials Engineering | Self-Driving Electrochemistry &amp; Battery Electrolyte Lab | Series A | $20.1M | **$0.085B ($85M)** | — | Ibex Investors, Radical Ventures, Mayfield | Autonomous robotic formulation &amp; high-throughput cycling lab for EV and drone battery electrolytes |
+| 79 | **Basetwo AI** | Chemical, Process &amp; Materials Engineering | Hybrid Physics-AI Chemical Reactor Digital Twins (AutoPilot) | Series A | $17.5M | **$0.08B ($80M)** | YC W22 | AVP (AXA Venture Partners), Glasswing Ventures, Chiyoda Corporation | Replaces slow steady-state AspenTech models with millisecond hybrid physics-ML reactor &amp; distillation twins |
+| 80 | **Quartic.ai** | Chemical, Process &amp; Materials Engineering | Continuous Process Analytical Technology (PAT) &amp; MOM AI | Series A | $16M | **$0.07B ($70M)** | — | Celesta Capital (WRVI Capital), Owl Ventures | Multivariate golden-batch control &amp; PAT digital twins for continuous chemical and biopharma manufacturing |
+| 81 | **DeepIQ** | Chemical, Process &amp; Materials Engineering | Industrial Time-Series Physics DataOps &amp; Soft Sensors | Series A | $15M | **$0.065B ($65M)** | — | SLB (Schlumberger), CSL Ventures, Voyager | Bridges OSIsoft PI historians &amp; P&amp;ID hierarchies with physics-constrained cloud ML for refining &amp; petrochemicals |
+| 82 | **Canvass AI** | Chemical, Process &amp; Materials Engineering | Petrochemical Yield, Solvent Recovery &amp; Energy Optimization AI | Series A | $15M | **$0.06B ($60M)** | — | Gradient Ventures (Google), Yamaha Motor Ventures, Export Development Canada | Engineer-facing process AI optimizing chemical reactor yield, steam co-generation &amp; mass balances |
+| 83 | **Unreasonable Labs** | Chemical, Process &amp; Materials Engineering | Epistemic AI for Chemical R&amp;D &amp; Process Scale-Up Reasoning | Pre-Seed / Seed | $13.5M | **$0.06B** | — | Playground Global | Epistemic AI &amp; automated hypothesis verification eliminating thermodynamic &amp; process-scale-up dead ends |
+| 84 | **Kebotix** | Chemical, Process &amp; Materials Engineering | Closed-Loop Self-Driving Lab for Electronic &amp; Specialty Chemicals | Series A | $23.7M | **$0.05B ($50M)** | — | Novo Holdings, One Way Ventures, Baidu Ventures | Harvard spinout combining generative molecular AI with robotic synthesis for semiconductor &amp; coating chemicals |
+| 85 | **Dunia Innovations** | Chemical, Process &amp; Materials Engineering | Autonomous Electrocatalyst Discovery Foundry (IRIS) | Pre-Seed / Seed | $11.5M | **$0.05B ($50M)** | — | Elaia, redalpine | Self-driving robotic electrocatalysis lab engineering CO2-to-e-fuels and green hydrogen catalysts |
+| 86 | **Atinary Technologies** | Chemical, Process &amp; Materials Engineering | No-Code Bayesian Optimization OS (SDLabs) for Chemical R&amp;D | Pre-Seed / Seed | $8M | **$0.04B ($40M)** | — | AgFunder, Cherrystone Angel Group, Bruker Corporation | Cloud Bayesian optimization brain orchestrating Chemspeed/Tecan synthesis robots to maximize reaction yields |
+| 87 | **Polymerize** | Chemical, Process &amp; Materials Engineering | Polymer, Elastomer &amp; Adhesive Formulation Informatics AI | Series A | $4.7M | **$0.025B ($25M)** | — | Elevation Capital, Info Edge Ventures | Predicts mechanical, thermal (Tg) &amp; curing properties across multi-ingredient polymer and rubber formulations |
+| 88 | **ReactWise** | Chemical, Process &amp; Materials Engineering | Transfer-Learning Bayesian Optimization (MemoryBO) for Flow Chemistry | Pre-Seed / Seed | $3.4M | **$0.025B ($25M)** | YC S24 | Y Combinator, Mobilion Ventures, Innovate UK | Pretrained reaction optimization copilot &amp; self-driving flow-chemistry OS cutting route scouting by 80% |
+| 89 | **Hadrian** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | AI-Automated Precision Aerospace &amp; Defense Factories (Opus) | Series D | $2.30B | **$8.0B** | — | Founders Fund, Lux Capital, a16z | Opus software-defined CNC &amp; robotic factories manufacturing flight-critical rocket, satellite &amp; jet components 10x faster |
+| 90 | **PhysicsX** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Large Physics Models (LPMs) &amp; 3D Multiphysics Surrogates | Series C | $489M | **$2.4B** | — | Temasek | Ex-Formula 1 team building Large Geometry &amp; Physics Models for real-time CFD, FEA, electromagnetics &amp; thermal design |
+| 91 | **Divergent Technologies** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Generative AI Structural Synthesis &amp; Robotic Additive Mfg (DAPS) | Series E+ / Growth | $900M | **$2.30B** | — | Rochefort Asset Management, Hexagon AB, Lukas Walton | End-to-end AI topology optimization, laser powder-bed fusion &amp; robotic fixtureless assembly for defense &amp; supercars |
+| 92 | **VulcanForms** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Multi-Laser Digital Metal Additive &amp; CNC Foundries | Series D | $576M | **$1.10B** | — | Eclipse Ventures, 1789 Capital, Washington Harbour | $1.1B MIT spinout ($220M Series D 2026) running software-defined laser powder-bed metal foundries |
+| 93 | **Neural Concept** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | 3D Geodesic Deep Learning for CAD-Native Aerodynamics &amp; Crash | Series C | $136M | **$0.6B** | — | Goldman Sachs Alternatives | EPFL spinout powering real-time 3D aerodynamic, thermal &amp; crash surrogate design across Airbus, Subaru &amp; F1 teams |
+| 94 | **nTop** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Implicit SDF Geometry Engine &amp; PhysicsNeMo Generative Design | Series D | $135.7M | **$0.60B ($600M)** | — | Tiger Global, Insight Partners, Addition, Canaan Partners | GPU-accelerated signed-distance-field (SDF) implicit modeling for rocket nozzles, heat exchangers &amp; lattices |
+| 95 | **Machina Labs** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | AI-Controlled Robotic Dieless Sheet-Metal Forming (RoboCraftsman) | Series C | $170M | **$0.55B ($550M)** | — | Woven Capital (Toyota), Lockheed Martin Ventures, Innovation Endeavors | Dual 7-axis robots with closed-loop force/vision AI forming titanium &amp; aluminum aerospace skins without stamping dies |
+| 96 | **Luminary Cloud** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Physics AI Model Factory &amp; GPU-Native Cloud CFD/CAE | Series B | $187M | **$0.5B** | — | Sutter Hill Ventures | Ex-C3.ai/NASA team generating massive GPU CFD datasets to train custom Physics AI aerodynamic &amp; thermal models in hours |
+| 97 | **Senra Systems** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | AI Wire-Harness Design, BOM Synthesis &amp; Robotic Manufacturing | Series B | $112.5M | **$0.493B ($493M)** | — | Lowercarbon Capital, Interlagos | Ex-SpaceX team automating aerospace, defense, satellite &amp; SMR electrical wire-harness CAD and production |
+| 98 | **Freeform** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Skyfall AI-Controlled Multi-Laser Metal 3D Printing | Series B | $120M | **$0.42B ($420M est.)** | — | Founders Fund, NVentures, Boeing (AE Ventures) | Founders Fund/NVIDIA/Boeing-backed closed-loop melt-pool AI sensing metal printing factory platform |
+| 99 | **SimScale** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Browser-Native Cloud CAE &amp; Embedded Physics AI Foundation Models | Series C | $60.3M | **$0.25B ($250M)** | — | Insight Partners, Draper Esprit (Molten), Earlybird, Union Square Ventures | Cloud CFD/FEA/thermal simulation platform with millisecond Navier AI neural surrogates inside the browser |
+| 100 | **Atomic Industries** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Generative AI Tool-and-Die &amp; Injection Mold Engineering | Series A | $45M | **$0.2B ($200M)** | — | 8VC, Toyota Ventures, Porsche Ventures | Automates ultra-complex injection mold core/cavity geometry, cooling channels &amp; CNC toolpaths |
+| 101 | **Synera** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Agentic Low-Code CAx Workflow Orchestration (CAD + FEA + BOM) | Series B | $60M | **$0.18B ($180M)** | — | Revaia, BMW i Ventures, Spark Capital | Connects CATIA, NX, Ansys &amp; HyperWorks into automated multi-agent mechanical optimization pipelines for BMW &amp; Airbus |
+| 102 | **Zoo (KittyCAD)** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | GPU-Native B-Rep Geometry Engine, KCL &amp; Text-to-CAD API | Series A | $35M | **$0.15B ($150M)** | — | Embedded Ventures, Madrona | First new B-rep CAD geometry kernel in 30 years built from scratch for programmatic &amp; generative AI mechanical design |
+| 103 | **Backflip AI** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Generative 3D Foundation Model for Manufacturable Solid Parts | Series A | $30M | **$0.15B ($150M)** | — | New Enterprise Associates (NEA), Andreessen Horowitz (a16z) | Markforged founders&#x27; 3D spatial neural architecture turning sketches &amp; prompts into CNC/3D-printable mechanical parts |
+| 104 | **Monolith AI** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Self-Learning AI for Intractable Crash &amp; Wind-Tunnel Test Data | Public / Acquired / Big Tech | $20M | **$0.12B ($120M CoreWeave acquisition est.)** | — | CoreWeave (Acquirer); prior: Insight Partners, Pentech, Stanford-StartX | Acquired by CoreWeave; deep learning predicting complex non-linear crash, tire &amp; battery abuse physics from test data |
+| 105 | **BeyondMath** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Unified Generative Multiphysics PDE Solver (UPT) | Pre-Seed / Seed | $20.3M | **$0.09B ($90M)** | — | Cambridge Innovation Capital, UP.Partners, Insight Partners | Universal Physics Transformer solving 3D Navier-Stokes &amp; structural PDEs directly on 100M+ cell meshes 1,000x faster |
+| 106 | **Pasteur Labs** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Neuro-Symbolic Simulation Intelligence &amp; Differentiable Physics | Pre-Seed / Seed | $15M | **$0.08B ($80M)** | — | Threshold Ventures, True Ventures | Builds OSIRIS neuro-symbolic multiphysics surrogates for aerospace, fusion &amp; defense with NASA and Space Force |
+| 107 | **Adam CAD** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Conversational Parametric Text-to-CAD for Mechanical Parts | Pre-Seed / Seed | $8.5M | **$0.045B** | YC YC W25 | TQ Ventures, 8VC | YC W25; generates editable parametric feature trees so mechanical engineers can tweak dimensions after AI synthesis |
+| 108 | **Navasto** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Real-Time 3D GNN Automotive &amp; Aerospace Aerodynamics | Public / Acquired / Big Tech | $5M | **$0.04B ($40M Autodesk acquisition est.)** | — | Autodesk (Acquirer); prior: High-Tech Gründerfonds | Acquired by Autodesk; instantaneous drag, lift &amp; surface pressure predictions inside Alias, Blender &amp; VRED |
+| 109 | **Nox Metals** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Software-Defined Autonomous Industrial Metal Processing Factories | Pre-Seed / Seed | $5M | **$0.03B** | YC YC S25 | Y Combinator | AI-automated metal service centers automating quoting, nesting, laser cutting &amp; logistics for defense/industrial OEMs |
+| 110 | **Aurorin CAD** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Browser-Native AI-First Parametric Mechanical CAD System | Pre-Seed / Seed | $4.5M | **$0.03B ($30M)** | YC W26 | Y Combinator | YC W26; built-from-scratch browser CAD with native natural-language geometry &amp; constraint solving |
+| 111 | **Standard Physics (ex-Inviscid AI)** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Archimedes Swarm CFD &amp; Data-Center Thermal Engine | Pre-Seed / Seed | $2.5M | **$0.03B ($30M est.)** | YC W26 | Y Combinator | YC W26 swarm physics engine running thousands of parallel Reynolds CFD &amp; liquid-cooling simulations |
+| 112 | **Leo AI** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Enterprise Text-to-3D-Assembly &amp; PLM Engineering Brain | Pre-Seed / Seed | $5M | **$0.028B** | — | Flint Capital, TechAviv | Synthesizes full 3D mechanical assemblies, mates &amp; stress calculations grounded in enterprise PDM/PLM vaults |
+| 113 | **twentyfour26** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Autonomous CNC Cells &amp; CAD-to-Toolpath Foundation Models | Pre-Seed / Seed | $1.5M | **$0.025B ($25M est.)** | YC F26 | Y Combinator | YC F26 standardized autonomous CNC machining cells with closed-loop metrology |
+| 114 | **MecAgent** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Agentic SolidWorks &amp; CATIA Feature-Tree Copilot | Pre-Seed / Seed | $3M | **$0.02B ($20M)** | — | Founders, Inc., European deep-tech angels | &quot;Cursor for SolidWorks/CATIA&quot; executing multi-step parametric sketches, extrusions, fillets &amp; ISO checks |
+| 115 | **Mecado** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | CAD-Native Mechanical Assembly &amp; FEA Foundation Model | Pre-Seed / Seed | $2M | **$0.02B ($20M)** | YC F25 | Y Combinator, Link Ventures | YC F25; automates 3D parametric part creation, multi-body assembly mates &amp; structural verification |
+| 116 | **DraftAid** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Automated 3D-CAD-to-2D GD&amp;T Production Drawing Generator | Pre-Seed / Seed | $2M | **$0.018B ($18M)** | YC W24 | Y Combinator, Golden Ventures | YC W24; generates fully dimensioned, ASME Y14.5 GD&amp;T-annotated 2D manufacturing drawings from 3D CAD in seconds |
+| 117 | **Godela** | Mechanical, Aerospace, CAD/CAE &amp; Autonomous Mfg | Prompt-to-Multiphysics Simulation Engine | Pre-Seed / Seed | $2M | **$0.015B** | YC YC S25 | Y Combinator | YC S25; instant physics-informed neural surrogate boundary-condition &amp; field predictions without manual meshing |
+| 118 | **Cerebras** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Wafer-Scale Engine (WSE-3) AI Compute &amp; Physical Simulation Silicon | Public / Acquired / Big Tech | $7.37B | **~$56B IPO (~$66B D1 close; ~$44B Oct-2026 cap)** | — | n/a (IPO) | Public (Nasdaq: CBRS); 4-trillion-transistor wafer-scale processor accelerating frontier AI &amp; exascale field simulations |
+| 119 | **Etched** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Transformer-Hardwired ASIC (Sohu) | Series D | $1.18B | **$21B ($40B–$50B in talks)** | — | Jane Street | Hardwires the Transformer attention &amp; projection math directly into silicon gates for 10x inference throughput |
+| 120 | **SambaNova** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Reconfigurable Dataflow Unit (RDU) Silicon &amp; Enterprise Systems | Series E+ / Growth | $2.10B | **$11B** | — | General Atlantic | Custom dataflow silicon architecture (SN40L) running multi-trillion-parameter models with high memory bandwidth |
+| 121 | **Fractile** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | In-Memory Compute AI Inference Silicon | Series C | $745M | **$7.00B** | — | Thrive Capital, Founders Fund, Lightspeed | $7.0B London chip unicorn ($720M Series C) eliminating HBM bottlenecks via in-memory matrix multiplication |
+| 122 | **Tenstorrent** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Open RISC-V &amp; Tensix AI Chiplet Architecture | Series E+ / Growth | $2.50B | **$6.2B** | — | Samsung, Hyundai Motor Group, AFW Partners | Jim Keller-led open RISC-V &amp; Tensix AI silicon architecture (Blackhole, Quasar) for sovereign &amp; automotive compute |
+| 123 | **Positron** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Memory-Bandwidth-First FPGA &amp; Custom Inference Appliances | Series C | $1.18B | **$5.0B** | — | NEA, James Clark | High-efficiency inference hardware delivering 3x–5x better performance-per-dollar/watt than H100s on memory-bound models |
+| 124 | **Unconventional AI** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Physics-Based Analog &amp; Thermodynamic Neuromorphic Computing | Pre-Seed / Seed | $1.00B | **$4.5B** | — | a16z, Lightspeed (co-leads) | Naveen Rao&#x27;s analog/thermodynamic physical computing architecture targeting 100x energy efficiency |
+| 125 | **Lightmatter** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | 3D Photonic Interconnects (Passage) &amp; Optical Chiplet Packaging | Series D | $850M | **$4.4B** | — | T. Rowe Price | Silicon photonics optical interposer eliminating electrical SerDes bottlenecks across multi-reticle AI accelerators |
+| 126 | **Nexthop AI** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Custom AI Cluster Networking Silicon &amp; Optical Interconnects | Series B | $700M | **$4.2B** | — | Lightspeed | Co-designing hyperscale Ethernet/optical networking hardware and NOS software for 100,000+ GPU clusters |
+| 127 | **Ricursive Intelligence** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Closed-Loop RL Silicon Floorplanning &amp; Physical Design (AlphaChip) | Series A | $335M | **$4.0B** | — | Lightspeed Venture Partners | Founded by Google Brain AlphaChip inventors Anna Goldie &amp; Azalia Mirhoseini; self-improving RL chip design |
+| 128 | **Groq** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Deterministic Tensor Streaming Processor (LPU) Silicon | Series B | $1.80B | **$3.5B ($8.0B Nov-2026 round in talks; post-$20B NVIDIA IP deal)** | — | BlackRock, Cisco, Samsung, Neuberger Berman | Compiler-first deterministic SRAM LPU architecture delivering ultra-low-latency token &amp; control inference |
+| 129 | **Celestial AI** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Photonic Fabric Optical Memory-Compute Interconnects | Public / Acquired / Big Tech | $515M | **$3.50B (Marvell acquisition)** | — | Marvell Technology (Acquirer); prior: USIT, Fidelity, BlackRock, AMD Ventures | Acquired by Marvell for ~$3.5B; optical chiplet interconnect disaggregating HBM memory from XPU compute |
+| 130 | **d-Matrix** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Digital In-Memory Compute (DIMC) Chiplet Architecture (Corsair) | Series C | $426.2M | **$2B** | — | BullhoundCapital, Triatomic Capital, Temasek | 3D SRAM digital in-memory compute chiplets overcoming memory-wall bottlenecks for high-speed AI inference |
+| 131 | **Upscale AI** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Ultra-Low-Latency AI Scale-Up Switch Silicon &amp; Optical Fabrics | Series A | $300M | **$1.50B** | — | Tiger Global, Premji Invest, Xora Innovation (Temasek), Mayfield | Open-standard Ultra Accelerator Link (UALink) &amp; Ultra Ethernet scale-up networking silicon for 100,000-XPU clusters |
+| 132 | **ChipAgents** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Agentic RTL Design, SystemVerilog Verification &amp; EDA Debugging | Series A | $134M | **$0.65B ($650M)** | — | Matter Venture Partners, Bessemer Venture Partners, B Capital | Multi-agent RTL synthesis, UVM testbench generation &amp; waveform root-cause debugging deployed at top semiconductor firms |
+| 133 | **MatX** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Ex-Google TPU Architects&#x27; LLM-Specialized Silicon | Series A | $125M | **$0.65B ($650M)** | — | Spark Capital, Jane Street, Collison brothers, Marvell | Founded by former Google TPU lead architects designing ultra-high-throughput systolic/matmul silicon for frontier labs |
+| 134 | **Cognichip** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Physics-Informed Foundation Model for Conversational Chip Design (ACI) | Series A | $93M | **$0.40B ($400M)** | — | Seligman Ventures, Lux Capital, Mayfield,ert | Artificial Chip Intelligence (ACI) foundation model cutting ASIC development cost by 75% and schedule by 50% |
+| 135 | **Quadric** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Chimera General-Purpose Neural Processing Unit (GPNPU) IP | Series C | $95M | **$0.30B ($300M)** | — | BEENEXT, Uncork Capital, Pear VC, Denso | Licensable unified C++ programmable NPU/DSP silicon IP core for automotive, robotics &amp; edge physical AI |
+| 136 | **Baya Systems** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Software-Defined Chiplet Fabric IP (WeaverPro) &amp; Performance Modeling | Series B | $60M | **$0.25B ($250M)** | — | Maverick Silicon, Matrix Partners, Sutter Hill Ventures | Cycle-accurate digital twin &amp; coherent fabric IP for heterogeneous multi-die chiplet SoCs |
+| 137 | **Point2 Technology** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | RF Dielectric Waveguide Multi-Rack Interconnects (e-Tube) | Series B | $45M | **$0.25B ($250M est.)** | — | NVIDIA, Nautilus Venture Partners, Molex | Backed by direct NVIDIA equity investment (Nov 9, 2026 / SC26) for ultra-low-power multi-rack GPU links |
+| 138 | **Celera Semiconductor** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Spec-to-GDSII Analog &amp; Power IC Automation (Nesto) | Series B | $50M | **$0.22B ($220M)** | — | Maverick Silicon, Eclipse Ventures,Tallwood Venture Capital | Uses Analog Digital Twins &amp; deep learning to compile datasheet specs directly into tape-out-ready analog IC layouts |
+| 139 | **Quilter** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | First-Principles Physics RL for Autonomous PCB Layout | Series B | $40M | **$0.2B** | — | Index Ventures | Compiles schematics into manufacturing-ready multi-layer PCBs in hours using electromagnetic/thermal RL without human priors |
+| 140 | **Flux.ai** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Browser-Native AI Electrical Engineering &amp; Collaborative PCB Copilot | Series B | $49M | **$0.18B** | — | 8VC | Cloud EDA platform where AI agents read 1,000-page component datasheets, wire schematics &amp; auto-route PCBs |
+| 141 | **ChipStack** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Agentic RTL Verification &amp; Testplan Super-Agent | Public / Acquired / Big Tech | $10M | **$0.12B est. (Cadence M&amp;A)** | — | Cadence Design Systems (Acquirer); prior: Walden Catalyst | Acquired by Cadence Design Systems in 2026 to anchor Cadence ChipStack AI Super Agent |
+| 142 | **Astrus** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Deep RL &amp; Monte Carlo Tree Search for Analog/RF IC Layout | Series A | $25M | **$0.10B ($100M)** | — | Caffeinated Capital, Khosla Ventures, General Catalyst | AlphaGo-style reinforcement learning automating custom analog, SerDes &amp; RF transistor layout |
+| 143 | **Diode Computers** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Agentic Hardware-in-the-Loop PCB Design (Zener HDL) &amp; Verification | Series A | $18M | **$0.08B ($80M)** | YC W24 | a16z, Y Combinator | YC S24; end-to-end AI circuit board design paired with automated oscilloscope/thermal camera benchtop verification |
+| 144 | **JITX** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Software-Defined Programmatic Circuit Board Design (DARPA IDEA) | Series A | $12.2M | **$0.075B ($75M)** | YC S18 | Sequoia Capital, Y Combinator, Coatue | Code-driven schematic synthesis, live supply-chain component selection &amp; constraint-solved PCB routing |
+| 145 | **Luminal** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Search-Based GPU Kernel &amp; Graph Compiler | Pre-Seed / Seed | $10M | **$0.06B ($60M)** | YC S25 | Initialized Capital, Y Combinator | YC S25; synthesizes hardware-optimal CUDA/Triton/Metal kernels via automated graph rewrite search |
+| 146 | **PrimisAI** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Generative AI RTL Synthesis, Verification &amp; SoC Security Copilot | Pre-Seed / Seed | $6.5M | **$0.035B ($35M)** | — | Valley Capital Partners, semiconductor angel syndicate | Automates natural-language-to-RTL, formal assertion synthesis &amp; hardware security vulnerability scanning |
+| 147 | **Nyquis** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | AI-Enabled Electrical Grid Telemetry &amp; Line Sensors | Pre-Seed / Seed | $6.3M | **$0.035B ($35M est.)** | — | Gigascale Capital, South Park Commons | SPC-backed ($6.3M Seed Nov 2026) real-time electrical grid capacity &amp; power-electronics sensing |
+| 148 | **Silimate** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Shift-Left RTL Timing, Power &amp; Area (PPA) Prediction Copilot | Pre-Seed / Seed | $4.5M | **$0.028B ($28M)** | YC F24 | Y Combinator, Soma Capital, Champere | YC F24; predicts post-layout PPA bottlenecks directly at the RTL stage before running 24-hour physical synthesis |
+| 149 | **ChipFlow** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Python-to-Silicon Compiler for Custom OEM &amp; Industrial ASICs | Pre-Seed / Seed | $3.5M | **$0.022B ($22M)** | YC W25 | Y Combinator, Fontinalis Partners, Fuel Ventures | YC W25; Amaranth HDL &amp; automated cloud EDA pipeline letting embedded engineers tape out custom ASICs in Python |
+| 150 | **Inversion Semiconductor** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Next-Gen Particle-Beam &amp; High-NA Semiconductor Lithography | Pre-Seed / Seed | $2M | **$0.02B** | YC YC W25 | Y Combinator | YC-backed semiconductor hardware startup developing compact high-throughput lithography systems for sub-nm nodes |
+| 151 | **ByteAsk** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Autonomous C/C++ Firmware &amp; Silicon Verification Agents | Pre-Seed / Seed | $1.5M | **$0.02B ($20M est.)** | YC F26 | Y Combinator, Entrepreneur First | YC F26 formal verification &amp; fuzzing agents for embedded, chip &amp; automotive code |
+| 152 | **Simantic** | Electrical, Analog/RF IC, PCB &amp; Silicon EDA | Virtual Hardware-in-the-Loop &amp; Firmware Co-Simulation | Pre-Seed / Seed | $1.5M | **$0.02B ($20M est.)** | YC F26 | Y Combinator | YC F26 AI-native board &amp; embedded firmware simulation platform |
+
+---
+
+*Report compiled and verified by **CORUM Quantitative AI &amp; Industrial Research** (November 21, 2026). All 152 companies are synchronized in the dedicated **`AI for Engineers`** worksheet tab of **`AI_Startup_Landscape_Three_Circles.xlsx`** (alongside the 923-company Master Database) and mapped interactively in **`ai_for_engineers_network.html`**.*
+</pre>
+    </article>
+  </main>
+  
+<div id='corum-public-bar' style='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;gap:14px;align-items:center;padding:7px 14px;background:#15172e;color:#f3f4fb;font:14px/1.35 system-ui,sans-serif'><span style='flex:1'>CORUM research snapshot, 1 Dec 2026. Research notes produced with AI assistance. Not investment advice. May be wrong or out of date.</span><a href='../reports.html' style='color:#9db4ff'>All reports</a><button type='button' aria-label='Hide this notice' onclick='this.parentNode.remove()' style='background:none;border:1px solid #656b87;color:inherit;border-radius:4px;padding:2px 9px;cursor:pointer'>Hide</button></div><script>if(window.top!==window.self){var b=document.getElementById('corum-public-bar');if(b)b.remove()}</script><script>(function(){var ok=["ai_for_engineers_network.html", "ai_legal_ecosystem_deep_research_report.html", "ai_legal_network.html", "ai_security_cyber_network.html", "ai_security_cybersecurity_ecosystem_deep_research_report.html", "ai_startup_landscape_network.html", "ai_startup_landscape_three_circles_nov2026_report.html", "ai_startup_landscape_three_circles_oct2026_report.html", "ai_startup_systema_site.html", "btc_causal_macro_flow_controller_pang_report.html", "btc_executable_agent_pang_report.html", "btc_pang_perp_outlook_report.html", "btc_political_macro_flow_50k_verdict.html", "btc_whales_halving_mining_mstr_deep_dive.html", "cell_and_gene_network.html", "cell_and_gene_therapies_ecosystem_deep_research_report.html", "corum_ai_for_engineers_deep_dive_report_nov2026.html", "corum_ai_for_engineers_deep_dive_report_oct2026.html", "corum_external_overview_and_economic_trends_oct2026.html", "corum_key_people_impact_database_report.html", "corum_key_people_network.html", "corum_physical_ai_and_robotics_deep_dive_report_nov2026.html", "corum_sector_board_behavior_and_drivers_deep_report.html", "cyrx_cryoport_cgt_cold_chain_monopoly_deep_research_report.html", "defense_ecosystem_network.html", "energy_utilities_grid_ecosystem_deep_research_report.html", "energy_utilities_network.html", "financials_ecosystem_network.html", "financials_private_credit_insurance_ecosystem_deep_research_report.html", "fintech_crypto_blockchain_ecosystem_deep_research_report.html", "fintech_crypto_network.html", "industrials_comms_consumer_reits_ecosystem_deep_research_report.html", "longevity_biotech_ecosystem_deep_research_report.html", "materials_critical_minerals_ecosystem_deep_research_report.html", "materials_ecosystem_network.html", "memory_datacenter_cloud_network.html", "memory_dram_hbm_hyperscaler_cloud_ecosystem_deep_research_report.html", "mxct_maxcyte_electroporation_spl_royalty_engine_deep_research_report.html", "neurodegenerative_diseases_ecosystem_deep_research_report.html", "neurodegenerative_diseases_network.html", "neurodegenerative_network.html", "parkinsons_disease_network.html", "physical_supply_chain_chokepoints_ecosystem_report_nov2026.html", "quantum_ecosystem_deep_research_report.html", "quantum_ecosystem_network.html", "real_economy_network.html", "rice_agent_network.html", "rice_ecosystem_deep_research_report.html", "rice_network.html", "rice_world_model.html", "sector_agents_scenario_analysis.html", "space_ecosystem_deep_research_report.html", "space_ecosystem_network.html", "state_of_global_photonics_manufacturing_and_vietnam_strategy_2026.html", "thermal_acoustic_sensing_ecosystem_deep_research_report.html", "thermal_acoustic_sensing_network.html", "us_government_power_company_network.html", "us_government_secretaries_undersecretaries_congress_company_graph_report.html", "us_healthcare_system_ecosystem_deep_research_report.html", "us_healthcare_system_network.html", "vietnam_law_sme_ai_legal_ecosystem_deep_research_report.html", "vietnam_law_sme_ai_legal_network.html"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^(https?:|mailto:|#)/i.test(h))return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;var p=u.pathname.split('/').pop().toLowerCase();if(/\.(html|md)$/.test(p)||p===''){if(/\/reports\//.test(u.pathname)&&ok.indexOf(p)<0){e.preventDefault();a.title='Not published'}}},true)})();</script></body>
+</html>

@@ -250,2071 +250,319 @@
   </div>
   <main class="content-wrap">
     <article class="article-body">
-      <h1>CORUM SECTOR &amp; SUBSECTOR AGENTS: WHAT-IF SCENARIO SIMULATION REPORT</h1>
-<blockquote>
-<p><strong>Core Architectural Principle</strong>: <em>History is empirical context and base rate, NOT prophecy. The lifecycle stage and structural positioning of each agent change over time, meaning identical macro shocks produce fundamentally divergent forward reaction functions.</em></p>
-</blockquote>
-<ul>
-<li><strong>Coverage</strong>: 12 Major Sectors | 169 Subsectors</li>
-<li><strong>Scenarios Evaluated</strong>: 5 Stress Tests</li>
-<li><strong>Database Location</strong>: <code>db/sector_agents.db</code> (SQLite)</li>
-</ul>
-<hr />
-<h2>1. Executive Summary &amp; Cross-Sector Scenario Matrix</h2>
-<p>The following matrix summarizes the net impact across parent sectors under the four primary stress scenarios:</p>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Sector</th>
-<th style="text-align:left">Subsectors</th>
-<th style="text-align:left">Tariff Escalation Net</th>
-<th style="text-align:left">COVID-Style Shock Net</th>
-<th style="text-align:left">Macro Financial Shock Net</th>
-<th style="text-align:left">AI Supercycle Run-Up Net</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Communications</strong></td>
-<td style="text-align:left">5</td>
-<td style="text-align:left"><code>-0.47</code></td>
-<td style="text-align:left"><code>+0.09</code></td>
-<td style="text-align:left"><code>-0.61</code></td>
-<td style="text-align:left"><code>+0.67</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Consumer</strong></td>
-<td style="text-align:left">17</td>
-<td style="text-align:left"><code>-0.68</code></td>
-<td style="text-align:left"><code>-0.19</code></td>
-<td style="text-align:left"><code>-0.81</code></td>
-<td style="text-align:left"><code>+0.11</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Crypto</strong></td>
-<td style="text-align:left">5</td>
-<td style="text-align:left"><code>-0.49</code></td>
-<td style="text-align:left"><code>+0.83</code></td>
-<td style="text-align:left"><code>-0.96</code></td>
-<td style="text-align:left"><code>+0.40</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Energy</strong></td>
-<td style="text-align:left">12</td>
-<td style="text-align:left"><code>-0.18</code></td>
-<td style="text-align:left"><code>+0.07</code></td>
-<td style="text-align:left"><code>-0.30</code></td>
-<td style="text-align:left"><code>+0.62</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Financials</strong></td>
-<td style="text-align:left">13</td>
-<td style="text-align:left"><code>-0.33</code></td>
-<td style="text-align:left"><code>-0.30</code></td>
-<td style="text-align:left"><code>-0.59</code></td>
-<td style="text-align:left"><code>+0.14</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Healthcare</strong></td>
-<td style="text-align:left">23</td>
-<td style="text-align:left"><code>-0.11</code></td>
-<td style="text-align:left"><code>+0.49</code></td>
-<td style="text-align:left"><code>-0.59</code></td>
-<td style="text-align:left"><code>-0.03</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Industrials</strong></td>
-<td style="text-align:left">29</td>
-<td style="text-align:left"><code>-0.27</code></td>
-<td style="text-align:left"><code>-0.27</code></td>
-<td style="text-align:left"><code>-0.57</code></td>
-<td style="text-align:left"><code>+0.40</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Materials</strong></td>
-<td style="text-align:left">11</td>
-<td style="text-align:left"><code>-0.46</code></td>
-<td style="text-align:left"><code>+0.09</code></td>
-<td style="text-align:left"><code>-0.72</code></td>
-<td style="text-align:left"><code>+0.23</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Real estate</strong></td>
-<td style="text-align:left">8</td>
-<td style="text-align:left"><code>-0.61</code></td>
-<td style="text-align:left"><code>+0.73</code></td>
-<td style="text-align:left"><code>-0.95</code></td>
-<td style="text-align:left"><code>+0.03</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Regions</strong></td>
-<td style="text-align:left">20</td>
-<td style="text-align:left"><code>-0.70</code></td>
-<td style="text-align:left"><code>-0.21</code></td>
-<td style="text-align:left"><code>-0.48</code></td>
-<td style="text-align:left"><code>+0.32</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Technology</strong></td>
-<td style="text-align:left">23</td>
-<td style="text-align:left"><code>-0.37</code></td>
-<td style="text-align:left"><code>+0.68</code></td>
-<td style="text-align:left"><code>-0.58</code></td>
-<td style="text-align:left"><code>+0.80</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Utilities</strong></td>
-<td style="text-align:left">3</td>
-<td style="text-align:left"><code>+0.15</code></td>
-<td style="text-align:left"><code>+0.95</code></td>
-<td style="text-align:left"><code>-0.01</code></td>
-<td style="text-align:left"><code>+0.75</code></td>
-</tr>
-</tbody>
-</table></div>
-<hr />
-<h2>2. In-Depth Scenario Deconstructions</h2>
-<h3>Scenario A: Universal &amp; Strategic Tariff Escalation</h3>
-<p><strong>Macro Inputs</strong>: <code>TARIFFS: +1.5</code>, <code>INFLATION: +0.6</code>, <code>GROWTH: -0.4</code>, <code>CHINA_GROWTH: -0.8</code></p>
-<ul>
-<li><strong>The Historical Trap</strong>: In 2018-2019, US retail and industrial assemblers absorbed tariffs with manageable margin erosion because consumer balance sheets were liquid and inflation was sub-2%.</li>
-<li><strong>The Stage-Evolution Reality Today</strong>: After 3 years of 20%+ cumulative post-pandemic inflation, lower/middle-tier consumer balance sheets are exhausted with credit card delinquencies at 15-year highs. Retailers and consumer hardware assemblers have zero margin absorption cushion.</li>
-<li><strong>Winners &amp; Resilient Subsectors</strong>: Domestic Defense contractors, Merchant Nuclear power, Domestic Steel &amp; Critical Minerals (mandated domestic sourcing subsidies), Utilities.</li>
-<li><strong>Vulnerable Subsectors</strong>: Consumer Discretionary &amp; Retail, Auto assemblers reliant on Mexican/Asian supply chains, Technology Hardware assemblers, China-exposed Semis.</li>
-</ul>
-<h3>Scenario B: COVID-19 Style Exogenous Shock</h3>
-<p><strong>Macro Inputs</strong>: <code>GROWTH: -1.5</code>, <code>FED_RATE: -1.2</code>, <code>OIL_PRICE: -1.4</code>, <code>AI_DEMAND: +0.8</code></p>
-<ul>
-<li><strong>The Historical Trap</strong>: In March 2020, asset-light tech and cloud software surged +100% because capital expenditure was minimal and zero-bound interest rates expanded multiples infinitely.</li>
-<li><strong>The Stage-Evolution Reality Today</strong>: Technology is no longer an asset-light software business. Technology today is a heavy industrial capex industry with $700B+ annual hyperscaler commitments in physical gigawatt substations, nuclear power plants, and specialized data centers. A freeze in global mobility and aggregate growth would stress corporate debt refinancing for AI debt.</li>
-<li><strong>Winners</strong>: Cybersecurity, Mission-Critical Cloud Infrastructure, Telecommunications, Managed Healthcare.</li>
-<li><strong>Vulnerable</strong>: Commercial Real Estate, Airlines &amp; Aerospace, Traditional Energy (physical storage exhaustion), Discretionary Retail.</li>
-</ul>
-<h3>Scenario C: Macro Financial Shock (Stagflation &amp; Liquidity Crunch)</h3>
-<p><strong>Macro Inputs</strong>: <code>OIL_PRICE: +1.5</code>, <code>INFLATION: +1.2</code>, <code>FED_RATE: +0.8</code>, <code>GROWTH: -0.7</code></p>
-<ul>
-<li><strong>Transmission Mechanism</strong>: Energy price spike ($120/bbl Hormuz disruption) forces central banks into hawkish defensiveness, spiking discount rates while real economic growth slows.</li>
-<li><strong>Most Fragile Archetype</strong>: High financial leverage + low pricing power (Regional Banks, Non-Datacenter REITs, Leveraged Clean Tech, Subprime Consumer Credit).</li>
-<li><strong>Hedge Positioning</strong>: Long Integrated Oil &amp; Gas, Merchant Power, Defensive Gold / Critical Materials; short high-duration unhedged real estate and speculative unprofitable tech.</li>
-</ul>
-<h3>Scenario D: AI Supercycle Run-Up &amp; Acceleration</h3>
-<p><strong>Macro Inputs</strong>: <code>AI_DEMAND: +1.5</code>, <code>FED_RATE: +0.2</code>, <code>GROWTH: +0.3</code></p>
-<ul>
-<li><strong>The Stage-Evolution Reality</strong>: The subsectors that benefited in Phase 1 (GPUs) are now meeting physical bottleneck realities. The highest operational torque is shifting to <strong>Power &amp; Grid Infrastructure</strong> (Transformers, Switchgear, Merchant Nuclear, Datacenter Colocation, Cooling Systems).</li>
-<li><strong>Vulnerability Alert</strong>: Hardware semis in <code>PEAK_RISK_MANIA</code> stage trade at extreme multiples where even a 5% capex guidance pause triggers severe multiple contraction.</li>
-</ul>
-<hr />
-<h2>3. Subsector Agent Deep Dives by Sector</h2>
-<h3>Sector: Communications (5 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Comm services</strong></td>
-<td style="text-align:left"><code>XLC</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Telecom carriers</strong></td>
-<td style="text-align:left"><code>IYZ</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Entertainment &amp; streaming</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Gaming &amp; esports</strong></td>
-<td style="text-align:left"><code>ESPO</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Social &amp; digital ads</strong></td>
-<td style="text-align:left"><code>SOCL</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Sector: Consumer (17 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Retail</strong></td>
-<td style="text-align:left"><code>XRT</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Discretionary (broad)</strong></td>
-<td style="text-align:left"><code>XLY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Consumer staples</strong></td>
-<td style="text-align:left"><code>XLP</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Travel/leisure</strong></td>
-<td style="text-align:left"><code>PEJ</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Autos/EV</strong></td>
-<td style="text-align:left"><code>DRIV</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Casinos &amp; sportsbooks</strong></td>
-<td style="text-align:left"><code>BETZ</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Food &amp; beverage</strong></td>
-<td style="text-align:left"><code>PBJ</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Sharing economy &amp; marketplaces</strong></td>
-<td style="text-align:left"><code>IBUY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Luxury goods</strong></td>
-<td style="text-align:left"><code>LUXE</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Vice &amp; specialized consumer</strong></td>
-<td style="text-align:left"><code>MSOS</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Big-box &amp; warehouse clubs</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Home-improvement retail</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Restaurants</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Off-price &amp; apparel retail</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Auto-parts retail</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Food distributors</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Grain &amp; ag processing</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Sector: Crypto (5 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Bitcoin</strong></td>
-<td style="text-align:left"><code>IBIT</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Ethereum</strong></td>
-<td style="text-align:left"><code>ETHA</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Ripple (XRP)</strong></td>
-<td style="text-align:left"><code>XRPR</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Crypto equities</strong></td>
-<td style="text-align:left"><code>WGMI</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Crypto miners</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Sector: Energy (12 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Energy (integrated)</strong></td>
-<td style="text-align:left"><code>XLE</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Oil services</strong></td>
-<td style="text-align:left"><code>OIH</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Natural gas</strong></td>
-<td style="text-align:left"><code>FCG</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Midstream</strong></td>
-<td style="text-align:left"><code>AMLP</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Uranium/nuclear</strong></td>
-<td style="text-align:left"><code>URA</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Clean energy/solar</strong></td>
-<td style="text-align:left"><code>TAN</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Oil refiners</strong></td>
-<td style="text-align:left"><code>CRAK</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Nuclear SMRs &amp; junior uranium</strong></td>
-<td style="text-align:left"><code>NUKZ</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Uranium mining</strong></td>
-<td style="text-align:left"><code>URNM</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Nuclear fuel cycle</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>SMRs &amp; advanced reactors</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Hydrogen &amp; fuel cells</strong></td>
-<td style="text-align:left"><code>HYDR</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Sector: Financials (13 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Banks (money-center)</strong></td>
-<td style="text-align:left"><code>XLF</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Banks (regional)</strong></td>
-<td style="text-align:left"><code>KRE</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Insurance</strong></td>
-<td style="text-align:left"><code>IAK</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Life insurers</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Reinsurance</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Capital markets</strong></td>
-<td style="text-align:left"><code>IAI</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Private credit &amp; BDCs</strong></td>
-<td style="text-align:left"><code>BIZD</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Private equity &amp; alt managers</strong></td>
-<td style="text-align:left"><code>PSP</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Venture capital &amp; accelerators</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>P&amp;C insurance</strong></td>
-<td style="text-align:left"><code>KBWP</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Structured credit &amp; CLOs</strong></td>
-<td style="text-align:left"><code>JAAA</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Free cash flow yield</strong></td>
-<td style="text-align:left"><code>COWZ</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Insurance brokers</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Sector: Healthcare (23 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Healthcare (broad)</strong></td>
-<td style="text-align:left"><code>XLV</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Biotech</strong></td>
-<td style="text-align:left"><code>XBI</code></td>
-<td style="text-align:left">EARLY_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Medical devices</strong></td>
-<td style="text-align:left"><code>IHI</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Pharma</strong></td>
-<td style="text-align:left"><code>XPH</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Health insurers</strong></td>
-<td style="text-align:left"><code>IHF</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Healthcare providers &amp; services</strong></td>
-<td style="text-align:left"><code>XHS</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Telemedicine &amp; digital health</strong></td>
-<td style="text-align:left"><code>HTEC</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Longevity &amp; aging care</strong></td>
-<td style="text-align:left"><code>AGNG</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Weight loss &amp; GLP-1 therapeutics</strong></td>
-<td style="text-align:left"><code>HRTS</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Oncology &amp; clinical biotech</strong></td>
-<td style="text-align:left"><code>ARKG</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Genomics &amp; gene editing</strong></td>
-<td style="text-align:left"><code>GNOM</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Gene editing platforms</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Cell therapy &amp; CAR-T</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">EARLY_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>In-vivo gene therapy</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>RNAi &amp; antisense</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Cell &amp; gene CDMOs</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">EARLY_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Cell &amp; gene tools &amp; reagents</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">EARLY_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Cryogenic cold chain</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Longevity biotech &amp; geroscience</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Metabolic healthspan &amp; muscle-sparing</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Regenerative cell medicine &amp; MSCs</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Late-stage clinical biotech</strong></td>
-<td style="text-align:left"><code>SBIO</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Drug distributors</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Sector: Industrials (29 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Warehouse &amp; logistics automation</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Robotics actuators &amp; precision motion</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Industrials (broad)</strong></td>
-<td style="text-align:left"><code>XLI</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Defense</strong></td>
-<td style="text-align:left"><code>ITA</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Grid &amp; electrical equipment</strong></td>
-<td style="text-align:left"><code>GRID</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Solid rocket motors (chokepoint)</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Conventional ammunition</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Guided missiles &amp; interceptors</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Space</strong></td>
-<td style="text-align:left"><code>ARKX</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Satellites &amp; space comms</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Space launch</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Space systems</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Space solar cells &amp; arrays</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Optical inter-satellite links</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">PEAK_RISK_MANIA</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Lunar &amp; orbital infrastructure</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Transports</strong></td>
-<td style="text-align:left"><code>IYT</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Infrastructure</strong></td>
-<td style="text-align:left"><code>PAVE</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Airlines</strong></td>
-<td style="text-align:left"><code>JETS</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Shipping</strong></td>
-<td style="text-align:left"><code>BOAT</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Waste &amp; environmental services</strong></td>
-<td style="text-align:left"><code>EVX</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Nuclear components &amp; naval propulsion</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Drones &amp; defense tech</strong></td>
-<td style="text-align:left"><code>SHLD</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Maritime freight &amp; dry bulk</strong></td>
-<td style="text-align:left"><code>BDRY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Industrial distributors</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>HVAC &amp; building climate</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Staffing &amp; employment</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Couriers &amp; freight logistics</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Uniform &amp; route services</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Specialty contractors (grid &amp; datacenter builders)</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Sector: Materials (11 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Materials (broad)</strong></td>
-<td style="text-align:left"><code>XLB</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Metals &amp; mining</strong></td>
-<td style="text-align:left"><code>XME</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Copper miners</strong></td>
-<td style="text-align:left"><code>COPX</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Gold miners</strong></td>
-<td style="text-align:left"><code>GDX</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Silver</strong></td>
-<td style="text-align:left"><code>SLV</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Steel</strong></td>
-<td style="text-align:left"><code>SLX</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Lithium</strong></td>
-<td style="text-align:left"><code>LIT</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Rare earths</strong></td>
-<td style="text-align:left"><code>REMX</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Agriculture</strong></td>
-<td style="text-align:left"><code>DBA</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Energy transition metals</strong></td>
-<td style="text-align:left"><code>SETM</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Timber &amp; forestry</strong></td>
-<td style="text-align:left"><code>WOOD</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Sector: Real estate (8 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>REITs (broad)</strong></td>
-<td style="text-align:left"><code>XLRE</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Datacenter REITs</strong></td>
-<td style="text-align:left"><code>DTCR</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Mortgage REITs</strong></td>
-<td style="text-align:left"><code>MORT</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Industrial &amp; logistics REITs</strong></td>
-<td style="text-align:left"><code>INDS</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Office REITs</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Residential REITs</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Homebuilders</strong></td>
-<td style="text-align:left"><code>XHB</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Real-estate services</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">LATE_CYCLE</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Sector: Regions (20 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>China</strong></td>
-<td style="text-align:left"><code>FXI</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Japan</strong></td>
-<td style="text-align:left"><code>EWJ</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Korea</strong></td>
-<td style="text-align:left"><code>EWY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Germany</strong></td>
-<td style="text-align:left"><code>EWG</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>India</strong></td>
-<td style="text-align:left"><code>INDA</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Brazil</strong></td>
-<td style="text-align:left"><code>EWZ</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Argentina</strong></td>
-<td style="text-align:left"><code>ARGT</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Colombia</strong></td>
-<td style="text-align:left"><code>COLO</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Mexico</strong></td>
-<td style="text-align:left"><code>EWW</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>UK</strong></td>
-<td style="text-align:left"><code>EWU</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Taiwan</strong></td>
-<td style="text-align:left"><code>EWT</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Vietnam &amp; Frontier markets</strong></td>
-<td style="text-align:left"><code>VNM</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Chile &amp; Peru (Copper &amp; Lithium)</strong></td>
-<td style="text-align:left"><code>ECH</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Poland</strong></td>
-<td style="text-align:left"><code>EPOL</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Saudi Arabia &amp; Gulf</strong></td>
-<td style="text-align:left"><code>KSA</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Australia</strong></td>
-<td style="text-align:left"><code>EWA</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Canada</strong></td>
-<td style="text-align:left"><code>EWC</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Malaysia</strong></td>
-<td style="text-align:left"><code>EWM</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Indonesia</strong></td>
-<td style="text-align:left"><code>EIDO</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Greece</strong></td>
-<td style="text-align:left"><code>GREK</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Sector: Technology (23 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>AI semiconductors</strong></td>
-<td style="text-align:left"><code>SMH</code></td>
-<td style="text-align:left">PEAK_RISK_MANIA</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Memory</strong></td>
-<td style="text-align:left"><code>DRAM</code></td>
-<td style="text-align:left">PEAK_RISK_MANIA</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>NAND flash</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Hard-disk drives</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Semicap equipment</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>AI networking &amp; optics</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">PEAK_RISK_MANIA</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Cybersecurity</strong></td>
-<td style="text-align:left"><code>CIBR</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Software</strong></td>
-<td style="text-align:left"><code>IGV</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Megacap platforms</strong></td>
-<td style="text-align:left"><code>MAGS</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Quantum computing</strong></td>
-<td style="text-align:left"><code>QTUM</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Post-quantum cryptography</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Quantum photonics &amp; substrates</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Broad tech</strong></td>
-<td style="text-align:left"><code>XLK</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Fintech/payments</strong></td>
-<td style="text-align:left"><code>IPAY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Robotics/automation</strong></td>
-<td style="text-align:left"><code>BOTZ</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Robotaxi &amp; autonomous mobility</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Humanoids &amp; embodied AI</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">PEAK_RISK_MANIA</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Autonomy sensors &amp; LiDAR</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Disruptive growth (long duration)</strong></td>
-<td style="text-align:left"><code>ARKK</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Earth observation</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Cloud infrastructure</strong></td>
-<td style="text-align:left"><code>SKYY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">LOW</td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-<td style="text-align:left"><code>RIDE</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Neocloud (GPU cloud)</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>FRAGILE</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Payroll &amp; HR software</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">MID_CYCLE</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Sector: Utilities (3 Subsectors)</h3>
-<div class='tablewrap'><table>
-<thead>
-<tr>
-<th style="text-align:left">Subsector</th>
-<th style="text-align:left">Primary ETF</th>
-<th style="text-align:left">Lifecycle Stage</th>
-<th style="text-align:left">Pricing Power</th>
-<th style="text-align:left">Debt Load</th>
-<th style="text-align:left">Current Call</th>
-<th style="text-align:left">Simulated Tariff Call</th>
-<th style="text-align:left">Simulated AI Surge Call</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Utilities</strong></td>
-<td style="text-align:left"><code>XLU</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Water infrastructure</strong></td>
-<td style="text-align:left"><code>PHO</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Merchant nuclear power</strong></td>
-<td style="text-align:left"><code>SPY</code></td>
-<td style="text-align:left">STRUCTURAL_TRANSITION</td>
-<td style="text-align:left">MEDIUM</td>
-<td style="text-align:left">HIGH</td>
-<td style="text-align:left"><code>AVOID</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-<td style="text-align:left"><code>EARLY</code></td>
-</tr>
-</tbody>
-</table></div>
-<hr />
-<h2>4. Agent Epistemological Invariant: How Stage Informs the Forward Call</h2>
-<pre><code>  +------------------------------------------------------------------------+
+      <pre style='white-space:pre-wrap;font-family:inherit'># CORUM SECTOR &amp; SUBSECTOR AGENTS: WHAT-IF SCENARIO SIMULATION REPORT
+
+&gt; **Core Architectural Principle**: *History is empirical context and base rate, NOT prophecy. The lifecycle stage and structural positioning of each agent change over time, meaning identical macro shocks produce fundamentally divergent forward reaction functions.*
+
+- **Coverage**: 12 Major Sectors | 169 Subsectors
+- **Scenarios Evaluated**: 5 Stress Tests
+- **Database Location**: `db/sector_agents.db` (SQLite)
+
+---
+
+## 1. Executive Summary &amp; Cross-Sector Scenario Matrix
+
+The following matrix summarizes the net impact across parent sectors under the four primary stress scenarios:
+
+| Sector | Subsectors | Tariff Escalation Net | COVID-Style Shock Net | Macro Financial Shock Net | AI Supercycle Run-Up Net |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Communications** | 5 | `-0.47` | `+0.09` | `-0.61` | `+0.67` |
+| **Consumer** | 17 | `-0.68` | `-0.19` | `-0.81` | `+0.11` |
+| **Crypto** | 5 | `-0.49` | `+0.83` | `-0.96` | `+0.40` |
+| **Energy** | 12 | `-0.18` | `+0.07` | `-0.30` | `+0.62` |
+| **Financials** | 13 | `-0.33` | `-0.30` | `-0.59` | `+0.14` |
+| **Healthcare** | 23 | `-0.11` | `+0.49` | `-0.59` | `-0.03` |
+| **Industrials** | 29 | `-0.27` | `-0.27` | `-0.57` | `+0.40` |
+| **Materials** | 11 | `-0.46` | `+0.09` | `-0.72` | `+0.23` |
+| **Real estate** | 8 | `-0.61` | `+0.73` | `-0.95` | `+0.03` |
+| **Regions** | 20 | `-0.70` | `-0.21` | `-0.48` | `+0.32` |
+| **Technology** | 23 | `-0.37` | `+0.68` | `-0.58` | `+0.80` |
+| **Utilities** | 3 | `+0.15` | `+0.95` | `-0.01` | `+0.75` |
+
+---
+
+## 2. In-Depth Scenario Deconstructions
+
+### Scenario A: Universal &amp; Strategic Tariff Escalation
+**Macro Inputs**: `TARIFFS: +1.5`, `INFLATION: +0.6`, `GROWTH: -0.4`, `CHINA_GROWTH: -0.8`
+
+- **The Historical Trap**: In 2018-2019, US retail and industrial assemblers absorbed tariffs with manageable margin erosion because consumer balance sheets were liquid and inflation was sub-2%.
+- **The Stage-Evolution Reality Today**: After 3 years of 20%+ cumulative post-pandemic inflation, lower/middle-tier consumer balance sheets are exhausted with credit card delinquencies at 15-year highs. Retailers and consumer hardware assemblers have zero margin absorption cushion.
+- **Winners &amp; Resilient Subsectors**: Domestic Defense contractors, Merchant Nuclear power, Domestic Steel &amp; Critical Minerals (mandated domestic sourcing subsidies), Utilities.
+- **Vulnerable Subsectors**: Consumer Discretionary &amp; Retail, Auto assemblers reliant on Mexican/Asian supply chains, Technology Hardware assemblers, China-exposed Semis.
+
+### Scenario B: COVID-19 Style Exogenous Shock
+**Macro Inputs**: `GROWTH: -1.5`, `FED_RATE: -1.2`, `OIL_PRICE: -1.4`, `AI_DEMAND: +0.8`
+
+- **The Historical Trap**: In March 2020, asset-light tech and cloud software surged +100% because capital expenditure was minimal and zero-bound interest rates expanded multiples infinitely.
+- **The Stage-Evolution Reality Today**: Technology is no longer an asset-light software business. Technology today is a heavy industrial capex industry with $700B+ annual hyperscaler commitments in physical gigawatt substations, nuclear power plants, and specialized data centers. A freeze in global mobility and aggregate growth would stress corporate debt refinancing for AI debt.
+- **Winners**: Cybersecurity, Mission-Critical Cloud Infrastructure, Telecommunications, Managed Healthcare.
+- **Vulnerable**: Commercial Real Estate, Airlines &amp; Aerospace, Traditional Energy (physical storage exhaustion), Discretionary Retail.
+
+### Scenario C: Macro Financial Shock (Stagflation &amp; Liquidity Crunch)
+**Macro Inputs**: `OIL_PRICE: +1.5`, `INFLATION: +1.2`, `FED_RATE: +0.8`, `GROWTH: -0.7`
+
+- **Transmission Mechanism**: Energy price spike ($120/bbl Hormuz disruption) forces central banks into hawkish defensiveness, spiking discount rates while real economic growth slows.
+- **Most Fragile Archetype**: High financial leverage + low pricing power (Regional Banks, Non-Datacenter REITs, Leveraged Clean Tech, Subprime Consumer Credit).
+- **Hedge Positioning**: Long Integrated Oil &amp; Gas, Merchant Power, Defensive Gold / Critical Materials; short high-duration unhedged real estate and speculative unprofitable tech.
+
+### Scenario D: AI Supercycle Run-Up &amp; Acceleration
+**Macro Inputs**: `AI_DEMAND: +1.5`, `FED_RATE: +0.2`, `GROWTH: +0.3`
+
+- **The Stage-Evolution Reality**: The subsectors that benefited in Phase 1 (GPUs) are now meeting physical bottleneck realities. The highest operational torque is shifting to **Power &amp; Grid Infrastructure** (Transformers, Switchgear, Merchant Nuclear, Datacenter Colocation, Cooling Systems).
+- **Vulnerability Alert**: Hardware semis in `PEAK_RISK_MANIA` stage trade at extreme multiples where even a 5% capex guidance pause triggers severe multiple contraction.
+
+---
+
+## 3. Subsector Agent Deep Dives by Sector
+
+### Sector: Communications (5 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Comm services** | `XLC` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Telecom carriers** | `IYZ` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Entertainment &amp; streaming** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Gaming &amp; esports** | `ESPO` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Social &amp; digital ads** | `SOCL` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+
+### Sector: Consumer (17 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Retail** | `XRT` | LATE_CYCLE | LOW | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Discretionary (broad)** | `XLY` | LATE_CYCLE | LOW | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Consumer staples** | `XLP` | LATE_CYCLE | LOW | MEDIUM | `RIDE` | `RIDE` | `RIDE` |
+| **Travel/leisure** | `PEJ` | LATE_CYCLE | LOW | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Autos/EV** | `DRIV` | LATE_CYCLE | LOW | MEDIUM | `FRAGILE` | `AVOID` | `FRAGILE` |
+| **Casinos &amp; sportsbooks** | `BETZ` | LATE_CYCLE | LOW | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Food &amp; beverage** | `PBJ` | LATE_CYCLE | LOW | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Sharing economy &amp; marketplaces** | `IBUY` | LATE_CYCLE | LOW | MEDIUM | `EARLY` | `AVOID` | `RIDE` |
+| **Luxury goods** | `LUXE` | LATE_CYCLE | LOW | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Vice &amp; specialized consumer** | `MSOS` | LATE_CYCLE | LOW | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Big-box &amp; warehouse clubs** | `SPY` | LATE_CYCLE | LOW | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Home-improvement retail** | `SPY` | LATE_CYCLE | LOW | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Restaurants** | `SPY` | LATE_CYCLE | LOW | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Off-price &amp; apparel retail** | `SPY` | LATE_CYCLE | LOW | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Auto-parts retail** | `SPY` | LATE_CYCLE | LOW | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Food distributors** | `SPY` | LATE_CYCLE | LOW | MEDIUM | `FRAGILE` | `FRAGILE` | `FRAGILE` |
+| **Grain &amp; ag processing** | `SPY` | LATE_CYCLE | LOW | MEDIUM | `RIDE` | `RIDE` | `RIDE` |
+
+### Sector: Crypto (5 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Bitcoin** | `IBIT` | STRUCTURAL_TRANSITION | HIGH | LOW | `AVOID` | `AVOID` | `EARLY` |
+| **Ethereum** | `ETHA` | STRUCTURAL_TRANSITION | HIGH | LOW | `AVOID` | `AVOID` | `EARLY` |
+| **Ripple (XRP)** | `XRPR` | STRUCTURAL_TRANSITION | HIGH | LOW | `AVOID` | `AVOID` | `EARLY` |
+| **Crypto equities** | `WGMI` | STRUCTURAL_TRANSITION | HIGH | LOW | `AVOID` | `AVOID` | `EARLY` |
+| **Crypto miners** | `SPY` | STRUCTURAL_TRANSITION | HIGH | LOW | `AVOID` | `AVOID` | `EARLY` |
+
+### Sector: Energy (12 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Energy (integrated)** | `XLE` | MID_CYCLE | MEDIUM | LOW | `RIDE` | `AVOID` | `RIDE` |
+| **Oil services** | `OIH` | MID_CYCLE | MEDIUM | LOW | `FRAGILE` | `AVOID` | `EARLY` |
+| **Natural gas** | `FCG` | MID_CYCLE | MEDIUM | LOW | `FRAGILE` | `AVOID` | `EARLY` |
+| **Midstream** | `AMLP` | MID_CYCLE | MEDIUM | LOW | `RIDE` | `FRAGILE` | `RIDE` |
+| **Uranium/nuclear** | `URA` | MID_CYCLE | MEDIUM | LOW | `AVOID` | `AVOID` | `EARLY` |
+| **Clean energy/solar** | `TAN` | MID_CYCLE | MEDIUM | LOW | `AVOID` | `AVOID` | `EARLY` |
+| **Oil refiners** | `CRAK` | MID_CYCLE | MEDIUM | LOW | `RIDE` | `FRAGILE` | `RIDE` |
+| **Nuclear SMRs &amp; junior uranium** | `NUKZ` | STRUCTURAL_TRANSITION | HIGH | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Uranium mining** | `URNM` | MID_CYCLE | MEDIUM | LOW | `AVOID` | `AVOID` | `EARLY` |
+| **Nuclear fuel cycle** | `SPY` | STRUCTURAL_TRANSITION | HIGH | MEDIUM | `AVOID` | `EARLY` | `EARLY` |
+| **SMRs &amp; advanced reactors** | `SPY` | MID_CYCLE | MEDIUM | LOW | `AVOID` | `EARLY` | `EARLY` |
+| **Hydrogen &amp; fuel cells** | `HYDR` | MID_CYCLE | MEDIUM | LOW | `AVOID` | `AVOID` | `EARLY` |
+
+### Sector: Financials (13 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Banks (money-center)** | `XLF` | MID_CYCLE | MEDIUM | MEDIUM | `EARLY` | `AVOID` | `RIDE` |
+| **Banks (regional)** | `KRE` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Insurance** | `IAK` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Life insurers** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `RIDE` | `RIDE` |
+| **Reinsurance** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `RIDE` | `RIDE` |
+| **Capital markets** | `IAI` | MID_CYCLE | MEDIUM | MEDIUM | `EARLY` | `AVOID` | `RIDE` |
+| **Private credit &amp; BDCs** | `BIZD` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Private equity &amp; alt managers** | `PSP` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Venture capital &amp; accelerators** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `FRAGILE` |
+| **P&amp;C insurance** | `KBWP` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Structured credit &amp; CLOs** | `JAAA` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Free cash flow yield** | `COWZ` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Insurance brokers** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+
+### Sector: Healthcare (23 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Healthcare (broad)** | `XLV` | MID_CYCLE | HIGH | MEDIUM | `RIDE` | `RIDE` | `RIDE` |
+| **Biotech** | `XBI` | EARLY_CYCLE | HIGH | LOW | `RIDE` | `FRAGILE` | `FRAGILE` |
+| **Medical devices** | `IHI` | MID_CYCLE | HIGH | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Pharma** | `XPH` | MID_CYCLE | HIGH | MEDIUM | `RIDE` | `AVOID` | `FRAGILE` |
+| **Health insurers** | `IHF` | MID_CYCLE | HIGH | MEDIUM | `RIDE` | `RIDE` | `RIDE` |
+| **Healthcare providers &amp; services** | `XHS` | MID_CYCLE | HIGH | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Telemedicine &amp; digital health** | `HTEC` | MID_CYCLE | HIGH | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Longevity &amp; aging care** | `AGNG` | MID_CYCLE | HIGH | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Weight loss &amp; GLP-1 therapeutics** | `HRTS` | MID_CYCLE | HIGH | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Oncology &amp; clinical biotech** | `ARKG` | MID_CYCLE | HIGH | MEDIUM | `FRAGILE` | `AVOID` | `AVOID` |
+| **Genomics &amp; gene editing** | `GNOM` | MID_CYCLE | HIGH | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Gene editing platforms** | `SPY` | MID_CYCLE | HIGH | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Cell therapy &amp; CAR-T** | `SPY` | EARLY_CYCLE | HIGH | LOW | `FRAGILE` | `AVOID` | `AVOID` |
+| **In-vivo gene therapy** | `SPY` | MID_CYCLE | HIGH | MEDIUM | `AVOID` | `EARLY` | `AVOID` |
+| **RNAi &amp; antisense** | `SPY` | MID_CYCLE | HIGH | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Cell &amp; gene CDMOs** | `SPY` | EARLY_CYCLE | HIGH | LOW | `RIDE` | `RIDE` | `RIDE` |
+| **Cell &amp; gene tools &amp; reagents** | `SPY` | EARLY_CYCLE | HIGH | LOW | `FRAGILE` | `EARLY` | `FRAGILE` |
+| **Cryogenic cold chain** | `SPY` | MID_CYCLE | HIGH | MEDIUM | `RIDE` | `RIDE` | `RIDE` |
+| **Longevity biotech &amp; geroscience** | `SPY` | MID_CYCLE | HIGH | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Metabolic healthspan &amp; muscle-sparing** | `SPY` | MID_CYCLE | HIGH | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Regenerative cell medicine &amp; MSCs** | `SPY` | MID_CYCLE | HIGH | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Late-stage clinical biotech** | `SBIO` | MID_CYCLE | HIGH | MEDIUM | `FRAGILE` | `AVOID` | `AVOID` |
+| **Drug distributors** | `SPY` | MID_CYCLE | HIGH | MEDIUM | `RIDE` | `RIDE` | `RIDE` |
+
+### Sector: Industrials (29 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Warehouse &amp; logistics automation** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `RIDE` | `RIDE` | `RIDE` |
+| **Robotics actuators &amp; precision motion** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Industrials (broad)** | `XLI` | LATE_CYCLE | MEDIUM | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Defense** | `ITA` | STRUCTURAL_TRANSITION | HIGH | MEDIUM | `AVOID` | `EARLY` | `AVOID` |
+| **Grid &amp; electrical equipment** | `GRID` | LATE_CYCLE | MEDIUM | MEDIUM | `RIDE` | `RIDE` | `RIDE` |
+| **Solid rocket motors (chokepoint)** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `EARLY` | `EARLY` | `EARLY` |
+| **Conventional ammunition** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Guided missiles &amp; interceptors** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Space** | `ARKX` | STRUCTURAL_TRANSITION | HIGH | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Satellites &amp; space comms** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Space launch** | `SPY` | STRUCTURAL_TRANSITION | HIGH | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Space systems** | `SPY` | STRUCTURAL_TRANSITION | HIGH | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Space solar cells &amp; arrays** | `SPY` | STRUCTURAL_TRANSITION | HIGH | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Optical inter-satellite links** | `SPY` | PEAK_RISK_MANIA | HIGH | LOW | `AVOID` | `AVOID` | `EARLY` |
+| **Lunar &amp; orbital infrastructure** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Transports** | `IYT` | LATE_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Infrastructure** | `PAVE` | LATE_CYCLE | MEDIUM | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Airlines** | `JETS` | LATE_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Shipping** | `BOAT` | LATE_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Waste &amp; environmental services** | `EVX` | LATE_CYCLE | MEDIUM | MEDIUM | `EARLY` | `AVOID` | `RIDE` |
+| **Nuclear components &amp; naval propulsion** | `SPY` | STRUCTURAL_TRANSITION | HIGH | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Drones &amp; defense tech** | `SHLD` | LATE_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Maritime freight &amp; dry bulk** | `BDRY` | LATE_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Industrial distributors** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **HVAC &amp; building climate** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Staffing &amp; employment** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Couriers &amp; freight logistics** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Uniform &amp; route services** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Specialty contractors (grid &amp; datacenter builders)** | `SPY` | LATE_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+
+### Sector: Materials (11 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Materials (broad)** | `XLB` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `EARLY` | `EARLY` |
+| **Metals &amp; mining** | `XME` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Copper miners** | `COPX` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Gold miners** | `GDX` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Silver** | `SLV` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Steel** | `SLX` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Lithium** | `LIT` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Rare earths** | `REMX` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `EARLY` | `AVOID` |
+| **Agriculture** | `DBA` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Energy transition metals** | `SETM` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Timber &amp; forestry** | `WOOD` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+
+### Sector: Real estate (8 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **REITs (broad)** | `XLRE` | LATE_CYCLE | LOW | HIGH | `EARLY` | `AVOID` | `EARLY` |
+| **Datacenter REITs** | `DTCR` | STRUCTURAL_TRANSITION | HIGH | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Mortgage REITs** | `MORT` | LATE_CYCLE | LOW | HIGH | `AVOID` | `AVOID` | `AVOID` |
+| **Industrial &amp; logistics REITs** | `INDS` | LATE_CYCLE | LOW | HIGH | `AVOID` | `AVOID` | `EARLY` |
+| **Office REITs** | `SPY` | LATE_CYCLE | LOW | HIGH | `AVOID` | `AVOID` | `AVOID` |
+| **Residential REITs** | `SPY` | LATE_CYCLE | LOW | HIGH | `AVOID` | `AVOID` | `AVOID` |
+| **Homebuilders** | `XHB` | LATE_CYCLE | LOW | HIGH | `AVOID` | `AVOID` | `AVOID` |
+| **Real-estate services** | `SPY` | LATE_CYCLE | LOW | HIGH | `AVOID` | `AVOID` | `AVOID` |
+
+### Sector: Regions (20 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **China** | `FXI` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Japan** | `EWJ` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Korea** | `EWY` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `FRAGILE` | `EARLY` |
+| **Germany** | `EWG` | MID_CYCLE | MEDIUM | MEDIUM | `EARLY` | `AVOID` | `RIDE` |
+| **India** | `INDA` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Brazil** | `EWZ` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Argentina** | `ARGT` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `AVOID` |
+| **Colombia** | `COLO` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Mexico** | `EWW` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **UK** | `EWU` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Taiwan** | `EWT` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `FRAGILE` | `RIDE` |
+| **Vietnam &amp; Frontier markets** | `VNM` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Chile &amp; Peru (Copper &amp; Lithium)** | `ECH` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Poland** | `EPOL` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Saudi Arabia &amp; Gulf** | `KSA` | MID_CYCLE | MEDIUM | MEDIUM | `EARLY` | `AVOID` | `RIDE` |
+| **Australia** | `EWA` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Canada** | `EWC` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Malaysia** | `EWM` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Indonesia** | `EIDO` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Greece** | `GREK` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+
+### Sector: Technology (23 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **AI semiconductors** | `SMH` | PEAK_RISK_MANIA | HIGH | LOW | `RIDE` | `FRAGILE` | `RIDE` |
+| **Memory** | `DRAM` | PEAK_RISK_MANIA | HIGH | LOW | `RIDE` | `RIDE` | `RIDE` |
+| **NAND flash** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `FRAGILE` | `EARLY` |
+| **Hard-disk drives** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Semicap equipment** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **AI networking &amp; optics** | `SPY` | PEAK_RISK_MANIA | HIGH | LOW | `RIDE` | `FRAGILE` | `RIDE` |
+| **Cybersecurity** | `CIBR` | MID_CYCLE | MEDIUM | LOW | `RIDE` | `RIDE` | `RIDE` |
+| **Software** | `IGV` | MID_CYCLE | MEDIUM | LOW | `EARLY` | `AVOID` | `RIDE` |
+| **Megacap platforms** | `MAGS` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `RIDE` | `RIDE` |
+| **Quantum computing** | `QTUM` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Post-quantum cryptography** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Quantum photonics &amp; substrates** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Broad tech** | `XLK` | MID_CYCLE | MEDIUM | MEDIUM | `RIDE` | `AVOID` | `RIDE` |
+| **Fintech/payments** | `IPAY` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `AVOID` |
+| **Robotics/automation** | `BOTZ` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Robotaxi &amp; autonomous mobility** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Humanoids &amp; embodied AI** | `SPY` | PEAK_RISK_MANIA | HIGH | LOW | `AVOID` | `AVOID` | `EARLY` |
+| **Autonomy sensors &amp; LiDAR** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Disruptive growth (long duration)** | `ARKK` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Earth observation** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `AVOID` | `AVOID` | `EARLY` |
+| **Cloud infrastructure** | `SKYY` | MID_CYCLE | MEDIUM | LOW | `RIDE` | `RIDE` | `RIDE` |
+| **Neocloud (GPU cloud)** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `FRAGILE` | `AVOID` | `EARLY` |
+| **Payroll &amp; HR software** | `SPY` | MID_CYCLE | MEDIUM | MEDIUM | `EARLY` | `AVOID` | `EARLY` |
+
+### Sector: Utilities (3 Subsectors)
+
+| Subsector | Primary ETF | Lifecycle Stage | Pricing Power | Debt Load | Current Call | Simulated Tariff Call | Simulated AI Surge Call |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Utilities** | `XLU` | STRUCTURAL_TRANSITION | MEDIUM | HIGH | `AVOID` | `AVOID` | `EARLY` |
+| **Water infrastructure** | `PHO` | STRUCTURAL_TRANSITION | MEDIUM | HIGH | `AVOID` | `AVOID` | `EARLY` |
+| **Merchant nuclear power** | `SPY` | STRUCTURAL_TRANSITION | MEDIUM | HIGH | `AVOID` | `EARLY` | `EARLY` |
+
+---
+
+## 4. Agent Epistemological Invariant: How Stage Informs the Forward Call
+
+```
+  +------------------------------------------------------------------------+
   |  EMPIRICAL HISTORY (Base Rate)  --&gt;  STAGE AUDIT  --&gt;  FORWARD CALL    |
   |  2018-19: -19% DD, then +34%          2026: 34% Capex   Call: FRAGILE  |
   |  2020:    -28% DD, then +68%          AI Debt: $4.1T    Action: COLLAR |
   +------------------------------------------------------------------------+
-</code></pre>
-<ol>
-<li><strong>Self-History Querying</strong>: When evaluated, each agent queries its historical footprints across <code>tariff_trade_war</code>, <code>covid_exogenous_shock</code>, <code>rate_inflation_shock</code>, and <code>ai_supercycle_runup</code>.</li>
-<li><strong>Auditing the Stage</strong>: The agent evaluates whether its debt, valuation, and supply conditions match the historical precedent. If conditions have evolved from <code>EARLY_CYCLE</code> to <code>PEAK_RISK_MANIA</code>, historical resilience cannot be assumed.</li>
-<li><strong>Dynamic Hedging</strong>: Hedging strategies are tailored specifically to the stage: in early-cycle stages, dips are accumulated; in late-cycle or mania stages, equity exposure is collared or paired with defensive offsets.</li>
-</ol>
+```
 
+1. **Self-History Querying**: When evaluated, each agent queries its historical footprints across `tariff_trade_war`, `covid_exogenous_shock`, `rate_inflation_shock`, and `ai_supercycle_runup`.
+2. **Auditing the Stage**: The agent evaluates whether its debt, valuation, and supply conditions match the historical precedent. If conditions have evolved from `EARLY_CYCLE` to `PEAK_RISK_MANIA`, historical resilience cannot be assumed.
+3. **Dynamic Hedging**: Hedging strategies are tailored specifically to the stage: in early-cycle stages, dips are accumulated; in late-cycle or mania stages, equity exposure is collared or paired with defensive offsets.
+</pre>
     </article>
   </main>
   
-<div id='corum-public-bar' style='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;gap:14px;align-items:center;padding:7px 14px;background:#15172e;color:#f3f4fb;font:14px/1.35 system-ui,sans-serif'><span style='flex:1'>CORUM research snapshot, 19 Nov 2026. Research notes produced with AI assistance. Not investment advice. May be wrong or out of date.</span><a href='../reports.html' style='color:#9db4ff'>All reports</a><button type='button' aria-label='Hide this notice' onclick='this.parentNode.remove()' style='background:none;border:1px solid #656b87;color:inherit;border-radius:4px;padding:2px 9px;cursor:pointer'>Hide</button></div><script>if(window.top!==window.self){var b=document.getElementById('corum-public-bar');if(b)b.remove()}</script><script>(function(){var ok=["ai_for_engineers_network.html", "ai_legal_ecosystem_deep_research_report.html", "ai_legal_network.html", "ai_security_cyber_network.html", "ai_security_cybersecurity_ecosystem_deep_research_report.html", "ai_startup_landscape_network.html", "ai_startup_landscape_three_circles_oct2026_report.html", "cell_and_gene_network.html", "cell_and_gene_therapies_ecosystem_deep_research_report.html", "corum_ai_for_engineers_deep_dive_report_oct2026.html", "corum_external_overview_and_economic_trends_oct2026.html", "corum_physical_ai_and_robotics_deep_dive_report_nov2026.html", "corum_sector_board_behavior_and_drivers_deep_report.html", "cyrx_cryoport_cgt_cold_chain_monopoly_deep_research_report.html", "defense_ecosystem_network.html", "energy_utilities_grid_ecosystem_deep_research_report.html", "energy_utilities_network.html", "financials_ecosystem_network.html", "financials_private_credit_insurance_ecosystem_deep_research_report.html", "fintech_crypto_blockchain_ecosystem_deep_research_report.html", "fintech_crypto_network.html", "industrials_comms_consumer_reits_ecosystem_deep_research_report.html", "longevity_biotech_ecosystem_deep_research_report.html", "materials_critical_minerals_ecosystem_deep_research_report.html", "materials_ecosystem_network.html", "memory_datacenter_cloud_network.html", "memory_dram_hbm_hyperscaler_cloud_ecosystem_deep_research_report.html", "mxct_maxcyte_electroporation_spl_royalty_engine_deep_research_report.html", "neurodegenerative_diseases_ecosystem_deep_research_report.html", "neurodegenerative_diseases_network.html", "neurodegenerative_network.html", "parkinsons_disease_network.html", "quantum_ecosystem_deep_research_report.html", "quantum_ecosystem_network.html", "real_economy_network.html", "sector_agents_scenario_analysis.html", "space_ecosystem_deep_research_report.html", "space_ecosystem_network.html", "state_of_global_photonics_manufacturing_and_vietnam_strategy_2026.html", "thermal_acoustic_sensing_ecosystem_deep_research_report.html", "thermal_acoustic_sensing_network.html", "us_government_power_company_network.html", "us_government_secretaries_undersecretaries_congress_company_graph_report.html", "us_healthcare_system_ecosystem_deep_research_report.html", "us_healthcare_system_network.html"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^(https?:|mailto:|#)/i.test(h))return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;var p=u.pathname.split('/').pop().toLowerCase();if(/\.(html|md)$/.test(p)||p===''){if(/\/reports\//.test(u.pathname)&&ok.indexOf(p)<0){e.preventDefault();a.title='Not published'}}},true)})();</script></body>
+<div id='corum-public-bar' style='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;gap:14px;align-items:center;padding:7px 14px;background:#15172e;color:#f3f4fb;font:14px/1.35 system-ui,sans-serif'><span style='flex:1'>CORUM research snapshot, 1 Dec 2026. Research notes produced with AI assistance. Not investment advice. May be wrong or out of date.</span><a href='../reports.html' style='color:#9db4ff'>All reports</a><button type='button' aria-label='Hide this notice' onclick='this.parentNode.remove()' style='background:none;border:1px solid #656b87;color:inherit;border-radius:4px;padding:2px 9px;cursor:pointer'>Hide</button></div><script>if(window.top!==window.self){var b=document.getElementById('corum-public-bar');if(b)b.remove()}</script><script>(function(){var ok=["ai_for_engineers_network.html", "ai_legal_ecosystem_deep_research_report.html", "ai_legal_network.html", "ai_security_cyber_network.html", "ai_security_cybersecurity_ecosystem_deep_research_report.html", "ai_startup_landscape_network.html", "ai_startup_landscape_three_circles_nov2026_report.html", "ai_startup_landscape_three_circles_oct2026_report.html", "ai_startup_systema_site.html", "btc_causal_macro_flow_controller_pang_report.html", "btc_executable_agent_pang_report.html", "btc_pang_perp_outlook_report.html", "btc_political_macro_flow_50k_verdict.html", "btc_whales_halving_mining_mstr_deep_dive.html", "cell_and_gene_network.html", "cell_and_gene_therapies_ecosystem_deep_research_report.html", "corum_ai_for_engineers_deep_dive_report_nov2026.html", "corum_ai_for_engineers_deep_dive_report_oct2026.html", "corum_external_overview_and_economic_trends_oct2026.html", "corum_key_people_impact_database_report.html", "corum_key_people_network.html", "corum_physical_ai_and_robotics_deep_dive_report_nov2026.html", "corum_sector_board_behavior_and_drivers_deep_report.html", "cyrx_cryoport_cgt_cold_chain_monopoly_deep_research_report.html", "defense_ecosystem_network.html", "energy_utilities_grid_ecosystem_deep_research_report.html", "energy_utilities_network.html", "financials_ecosystem_network.html", "financials_private_credit_insurance_ecosystem_deep_research_report.html", "fintech_crypto_blockchain_ecosystem_deep_research_report.html", "fintech_crypto_network.html", "industrials_comms_consumer_reits_ecosystem_deep_research_report.html", "longevity_biotech_ecosystem_deep_research_report.html", "materials_critical_minerals_ecosystem_deep_research_report.html", "materials_ecosystem_network.html", "memory_datacenter_cloud_network.html", "memory_dram_hbm_hyperscaler_cloud_ecosystem_deep_research_report.html", "mxct_maxcyte_electroporation_spl_royalty_engine_deep_research_report.html", "neurodegenerative_diseases_ecosystem_deep_research_report.html", "neurodegenerative_diseases_network.html", "neurodegenerative_network.html", "parkinsons_disease_network.html", "physical_supply_chain_chokepoints_ecosystem_report_nov2026.html", "quantum_ecosystem_deep_research_report.html", "quantum_ecosystem_network.html", "real_economy_network.html", "rice_agent_network.html", "rice_ecosystem_deep_research_report.html", "rice_network.html", "rice_world_model.html", "sector_agents_scenario_analysis.html", "space_ecosystem_deep_research_report.html", "space_ecosystem_network.html", "state_of_global_photonics_manufacturing_and_vietnam_strategy_2026.html", "thermal_acoustic_sensing_ecosystem_deep_research_report.html", "thermal_acoustic_sensing_network.html", "us_government_power_company_network.html", "us_government_secretaries_undersecretaries_congress_company_graph_report.html", "us_healthcare_system_ecosystem_deep_research_report.html", "us_healthcare_system_network.html", "vietnam_law_sme_ai_legal_ecosystem_deep_research_report.html", "vietnam_law_sme_ai_legal_network.html"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^(https?:|mailto:|#)/i.test(h))return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;var p=u.pathname.split('/').pop().toLowerCase();if(/\.(html|md)$/.test(p)||p===''){if(/\/reports\//.test(u.pathname)&&ok.indexOf(p)<0){e.preventDefault();a.title='Not published'}}},true)})();</script></body>
 </html>

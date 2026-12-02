@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CORUM Key People Intelligence Database &amp; Impact Factor Report (v2.0 Live-Pulled) · CORUM Research</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      --ground: #faf8f3;
+      --paper: #fdfcf9;
+      --line: #e4ded3;
+      --line-soft: #efe9df;
+      --sand: #f1ece2;
+      --ink: #16191d;
+      --muted: #5f656c;
+      --teal: #1d4e5f;
+      --gold: #8a6d1f;
+      --gold-ink: #735a14;
+      --green: #14614a;
+      --red: #9c2f22;
+      --green-bg: #e1efe8;
+      --red-bg: #f6e3df;
+      --amber-bg: #fbf3e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--teal);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all .15s ease;
+    }
+    .back-btn:hover {
+      border-color: var(--teal);
+      background: var(--sand);
+    }
+    .badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #fff;
+    }
+    .stats {
+      margin-left: auto;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .action-btn {
+      font: inherit;
+      font-size: 12px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .action-btn:hover { border-color: var(--teal); }
+    .content-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+    .article-header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font-family: Newsreader, Georgia, serif;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 12px 0 16px;
+      color: var(--ink);
+    }
+    h2 {
+      font-family: Newsreader, Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+      margin: 36px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--ink);
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 24px 0 10px;
+      color: var(--ink);
+    }
+    h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 18px 0 8px;
+    }
+    p, ul, ol {
+      margin: 0 0 16px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    a {
+      color: var(--teal);
+      text-underline-offset: 3px;
+    }
+    a.ticker-chip {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 6px;
+      margin: 0 2px;
+      background: #eef4f6;
+      border: 1px solid #c8d9df;
+      border-radius: 4px;
+      color: var(--teal);
+      text-decoration: none;
+    }
+    a.ticker-chip:hover {
+      background: var(--teal);
+      color: #fff;
+    }
+    .tablewrap {
+      overflow-x: auto;
+      margin: 20px 0 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: var(--sand);
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover td {
+      background: #fbf9f5;
+    }
+    code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      background: var(--sand);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: #f4eee2;
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+    }
+    blockquote {
+      margin: 18px 0;
+      padding: 12px 18px;
+      background: var(--amber-bg);
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+      font-size: 13.5px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 32px 0;
+    }
+    .article-body img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 20px auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 6px;
+    }
+    @media (max-width: 768px) {
+      .content-wrap { padding: 20px 16px 60px; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 20px; }
+      .topbar { padding: 8px 14px; }
+      .stats { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="../index.html" target="_top" class="back-btn">← Back to CORUM Reports</a>
+    <span class="badge">Institutional Research</span>
+    <span class="stats">76 min read · 16,702 words · 2026-11-30</span>
+    
+    <button onclick="window.print()" class="action-btn">Print / PDF</button>
+  </div>
+  <main class="content-wrap">
+    <article class="article-body">
+      <pre style='white-space:pre-wrap;font-family:inherit'># CORUM Key People Intelligence Database &amp; Impact Factor Report (v2.0 Live-Pulled)
+
+**As-of Date:** 2026-11-30  |  **Formula Version:** `CIF-v2.0`  |  **Input Fingerprint:** `5bd9d1cd86dbc94e`
+
+## 1. Executive Summary &amp; Live Primary-Source Footprint
+
+This database extends the CORUM investment intelligence platform from macro/sector nodes and listed equities to the **human decision-makers, capital allocators, regulators, corporate interlock directors, Congressional committee chairs, Super PAC financiers, and K-Street intermediaries** who inject shocks into the CORUM causal graph. Every record is grounded strictly in live CORUM data (`connections.db`, `company_graph.json`, `key_people.db`, `sector_command.json`, `us_government_power_company_graph.json`) fused with **5 live external primary-source feeds** (SEC EDGAR Q3 2026 Form 13F-HR XML, SEC EDGAR 2025–2026 Form 4 XML, U.S. Congress Committee Rosters, Official FEC 2025–2026 Bulk PAC Financials `webk26.zip`, and Wikipedia REST grounded biographies) — zero synthetic fallbacks and zero mutation of sibling repositories.
+
+| Metric | Count / Value | Source Grounding |
+|---|---:|---|
+| **Total Key People Indexed** | **426** | `224` Curated Core (8 archetypes) + `89` Live Congress/Form 4 Feed + `113` CORUM Extended Filings |
+| **Total Entities Mapped** | **483** | Public companies (live `2026-11-30` caps), private AI/space titans, gov agencies, central banks, VCs, HFs, banks, PE &amp; K-Street firms |
+| **Person ↔ Entity Connections** | **1049** | Ownership, CEO/C-Suite, CIK-Exact Board Interlocks, Live 13F Stakes, Regulatory Enforcement, Congressional Oversight, VC/Banker Advisory &amp; Lobby Retainers |
+| **Person ↔ Person Connections** | **756** | Political Command, Congressional Committee Counterparts, Live 13F Core Stakes, PayPal Mafia/Thielverse, Soros/Druckenmiller→Bessent/Warsh, K-Street Revolving Door &amp; Board Interlocks |
+| **Validated CORUM Node Levers** | **1489** | 100% validated against live `connections.db` (`252` nodes / `1164` edges; **0 silent drops**) |
+| **Live SEC 13F-HR Positions** | **413** | `24` flagship Hedge Funds, Activists &amp; Mega-Asset Managers (Q3 2026 SEC EDGAR XML) |
+| **Live SEC Form 4 Insider Flows** | **976** | `99` large-cap CORUM equities read; `21` deterministic CIK-exact cross-company board interlocks |
+| **Live U.S. Congress &amp; FEC PACs** | **45 / 27** | `45` senior leaders across 13 market-moving committees + `27` live 2025–2026 FEC PAC war chests |
+
+### Artifacts Generated
+- **SQLite Relational Database:** `Corum/db/corum_key_people.db` (9 tables + 8 analytical SQL views)
+- **Interactive Network &amp; Live Telemetry Explorer:** `Corum/reports/corum_key_people_network.html` (also copied to `corum/foundry/output/reports/` and ``)
+- **Machine-Readable Exports:** `Corum/reports/corum_key_people_database.json` &amp; `Corum/reports/corum_key_people_rankings.csv`
+- **CLI Interface:** `python3 -m corum.people pull | build | top | person | ticker | node | path | crowding | insiders | pacs | audit`
+
+---
+
+## 2. CORUM Impact Factor (`CIF-v2.0`) Mathematical Specification
+
+Every person receives a transparent, fully decomposed **CORUM Impact Factor (0–100)** computed strictly from measured CORUM topology, live institutional/market scale, network centrality, structural decision authority, and physical/macro chokepoint exposure:
+
+$$\text{CIF}(p) = 0.25 \cdot S_{\text{graph}} + 0.20 \cdot S_{\text{scale}} + 0.20 \cdot S_{\text{network}} + 0.20 \cdot S_{\text{authority}} + 0.15 \cdot S_{\text{chokepoint}}$$
+
+| Pillar | Weight | Exact Computation &amp; CORUM Data Source |
+|---|---:|---|
+| **1. CORUM Graph Propagation Reach** (`S_graph`) | **25%** | Exact 1/2/3-hop damped propagation reach ($R = s_1 + 0.55 W s_1 + 0.25 W^2 s_1$) over `connections.db`&#x27;s 252×252 weighted edge matrix, weighted by each person&#x27;s effective node leverage (including auto-enriched live Q3 2026 13F top holdings) and harmonically aggregated across multi-node reach. |
+| **2. Controlled &amp; Influenced Economic Scale** (`S_scale`) | **20%** | Live `company_graph.json` market caps (`cap_usd`) + verified financial-intermediary assets/AUM ($11.5T BLK, $4.7T STT, $4.2T JPM, $1.15T BX, $1.05T BN, etc.), federal budgets, and K-Street LDA leverage, discounted by strict role-authority weights (`FOUNDER_CEO=1.0`, `CEO=0.88`, `BOARD=0.18`, `HEDGE_FUND_HOLDS=0.015`, `LOBBY_CLIENT=0.008`) and log-scaled $[\$100\text{M}, \$15\text{T}]$. |
+| **3. Network Centrality &amp; Cross-Domain Brokerage** (`S_network`) | **20%** | Exact Weighted PageRank (45%, damping 0.85) + Brandes Weighted Betweenness Centrality (30%) + Cross-Archetype Bridge Diversity (25%) across the 756-edge interpersonal power graph. |
+| **4. Discretionary Authority &amp; Decision Velocity** (`S_authority`) | **20%** | Structural unilateral discretion (55%: executive orders, founder dual-class control, sole CIO vs. committee vote) + intraday market-moving velocity (45%) + verified SEC Form 4 founder / 10%-owner governance bonus. |
+| **5. CORUM Chokepoint &amp; Systemic Asymmetry** (`S_chokepoint`) | **15%** | Exposure to irreplaceable CORUM physical/macro bottlenecks (`FED_RATE`, `AI_DEMAND`, `TARIFFS`, `FAB_FOUNDRY`, `SEMI_EQUIP`, `MEM_HBM_DRAM_OLIGOPOLY`, `OIL_PRICE`, `RARE_EARTHS`) + live `company_graph.json` node concentration bonus (`&gt;=50%` node share). |
+
+---
+
+## 3. Archetype Distribution &amp; Summary
+
+| Archetype | Total People | Curated Core | Avg CIF | Max CIF | Avg Tail Shock | Avg Policy-Market Bridge |
+|---|---:|---:|---:|---:|---:|---:|
+| **Politicians &amp; Heads of State** (`POLITICIAN`) | 68 | 31 | 63.09 | **98.36** | 65.7 | 21.6 |
+| **CEOs &amp; Founder-Titans** (`CEO_FOUNDER`) | 202 | 54 | 47.26 | **94.22** | 57.0 | 17.7 |
+| **Cabinet, Regulators &amp; Central Bankers** (`REGULATOR_CENTRAL_BANKER`) | 29 | 29 | 67.43 | **91.58** | 74.1 | 49.5 |
+| **Hedge Funds, Asset Managers &amp; SWFs** (`HEDGE_FUND_ASSET_MGR`) | 28 | 28 | 63.12 | **87.26** | 73.5 | 16.9 |
+| **Venture Capitalists &amp; Frontier Kingmakers** (`VC`) | 20 | 20 | 55.84 | **83.00** | 66.1 | 24.9 |
+| **Bankers, G-SIBs &amp; PE/Credit Chiefs** (`BANKER_PE`) | 22 | 22 | 62.15 | **82.04** | 70.2 | 26.4 |
+| **C-Suite, Chairs &amp; Board Interlocks** (`EXECUTIVE_CHAIR_DIRECTOR`) | 33 | 16 | 57.15 | **79.49** | 61.4 | 28.0 |
+| **Lobby Firms, K-Street &amp; Policy Brokers** (`LOBBYIST_FIRM`) | 24 | 24 | 58.88 | **78.67** | 69.5 | 47.2 |
+
+---
+
+## 4. Top 50 Most Impactful People in the CORUM Universe
+
+| Rank | Person | Archetype | Primary Institution | CIF | Graph | Scale | Net | Auth | Choke | Tail Shock | Bridge | Nodes | Peers |
+|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | **Donald J. Trump** | `POLITICIAN` | Executive Office of the President (White House) | **98.36** | 98.7 | 96.8 | 100.0 | 98.5 | 97.5 | 98.5 | 100.0 | 10 | 42 |
+| 2 | **Jensen Huang** | `CEO_FOUNDER` | Nvidia | **94.22** | 98.4 | 92.3 | 82.7 | 98.0 | 100.0 | 97.2 | 71.0 | 10 | 25 |
+| 3 | **Kevin Warsh** | `REGULATOR_CENTRAL_BANKER` | Board of Governors of the Federal Reserve System (FOMC) | **91.58** | 99.3 | 94.8 | 72.0 | 93.8 | 97.5 | 96.6 | 54.9 | 6 | 11 |
+| 4 | **Elon Musk** | `CEO_FOUNDER` | Tesla | **90.44** | 92.3 | 85.8 | 76.6 | 100.0 | 99.3 | 97.3 | 54.9 | 12 | 17 |
+| 5 | **Satya Nadella** | `CEO_FOUNDER` | Microsoft | **88.74** | 93.5 | 89.2 | 74.1 | 89.3 | 99.0 | 91.4 | 63.7 | 9 | 25 |
+| 6 | **Larry Fink** | `HEDGE_FUND_ASSET_MGR` | BlackRock, Inc. | **87.26** | 94.4 | 98.1 | 59.9 | 95.8 | 86.0 | 88.7 | 43.5 | 10 | 14 |
+| 7 | **Scott Bessent** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of the Treasury | **87.20** | 93.5 | 100.0 | 62.4 | 90.9 | 87.8 | 90.0 | 63.7 | 6 | 11 |
+| 8 | **Sam Altman** | `CEO_FOUNDER` | OpenAI | **87.05** | 98.0 | 72.0 | 74.1 | 96.5 | 93.5 | 93.7 | 43.5 | 5 | 17 |
+| 9 | **Mark Zuckerberg** | `CEO_FOUNDER` | Meta Platforms | **86.79** | 93.0 | 84.0 | 64.0 | 99.8 | 93.0 | 90.5 | 54.9 | 5 | 15 |
+| 10 | **C. C. Wei** | `CEO_FOUNDER` | TSMC | **85.36** | 91.8 | 85.2 | 64.3 | 88.4 | 99.0 | 95.1 | 54.9 | 6 | 14 |
+| 11 | **Xi Jinping** | `POLITICIAN` | People&#x27;s Republic of China (CCP Politburo / State Council / MOFCOM) | **85.30** | 85.2 | 100.0 | 53.6 | 94.0 | 96.5 | 95.5 | 71.0 | 6 | 9 |
+| 12 | **Sheikh Tahnoun bin Zayed Al Nahyan** | `POLITICIAN` | United Arab Emirates National Security &amp; Sovereign AI Complex (G42 / MGX) | **84.08** | 92.6 | 85.6 | 64.8 | 91.0 | 84.5 | 85.9 | 100.0 | 4 | 18 |
+| 13 | **Masayoshi Son** | `VC` | SoftBank Group / Vision Fund | **83.00** | 93.4 | 74.0 | 59.3 | 96.7 | 91.0 | 92.0 | 54.9 | 4 | 12 |
+| 14 | **Sundar Pichai** | `CEO_FOUNDER` | Alphabet Inc. | **82.84** | 84.4 | 88.0 | 63.2 | 88.2 | 92.4 | 86.6 | 27.4 | 8 | 19 |
+| 15 | **Stephen Schwarzman** | `BANKER_PE` | Blackstone Inc. | **82.04** | 89.9 | 81.5 | 62.0 | 92.0 | 83.0 | 84.9 | 54.9 | 5 | 9 |
+| 16 | **Mohammed bin Salman** | `POLITICIAN` | Kingdom of Saudi Arabia &amp; OPEC+ Leadership | **81.56** | 95.0 | 87.9 | 39.4 | 93.8 | 90.7 | 92.2 | 54.9 | 4 | 6 |
+| 17 | **Peter Thiel** | `VC` | Founders Fund | **81.06** | 88.4 | 74.5 | 66.1 | 94.9 | 79.0 | 84.4 | 63.7 | 5 | 15 |
+| 18 | **Chuck Schumer** | `POLITICIAN` | United States Senate (119th Lame-Duck -&gt; 120th Dem Majority) | **80.20** | 89.8 | 91.7 | 62.4 | 78.6 | 74.8 | 78.4 | 54.9 | 5 | 10 |
+| 19 | **David Sacks** | `POLITICIAN` | Executive Office of the President (White House) | **80.11** | 88.6 | 92.0 | 54.9 | 84.7 | 77.5 | 81.0 | 71.0 | 5 | 14 |
+| 20 | **Larry Ellison** | `EXECUTIVE_CHAIR_DIRECTOR` | Oracle Corporation | **79.49** | 92.5 | 72.9 | 47.3 | 96.3 | 87.0 | 87.6 | 27.4 | 5 | 7 |
+| 21 | **Jamie Dimon** | `BANKER_PE` | JPMorgan Chase | **79.21** | 73.4 | 89.7 | 55.6 | 92.2 | 89.2 | 85.4 | 63.7 | 4 | 10 |
+| 22 | **Jeff Miller** | `LOBBYIST_FIRM` | Miller Strategies | **78.67** | 94.1 | 57.5 | 71.0 | 89.4 | 77.0 | 79.9 | 100.0 | 4 | 19 |
+| 23 | **Andy Jassy** | `CEO_FOUNDER` | Amazon | **78.35** | 70.3 | 86.3 | 62.9 | 89.8 | 86.4 | 81.0 | 27.4 | 7 | 14 |
+| 24 | **Amy Hood** | `EXECUTIVE_CHAIR_DIRECTOR` | Microsoft | **78.22** | 91.8 | 84.7 | 41.5 | 82.0 | 91.0 | 84.7 | 54.9 | 8 | 7 |
+| 25 | **Robert F. Kennedy Jr.** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of Health and Human Services (HHS) | **77.84** | 78.7 | 84.3 | 53.1 | 86.9 | 88.7 | 87.3 | 71.0 | 5 | 8 |
+| 26 | **Howard Lutnick** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of Commerce (incl. BIS) | **77.80** | 85.8 | 82.9 | 46.4 | 87.8 | 86.2 | 86.0 | 43.5 | 5 | 7 |
+| 27 | **Ken Griffin** | `HEDGE_FUND_ASSET_MGR` | Citadel &amp; Citadel Securities | **77.80** | 83.6 | 68.7 | 59.6 | 96.7 | 79.3 | 85.5 | 54.9 | 4 | 8 |
+| 28 | **Stanley Druckenmiller** | `HEDGE_FUND_ASSET_MGR` | Duquesne Family Office | **76.79** | 100.0 | 57.5 | 42.9 | 95.6 | 84.0 | 89.2 | 43.5 | 9 | 6 |
+| 29 | **Philippe Laffont** | `HEDGE_FUND_ASSET_MGR` | Coatue Management | **76.58** | 91.8 | 71.3 | 45.0 | 89.6 | 83.0 | 83.3 | 8.0 | 9 | 12 |
+| 30 | **Russell Vought** | `POLITICIAN` | Office of Management and Budget (OMB) &amp; DOGE | **76.20** | 80.4 | 96.7 | 51.1 | 83.3 | 65.8 | 76.8 | 27.4 | 4 | 9 |
+| 31 | **Kazuo Ueda** | `REGULATOR_CENTRAL_BANKER` | Bank of Japan (BoJ) | **76.13** | 82.9 | 91.4 | 38.7 | 86.9 | 80.1 | 84.6 | 43.5 | 4 | 4 |
+| 32 | **Michael Klein** | `BANKER_PE` | M. Klein &amp; Company | **76.12** | 89.5 | 74.2 | 52.8 | 85.6 | 75.0 | 77.4 | 54.9 | 3 | 10 |
+| 33 | **Michelle Bowman** | `REGULATOR_CENTRAL_BANKER` | Board of Governors of the Federal Reserve System (FOMC) | **75.97** | 84.5 | 92.7 | 48.8 | 78.0 | 72.9 | 74.8 | 77.1 | 4 | 9 |
+| 34 | **Marco Rubio** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of State &amp; NSC | **75.91** | 86.0 | 92.5 | 35.3 | 85.1 | 78.7 | 81.8 | 28.0 | 4 | 8 |
+| 35 | **Pete Hegseth** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of Defense (Pentagon) | **75.58** | 86.5 | 79.5 | 41.6 | 85.1 | 84.7 | 83.7 | 43.5 | 4 | 6 |
+| 36 | **He Lifeng** | `POLITICIAN` | People&#x27;s Republic of China (CCP Politburo / State Council / MOFCOM) | **75.47** | 81.7 | 98.9 | 36.7 | 79.3 | 80.4 | 79.5 | 54.9 | 3 | 6 |
+| 37 | **Ron Wyden** | `POLITICIAN` | Senate Finance Committee (SFC) | **75.42** | 86.1 | 92.2 | 52.7 | 71.5 | 70.8 | 72.5 | 28.0 | 4 | 10 |
+| 38 | **Jamieson Greer** | `REGULATOR_CENTRAL_BANKER` | Office of the U.S. Trade Representative (USTR) | **75.39** | 84.5 | 78.7 | 44.1 | 84.0 | 86.1 | 83.7 | 43.5 | 5 | 5 |
+| 39 | **Brian Ballard** | `LOBBYIST_FIRM` | Ballard Partners | **75.25** | 82.1 | 58.1 | 66.8 | 91.4 | 76.4 | 78.4 | 100.0 | 4 | 13 |
+| 40 | **Tim Cook** | `EXECUTIVE_CHAIR_DIRECTOR` | Apple Inc. | **74.62** | 83.9 | 89.5 | 38.1 | 83.3 | 76.4 | 78.7 | 54.9 | 5 | 5 |
+| 41 | **Hakeem Jeffries** | `POLITICIAN` | U.S. House of Representatives (119th -&gt; 120th Dem Majority) | **74.56** | 87.8 | 91.7 | 39.4 | 76.6 | 73.8 | 76.7 | 27.4 | 5 | 5 |
+| 42 | **Susie Wiles** | `POLITICIAN` | Executive Office of the President (White House) | **74.06** | 77.7 | 91.8 | 45.5 | 83.1 | 70.4 | 72.7 | 28.0 | 3 | 12 |
+| 43 | **Yasir Al-Rumayyan** | `HEDGE_FUND_ASSET_MGR` | Public Investment Fund (Saudi PIF) | **74.00** | 90.2 | 78.9 | 32.2 | 86.4 | 79.5 | 82.9 | 27.4 | 4 | 4 |
+| 44 | **Hock Tan** | `CEO_FOUNDER` | Broadcom | **73.90** | 64.6 | 83.6 | 44.8 | 89.3 | 94.8 | 83.3 | 8.0 | 7 | 9 |
+| 45 | **JD Vance** | `POLITICIAN` | Executive Office of the President (White House) | **73.76** | 58.2 | 96.1 | 58.1 | 82.9 | 78.7 | 75.2 | 27.4 | 5 | 11 |
+| 46 | **Marc Rowan** | `BANKER_PE` | Apollo Global Management | **73.60** | 72.1 | 78.3 | 46.1 | 91.8 | 82.2 | 81.1 | 43.5 | 5 | 5 |
+| 47 | **Colette Kress** | `EXECUTIVE_CHAIR_DIRECTOR` | Nvidia | **73.50** | 91.7 | 86.5 | 18.1 | 80.9 | 89.8 | 84.3 | 27.4 | 7 | 2 |
+| 48 | **John Ternus** | `CEO_FOUNDER` | Apple Inc. | **73.29** | 61.4 | 91.0 | 50.2 | 85.3 | 84.2 | 79.5 | 43.5 | 5 | 12 |
+| 49 | **Vladimir Putin** | `POLITICIAN` | Russian Federation (Kremlin) | **72.81** | 86.2 | 85.9 | 11.7 | 93.5 | 87.0 | 90.3 | 8.0 | 4 | 3 |
+| 50 | **Friedrich Merz** | `POLITICIAN` | Federal Republic of Germany (Chancellery &amp; Bundestag) | **72.70** | 82.0 | 91.3 | 42.4 | 75.5 | 69.1 | 73.1 | 77.1 | 3 | 7 |
+
+---
+
+## 5. Live SEC EDGAR Form 13F-HR Hedge Fund &amp; Mega-Asset Manager Crowding (Q3 2026)
+
+Pulled directly from live SEC EDGAR 13F-HR XML infotables across **24 flagship Hedge Funds, Activists &amp; Mega-Asset Managers** (**413** top CORUM equity positions mapped).
+
+| Ticker | Company | CORUM Primary Node | # Funds | Combined 13F Value | Avg Book Wt | Key Tracked Managers Holding |
+|---|---|---|---:|---:|---:|---|
+| **GOOGL** | Alphabet Inc. | `CYBER_CLOUD_DATA_AI_POSTURE` | **16** | **$750.79B** | 3.39% | Greg Abel (BRK-B),Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Abigail Johnson (Fidelity $5.8T),K |
+| **AMZN** | Amazon | `DISCRETIONARY` | **16** | **$476.46B** | 5.77% | Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Abigail Johnson (Fidelity $5.8T),Ken Griffin (Citade |
+| **META** | Meta Platforms | `SOCIAL_ADS` | **15** | **$343.38B** | 4.22% | Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Abigail Johnson (Fidelity $5.8T),Ken Griffin (Citade |
+| **NVDA** | Nvidia | `HUMANOID_EMBODIED_AI` | **12** | **$1.09T** | 6.51% | Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Abigail Johnson (Fidelity $5.8T),Ken Griffin (Citade |
+| **MSFT** | Microsoft | `VN_SME_CLM_TAX_ENTITY_SAAS` | **11** | **$775.90B** | 4.92% | Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Abigail Johnson (Fidelity $5.8T),Ken Griffin (Citade |
+| **MU** | Micron Technology | `MEMORY` | **10** | **$158.67B** | 3.40% | Larry Fink (BlackRock $11.5T),Abigail Johnson (Fidelity $5.8T),Ken Griffin (Citadel),Izzy Englander (Millenniu |
+| **SPCX** | Space Exploration Technologies Corp. | `SPACE` | **9** | **$58.57B** | 8.47% | Abigail Johnson (Fidelity $5.8T),Stanley Druckenmiller (Duquesne),Philippe Laffont (Coatue $54B),Paul Tudor Jo |
+| **TSM** | TSMC | `MALAYSIA` | **9** | **$40.18B** | 4.74% | Abigail Johnson (Fidelity $5.8T),Izzy Englander (Millennium $75B),Philippe Laffont (Coatue $54B),Paul Tudor Jo |
+| **TSLA** | Tesla | `AUTOS` | **8** | **$209.99B** | 1.70% | Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Abigail Johnson (Fidelity $5.8T),Ken Griffin (Citade |
+| **AVGO** | Broadcom | `TELECOM_RAN_SAT_SILICON` | **7** | **$354.93B** | 2.26% | Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Abigail Johnson (Fidelity $5.8T),Ken Griffin (Citade |
+| **V** | Visa Inc. | `FINTECH_PAYMENTS` | **7** | **$126.99B** | 2.00% | Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Abigail Johnson (Fidelity $5.8T),Nir Bar Dea (Bridge |
+| **AAPL** | Apple Inc. | `TECH` | **6** | **$974.27B** | 6.99% | Greg Abel (BRK-B),Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Abigail Johnson (Fidelity $5.8T),K |
+| **INTC** | Intel | `EDA_RADHARD_DEFENSE` | **6** | **$60.24B** | 1.60% | Larry Fink (BlackRock $11.5T),Ken Griffin (Citadel),Steve Cohen (Point72),Philippe Laffont (Coatue $54B),Chase |
+| **LRCX** | Lam Research | `EDA_YIELD_METROLOGY` | **6** | **$48.10B** | 2.43% | Larry Fink (BlackRock $11.5T),Nir Bar Dea (Bridgewater CEO),Philippe Laffont (Coatue $54B),Paul Tudor Jones (T |
+| **SE** | Sea Ltd | `GROWTH` | **6** | **$2.45B** | 2.02% | Steve Cohen (Point72),Stanley Druckenmiller (Duquesne),Howard Marks (Oaktree $205B),Chase Coleman (Tiger Globa |
+| **AMD** | AMD | `FAB_FOUNDRY` | **5** | **$127.81B** | 1.56% | Larry Fink (BlackRock $11.5T),Abigail Johnson (Fidelity $5.8T),Nir Bar Dea (Bridgewater CEO),Chase Coleman (Ti |
+| **AMAT** | Applied Materials | `CHK_EUV_PHOTOMASK_SUBSTRATES` | **5** | **$45.00B** | 2.13% | Larry Fink (BlackRock $11.5T),Nir Bar Dea (Bridgewater CEO),Philippe Laffont (Coatue $54B),Chase Coleman (Tige |
+| **LLY** | Eli Lilly and Company | `NEURO_ALZHEIMERS_THERAPEUTICS` | **4** | **$202.15B** | 1.00% | Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Abigail Johnson (Fidelity $5.8T),Ken Griffin (Citade |
+| **JPM** | JPMorgan Chase | `POLICY_DOGE_GOVTECH_DEREG` | **4** | **$154.97B** | 1.45% | Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Ken Griffin (Citadel),Andreas Halvorsen (Viking $50B |
+| **JNJ** | Johnson &amp; Johnson | `BIOTECH_CELL_THERAPY` | **4** | **$106.13B** | 0.56% | Larry Fink (BlackRock $11.5T),Salim Ramji (Vanguard $10T),Ken Griffin (Citadel),Nir Bar Dea (Bridgewater CEO) |
+
+---
+
+## 6. Live SEC Form 4 Open-Market Insider Flows &amp; CIK-Exact Board Interlocks
+
+Pulled directly from live 2025–2026 SEC EDGAR Form 4 XML filings across **99 large-cap CORUM equities** (**976** verified human insiders, **21** deterministic CIK-exact cross-company board interlocks).
+
+### Top Open-Market Conviction Buys (12-Month Net Code `P` − `S`)
+| Insider | Ticker | Company | Role | Net 12m Open-Market Flow | Last Filed |
+|---|---|---|---|---:|---|
+| **Warren Buffett** | `BRK-B` | Berkshire Hathaway | Director / 10% | **+$516.65M** | 2026-11-17 |
+| **Peter Thiel** | `PLTR` | Palantir Technologies | Director / 10% | **+$122.25M** | 2026-11-24 |
+| **Robert Pohlad** | `PEP` | PepsiCo | Director / 10% | **+$23.69M** | 2026-10-16 |
+| **Lip Bu Tan** | `INTC` | Intel | CEO | **+$19.71M** | 2026-11-04 |
+| **Joseph Tsai** | `BABA` | Alibaba Group | Director / 10% | **+$10.42M** | 2026-10-05 |
+| **Stephen Rusckowski** | `ORCL` | Oracle Corporation | Director / 10% | **+$3.48M** | 2026-11-20 |
+| **Andrew Gundlach** | `WELL` | Welltower | Director / 10% | **+$2.41M** | 2026-08-27 |
+| **Catherine Clay** | `SPGI` | S&amp;P Global | CEO, S&amp;P Dow Jones Indices | **+$1.08M** | 2026-05-04 |
+| **Albert Bourla** | `PFE` | Pfizer | Chairman &amp; CEO | **+$1.00M** | 2026-11-16 |
+| **Martina Cheung** | `SPGI` | S&amp;P Global | CEO &amp; President | **+$998,297** | 2026-05-01 |
+
+### Top Open-Market Insider Sales (12-Month Net Code `P` − `S`)
+| Insider | Ticker | Company | Role | Net 12m Open-Market Flow | Last Filed |
+|---|---|---|---|---:|---|
+| **Mark Stevens** | `NVDA` | Nvidia | Director / 10% | **-$946.63M** | 2026-09-22 |
+| **Henry Samueli** | `AVGO` | Broadcom | Director / 10% | **-$500.01M** | 2026-09-25 |
+| **Richard Adam Norwitt** | `APH` | Amphenol | President &amp; CEO | **-$176.93M** | 2026-11-03 |
+| **John Hess** | `CVX` | Chevron Corporation | Director / 10% | **-$157.37M** | 2026-08-05 |
+| **Shyam Sankar** | `PLTR` | Palantir Technologies | Chief Technology Officer and Executive Vice President | **-$122.46M** | 2026-11-24 |
+| **Egon Durban** | `DELL` | DELL INC. | Director / 10% | **-$118.27M** | 2026-10-19 |
+| **Gary Dickerson** | `AMAT` | Applied Materials | President and CEO | **-$104.79M** | 2026-07-01 |
+| **Lisa Su** | `AMD` | AMD | Chair, President &amp; CEO | **-$83.64M** | 2026-11-18 |
+| **Ryan Michael Lance** | `COP` | ConocoPhillips | Chairman and CEO | **-$79.52M** | 2026-03-31 |
+| **Alexander Karp** | `PLTR` | Palantir Technologies | Chief Executive Officer | **-$75.12M** | 2026-11-24 |
+
+### Deterministic SEC CIK-Exact Multi-Company Board Interlocks
+| Director / Executive | SEC Owner CIK | CIF | Cross-Company Board Governance Footprint |
+|---|---|---:|---|
+| **John Hess** | `0001087997` | 60.21 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001087997) holding active officer/director seats simultaneously across 2 CORUM equities: Chevron Corporation (CVX: |
+| **Edith Cooper** | `0001517276` | 56.80 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001517276) holding active officer/director seats simultaneously across 2 CORUM equities: Amazon (AMZN: Board Direc |
+| **Judson Althoff** | `0001868758` | 55.24 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001868758) holding active officer/director seats simultaneously across 2 CORUM equities: Microsoft (MSFT: EVP, Chi |
+| **Lynn Good** | `0001230175` | 54.98 | Lynn J. Good is an American business executive who was the president and chief executive officer of Duke Energy between 2013 and 2025. Good is an Ohio native and graduated from Miami Un |
+| **Frederick William Mcnabb** | `0001731814` | 53.00 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001731814) holding active officer/director seats simultaneously across 2 CORUM equities: UnitedHealth Group (UNH:  |
+| **Dion Weisler** | `0001580693` | 52.49 | Dion Joseph Weisler is an Australian-born businessman, and was the chief executive officer and president of HP Inc. from November 2015, when HP Inc. and Hewlett Packard Enterprise split |
+| **Marillyn Hewson** | `0001217496` | 51.76 | Marillyn Adams Hewson is an American businesswoman who served as the chairman, president and chief executive officer (CEO) of Lockheed Martin from January 2013 to June 2020. Verified vi |
+| **Jennifer Taubert** | `0001745938` | 50.58 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001745938) holding active officer/director seats simultaneously across 2 CORUM equities: Johnson &amp; Johnson (JNJ: E |
+| **Kim K.W. Rucker** | `0001430329` | 50.56 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001430329) holding active officer/director seats simultaneously across 2 CORUM equities: GE Vernova (GEV: Board Di |
+| **Akash Palkhiwala** | `0001786420` | 50.15 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001786420) holding active officer/director seats simultaneously across 2 CORUM equities: Applied Materials (AMAT:  |
+| **Craig Barratt** | `0001277620` | 49.52 | Craig H. Barratt is an Australian technology executive who was Chief Executive Officer at Barefoot Networks until its acquisition by Intel in July 2019. Following the acquisition, and u |
+| **Paula Rosput Reynolds** | `0001179998` | 48.99 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001179998) holding active officer/director seats simultaneously across 2 CORUM equities: GE Vernova (GEV: Board Di |
+| **Gregory Page** | `0001250570` | 43.80 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001250570) holding active officer/director seats simultaneously across 2 CORUM equities: Deere &amp; Company (DE: Boar |
+| **David Gibbs** | `0001628590` | 43.58 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001628590) holding active officer/director seats simultaneously across 2 CORUM equities: Amgen (AMGN: Board Direct |
+| **James Quincey** | `0001561264` | 41.86 | James Robert B. Quincey is a British businessman based in the United States. After starting his career at Bain &amp; Co, he joined The Coca-Cola Company in 1996 and was later named chief op |
+| **Charles Wagner** | `0001223348` | 40.71 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001223348) holding active officer/director seats simultaneously across 2 CORUM equities: TJX Companies (TJX: Board |
+| **Marianne Catherine Brown** | `0001804183` | 35.79 | Verified SEC Form 4 multi-company corporate governance interlock (CIK 0001804183) holding active officer/director seats simultaneously across 2 CORUM equities: IBM (IBM: Board Director) |
+
+---
+
+## 7. Live 2025–2026 FEC Super PAC &amp; Corporate PAC Financial Telemetry
+
+Pulled directly from official Federal Election Commission 2025–2026 bulk filings (`webk26.zip`).
+
+| FEC ID | PAC / Super PAC Label | Committee Type | 2025–26 Receipts | Disbursements | Cash on Hand |
+|---|---|---|---:|---:|---:|
+| `C00571703` | **Senate Leadership Fund (GOP Super PAC)** | Super PAC (Independent Expenditure-Only) | **$545.58M** | $463.24M | $88.42M |
+| `C00892471` | **MAGA Inc. Super PAC** | Hybrid PAC (Carey Committee - Nonqualified) | **$449.43M** | $308.94M | $164.29M |
+| `C00484642` | **Senate Majority PAC (Dem Super PAC)** | Super PAC (Independent Expenditure-Only) | **$354.39M** | $330.84M | $32.72M |
+| `C00495028` | **House Majority PAC (Dem Super PAC)** | Hybrid PAC (Carey Committee - Qualified) | **$294.43M** | $178.15M | $121.36M |
+| `C00504530` | **Congressional Leadership Fund (GOP Super PAC)** | Hybrid PAC (Carey Committee - Qualified) | **$260.78M** | $177.47M | $84.92M |
+| `C00879510` | **America PAC (Elon Musk Super PAC)** | Super PAC (Independent Expenditure-Only) | **$215.98M** | $171.69M | $46.51M |
+| `C00835959` | **Fairshake Super PAC (Crypto)** | Super PAC (Independent Expenditure-Only) | **$138.24M** | $169.51M | $32.98M |
+| `C00687103` | **AFP Action (Koch Network Super PAC)** | Hybrid PAC (Carey Committee - Nonqualified) | **$115.34M** | $83.63M | $35.67M |
+| `C00799031` | **United Democracy Project (AIPAC Super PAC)** | Super PAC (Independent Expenditure-Only) | **$112.82M** | $85.06M | $56.57M |
+| `C00836221` | **Defend American Jobs (Crypto Affiliate Super PAC)** | Super PAC (Independent Expenditure-Only) | **$107.29M** | $90.06M | $18.54M |
+| `C00916114` | **Leading the Future (Pro-AI Super PAC)** | Super PAC (Independent Expenditure-Only) | **$75.98M** | $52.16M | $23.82M |
+| `C00142711` | **Boeing Company PAC** | PAC - Qualified (Corporate / Trade) | **$4.17M** | $4.27M | $696,404 |
+| `C00303024` | **Lockheed Martin PAC** | PAC - Qualified (Corporate / Trade) | **$3.79M** | $4.27M | $2.01M |
+| `C00411116` | **SpaceX Corporate PAC** | PAC - Qualified (Corporate / Trade) | **$3.61M** | $3.17M | $2.16M |
+| `C00088591` | **Northrop Grumman PAC** | PAC - Qualified (Corporate / Trade) | **$3.53M** | $3.93M | $7.55M |
+| `C00004275` | **American Bankers Association BankPac** | PAC - Qualified (Corporate / Trade) | **$3.34M** | $3.75M | $1.84M |
+| `C00274431` | **UnitedHealth Group PAC** | PAC - Qualified (Corporate / Trade) | **$3.27M** | $3.16M | $708,313 |
+| `C00097568` | **RTX Corp PAC** | PAC - Qualified (Corporate / Trade) | **$2.57M** | $2.44M | $3.77M |
+| `C00078451` | **General Dynamics PAC** | PAC - Qualified (Corporate / Trade) | **$2.32M** | $2.73M | $347,752 |
+| `C00428623` | **Google LLC NetPAC** | PAC - Qualified (Corporate / Trade) | **$1.61M** | $1.81M | $2.03M |
+| `C00360354` | **Amazon.com Services PAC** | PAC - Qualified (Corporate / Trade) | **$1.43M** | $1.61M | $477,567 |
+| `C00227546` | **Microsoft Corp MSVP PAC** | PAC - Qualified (Corporate / Trade) | **$1.42M** | $1.48M | $238,863 |
+| `C00035006` | **Chevron Employees PAC** | PAC - Qualified (Corporate / Trade) | **$1.23M** | $1.34M | $209,860 |
+| `C00104299` | **JPMorgan Chase Federal PAC** | PAC - Qualified (Corporate / Trade) | **$1.20M** | $1.30M | $243,404 |
+| `C00350744` | **Goldman Sachs PAC** | PAC - Qualified (Corporate / Trade) | **$1.12M** | $917,165 | $441,866 |
+| `C00082040` | **U.S. Chamber of Commerce PAC** | PAC - Qualified (Corporate / Trade) | **$537,968** | $528,675 | $78,538 |
+| `C00021972` | **PhRMA PAC** | PAC - Qualified (Corporate / Trade) | **$474,005** | $487,396 | $65,478 |
+
+---
+
+## 8. Live U.S. Congress &amp; Political Command Roster (Top 25)
+
+| Actor | Role &amp; Committee Jurisdiction | Primary Body | CIF | Tail Shock | CORUM Nodes | Tier |
+|---|---|---|---:|---:|---:|---|
+| **Donald J. Trump** | 47th President of the United States | Executive Office of the President (White House) | **98.36** | 98.5 | 10 | `CURATED_CORE` |
+| **Chuck Schumer** | U.S. Senator (D-NY); Democratic Leader -&gt; Incoming Senate Majority Leader (Jan 2027) | United States Senate (119th Lame-Duck -&gt; 120th Dem Majority) | **80.20** | 78.4 | 5 | `CURATED_CORE` |
+| **David Sacks** | White House AI &amp; Crypto Czar / Chair of PCAST; Co-Founder of Craft Ventures | Executive Office of the President (White House) | **80.11** | 81.0 | 5 | `CURATED_CORE` |
+| **Russell Vought** | Director of the Office of Management and Budget (OMB) | Office of Management and Budget (OMB) &amp; DOGE | **76.20** | 76.8 | 4 | `CURATED_CORE` |
+| **Ron Wyden** | U.S. Senator (D-OR); Incoming Chair, Senate Finance Committee | Senate Finance Committee (SFC) | **75.42** | 72.5 | 4 | `CURATED_CORE` |
+| **Hakeem Jeffries** | U.S. Representative (D-NY); House Democratic Leader -&gt; Incoming Speaker of the House (Jan 2027) | U.S. House of Representatives (119th -&gt; 120th Dem Majority) | **74.56** | 76.7 | 5 | `CURATED_CORE` |
+| **Susie Wiles** | White House Chief of Staff | Executive Office of the President (White House) | **74.06** | 72.7 | 3 | `CURATED_CORE` |
+| **JD Vance** | 50th Vice President of the United States | Executive Office of the President (White House) | **73.76** | 75.2 | 5 | `CURATED_CORE` |
+| **Peter Navarro** | Senior Counselor to the President for Trade and Manufacturing | Executive Office of the President (White House) | **70.61** | 78.5 | 4 | `CURATED_CORE` |
+| **Jack Reed** | U.S. Senator (D-RI); Incoming Chair, Senate Armed Services Committee | Senate Armed Services Committee (SASC) | **70.38** | 64.3 | 3 | `CURATED_CORE` |
+| **Chuck Grassley** | U.S. Senator (Republican-IA); Chairman, Senate Judiciary Committee | Senate Finance Committee (SFC) | **70.25** | 66.6 | 5 | `LIVE_CONGRESS_FEED` |
+| **Patty Murray** | U.S. Senator (Democrat-WA); Ranking Member, Senate Appropriations Committee | United States Senate (119th Lame-Duck -&gt; 120th Dem Majority) | **69.78** | 67.1 | 6 | `LIVE_CONGRESS_FEED` |
+| **John Thune** | U.S. Senator (R-SD); Senate Majority Leader (119th) -&gt; Incoming Minority Leader (120th) | United States Senate (119th Lame-Duck -&gt; 120th Dem Majority) | **69.43** | 64.8 | 3 | `CURATED_CORE` |
+| **Susan M. Collins** | U.S. Senator (Republican-ME); Chairman, Senate Appropriations Committee | United States Senate (119th Lame-Duck -&gt; 120th Dem Majority) | **68.43** | 66.3 | 3 | `LIVE_CONGRESS_FEED` |
+| **Richard Neal** | U.S. Representative (D-MA); Incoming Chair, House Ways and Means Committee | House Ways and Means Committee | **68.17** | 68.4 | 3 | `CURATED_CORE` |
+| **Richard J. Durbin** | U.S. Senator (Democrat-IL); Ranking Member, Senate Judiciary Committee | United States Senate (119th Lame-Duck -&gt; 120th Dem Majority) | **67.33** | 66.4 | 5 | `LIVE_CONGRESS_FEED` |
+| **Mike Crapo** | U.S. Senator (Republican-ID); Chairman, Senate Finance Committee | Senate Finance Committee (SFC) | **67.06** | 66.6 | 6 | `LIVE_CONGRESS_FEED` |
+| **Tom Cole** | U.S. Representative (Republican-OK); Chair, House Appropriations Committee | U.S. House of Representatives (119th -&gt; 120th Dem Majority) | **65.36** | 65.1 | 2 | `LIVE_CONGRESS_FEED` |
+| **Mike Rogers** | U.S. Representative (Republican-AL); Chair, House Armed Services Committee | U.S. House of Representatives (119th -&gt; 120th Dem Majority) | **64.99** | 65.2 | 2 | `LIVE_CONGRESS_FEED` |
+| **Stephen Miller** | White House Deputy Chief of Staff for Policy &amp; Homeland Security Advisor | Executive Office of the President (White House) | **64.00** | 68.2 | 3 | `CURATED_CORE` |
+| **Jason Smith** | U.S. Representative (Republican-MO); Chair, House Ways and Means Committee | House Ways and Means Committee | **63.90** | 66.6 | 2 | `LIVE_CONGRESS_FEED` |
+| **Brett Guthrie** | U.S. Representative (Republican-KY); Chair, House Energy &amp; Commerce Committee | U.S. House of Representatives (119th -&gt; 120th Dem Majority) | **63.05** | 63.5 | 3 | `LIVE_CONGRESS_FEED` |
+| **Rosa L. DeLauro** | U.S. Representative (Democrat-CT); Ranking Member, House Appropriations Committee | U.S. House of Representatives (119th -&gt; 120th Dem Majority) | **62.88** | 65.1 | 2 | `LIVE_CONGRESS_FEED` |
+| **Adam Smith** | U.S. Representative (Democrat-WA); Ranking Member, House Armed Services Committee | U.S. House of Representatives (119th -&gt; 120th Dem Majority) | **62.51** | 65.2 | 2 | `LIVE_CONGRESS_FEED` |
+| **Mike Johnson** | Speaker of the U.S. House (119th Lame-Duck through Jan 3, 2027) | U.S. House of Representatives (119th -&gt; 120th Dem Majority) | **61.79** | 66.0 | 3 | `CURATED_CORE` |
+
+---
+
+## 9. K-Street Lobbying Firms, Trade Associations &amp; Revolving-Door Power Map
+
+| Principal | Lobbying Firm / Association | Role / Specialty | Verified LDA / Scale | CIF | Bridge | Key Impact Mechanism |
+|---|---|---|---:|---:|---:|---|
+| **Jeff Miller** | Miller Strategies | Frontier AI, Semis &amp; Defense K-Street Super-Broker | $42.00M | **78.67** | 100.0 | Direct K-Street conduit translating OpenAI&#x27;s Stargate ambitions, SoftBank&#x27;s $500B U.S. investment pledge, Micron&#x27;s CHIPS/Section 232 me... |
+| **Brian Ballard** | Ballard Partners | #1 K-Street Lobbying Titan · Trump/Florida Inner Circle | $98.00M | **75.25** | 100.0 | Single most influential K-Street access channel into the Oval Office, DOJ, and Cabinet agencies. Corporate tariff exemptions, antitrust... |
+| **Heather Podesta** | Invariant | Top Democratic/Bipartisan Tech &amp; Healthcare K-Street Powerhouse | $40.00M | **69.10** | 100.0 | Go-to corporate defender in the incoming 120th Democratic Congress: guides Apple, Microsoft, Alphabet, clean-energy, and healthcare CEO... |
+| **Eric Fanning** | Aerospace Industries Association (AIA) | Ex-Secretary of the Army Turned Defense Prime Lobby Chief | $10.00M | **67.52** | 63.5 | Classic Pentagon revolving-door bridge defending multi-year $950B+ defense prime appropriations, FMS export speed, and aerospace supply... |
+| **David Urban** | BGR Government Affairs | Defense, Industrial &amp; Trump-Orbit K-Street Power Broker | $65.20M | **65.37** | 47.5 | Core bridge connecting defense/industrial/energy CEOs (Raytheon/RTX, Lockheed, steel/critical minerals, pharma) with Pentagon leadershi... |
+| **Stephen Ubl** | Pharmaceutical Research and Manufacturers of America (PhRMA) | Big Pharma #1 Trade Lobbyist (MFN &amp; IRA War Room) | $35.00M | **65.32** | 91.0 | Direct corporate counter-force to HHS Sec. RFK Jr. and CMS Admin. Dr. Oz on drug pricing, and chief K-Street architect of the bipartisa... |
+| **John Neuffer** | Semiconductor Industry Association (SIA) | Semiconductor Industry Washington Chief | $12.00M | **63.07** | 97.1 | Primary collective lobbying shield protecting the ~$10T+ U.S. semiconductor complex from self-inflicted unilateral BIS export controls ... |
+| **Suzanne Clark** | U.S. Chamber of Commerce | #1 Direct Corporate Lobbying Association CEO | $80.00M | **62.02** | 20.0 | Serves as the institutional voice and federal-court litigation sword of Fortune 500 and Main Street America on TCJA tax permanence, per... |
+| **Marc Lampkin** | Brownstein Hyatt Farber Schreck | Bipartisan Mega-Firm K-Street Managing Partner | $64.50M | **61.06** | 20.0 | Essential divided-government K-Street powerhouse: as Democrats take both the House and Senate in Jan 2027 while Trump holds the White H... |
+| **Brian Pomper** | Akin Gump Strauss Hauer &amp; Feld | Trade, Tax, Pharma &amp; IP Bipartisan K-Street Chief | $54.70M | **60.86** | 20.0 | Spikes dramatically in value after the Nov 2026 Democratic Senate takeover: Pomper&#x27;s Senate Finance trade lineage links directly to inc... |
+| **Carlos Trujillo** | Continental Strategy | Rubio / State / Florida White House K-Street Rising Star | $28.00M | **59.41** | 20.0 | Direct personal channel into State Department FMS/sanctions diplomacy (Rubio), White House policy triage (Wiles), and Western Hemispher... |
+| **Geoff Gonella** | Cornerstone Government Affairs | Bipartisan Federal Appropriations &amp; Defense K-Street Chief | $48.00M | **58.40** | 20.0 | Directly shapes line-item FY2027–2028 omnibus and NDAA appropriations dollars under the Dec 12 CR and incoming 120th Democratic House/S... |
+| **Greg Baer** | Bank Policy Institute (BPI) | G-SIB Mega-Banks #1 Policy &amp; Basel III Lobbyist | $14.00M | **57.79** | 63.5 | Primary architect of the successful Wall Street campaign forcing a capital-neutral rewrite of Basel III Endgame, Treasury-exempt SLR re... |
+| **Chris LaCivita** | Checkmate Government Relations | Trump 2024 Co-Campaign Manager &amp; K-Street Power Advisor | $24.00M | **56.61** | 20.0 | Translates campaign-level trust with Trump and Susie Wiles into high-stakes corporate regulatory survival, M&amp;A clearances, and defense/... |
+| **Haley Barbour** | BGR Government Affairs | Godfather of GOP K-Street Lobbying | $65.20M | **55.95** | 20.0 | Anchors BGR&#x27;s massive bipartisan corporate/defense/healthcare lobbying franchise alongside Managing Director David Urban.... |
+| **Norm Brownstein** | Brownstein Hyatt Farber Schreck | Dean of Bipartisan K-Street Law &amp; Lobbying | $64.50M | **55.43** | 20.0 | Essential bipartisan broker as divided government (Trump White House vs. 120th Democratic Congress) takes effect in Jan 2027.... |
+| **Bryan Lanza** | Mercury Public Affairs | Trump Transition Strategist &amp; Mercury K-Street Partner | $30.00M | **54.97** | 20.0 | Provides executive-branch messaging alignment and corporate tariff/sanctions navigation through Mercury&#x27;s deep Wiles/West Wing alumni n... |
+| **Drew Maloney** | American Investment Council (AIC) | Private Equity &amp; Private Credit #1 Washington Lobbyist | $11.00M | **54.33** | 63.5 | Directly defends the tax structure and retail-retirement distribution unlock for $3T+ publicly traded alt-asset managers (BX, APO, KKR,... |
+| **Cody Carbone** | Fairshake Super PAC &amp; Stand With Crypto Coalition | Washington Crypto Lobby &amp; Fairshake Ecosystem Leader | $200.00M | **53.72** | 63.5 | Amplifies crypto&#x27;s historic $200M+ electoral war chest into tangible statutory clarity for stablecoins, Bitcoin reserves, bank custody,... |
+| **Kevin Roberts** | The Heritage Foundation | Conservative Policy Blueprint &amp; Personnel Pipeline Chief | $5.00M | **52.20** | 20.0 | Acts as the ideological policy-generation engine behind executive-branch deregulation, agency downsizing, energy/ESG rollbacks, and har... |
+| **Kenneth Bentsen Jr.** | Securities Industry and Financial Markets Association (SIFMA) | Wall Street Capital-Markets &amp; Treasury Clearing Lobby Chief | $12.00M | **51.51** | 20.0 | Key bipartisan capital-markets negotiator bridging SEC Chair Paul Atkins, CFTC Chair Mike Selig, Treasury Sec. Bessent, and incoming 12... |
+| **Jason Grumet** | American Clean Power Association (ACP) | Utility-Scale Solar, Storage &amp; Grid Transmission Lobby Chief | $10.00M | **50.52** | 20.0 | Core industry voice defending domestic solar/storage manufacturing (FSLR, NEE, ENPH, FLNC) and pushing bipartisan electric-transmission... |
+| **Mike Sommers** | American Petroleum Institute (API) | U.S. Oil, Gas &amp; LNG #1 Trade Lobbyist | $15.00M | **49.66** | 83.7 | Direct industry partner translating White House Energy Dominance (EO 14154) into permanent NEPA permitting reform, Gulf/Alaska lease sc... |
+| **Alex Vogel** | Vogel Group | Former Senate Majority Leader Counsel Turned K-Street CEO | $20.00M | **34.41** | 20.0 | Bridges Senate leadership, Commerce/Banking committees, and technology/financial-services regulatory policy.... |
+
+---
+
+## 10. Top 25 Cross-Archetype Power Bridges
+
+| Source Person | Archetype | Relationship | Weight | Target Person | Archetype | Mechanism |
+|---|---|---|---:|---|---|---|
+| **Donald J. Trump** | `POLITICIAN` | `POLITICAL_COMMAND` | 0.94 | **Scott Bessent** | `REGULATOR_CENTRAL_BANKER` | Treasury Secretary leading 3-3-3 fiscal/market &amp; bilateral trade strategy |
+| **Elon Musk** | `CEO_FOUNDER` | `POLITICAL_ALLY` | 0.88 | **Donald J. Trump** | `POLITICIAN` | Major 2024 campaign financier, DOGE architect &amp; high-volatility White House tech ally/wildcard |
+| **Jensen Huang** | `CEO_FOUNDER` | `REGULATOR_VS_CEO` | 0.86 | **Donald J. Trump** | `POLITICIAN` | Direct Oval Office negotiations over BIS China/Gulf GPU export licenses &amp; $500B U.S. AI manufacturing |
+| **Donald J. Trump** | `POLITICIAN` | `POLITICAL_COMMAND` | 0.93 | **Howard Lutnick** | `REGULATOR_CENTRAL_BANKER` | Commerce Secretary &amp; transition co-chair executing Section 232 tariffs |
+| **Masayoshi Son** | `VC` | `CAPITAL_PARTNER_JV` | 0.96 | **Sam Altman** | `CEO_FOUNDER` | $500B Stargate JV co-architects &amp; SoftBank $40B lead investment into OpenAI |
+| **Brian Ballard** | `LOBBYIST_FIRM` | `LOBBYIST_ACCESS_POLICYMAKER` | 0.94 | **Donald J. Trump** | `POLITICIAN` | Decades-long Florida ally &amp; top fundraiser; Ballard Partners surged to #1 K-Street firm ($98M Q1-Q3 2026) |
+| **C. C. Wei** | `CEO_FOUNDER` | `REGULATOR_VS_CEO` | 0.88 | **Donald J. Trump** | `POLITICIAN` | White House announcement of TSMC $100B+ U.S. Arizona fab expansion to secure tariff insulation |
+| **Stanley Druckenmiller** | `HEDGE_FUND_ASSET_MGR` | `MENTOR_PROTEGE` | 0.96 | **Kevin Warsh** | `REGULATOR_CENTRAL_BANKER` | Warsh was a longtime partner at Druckenmiller&#x27;s Duquesne Family Office prior to becoming Fed Chair (May 2026) |
+| **Donald J. Trump** | `POLITICIAN` | `POLITICAL_COMMAND` | 0.92 | **Marco Rubio** | `REGULATOR_CENTRAL_BANKER` | Secretary of State &amp; Acting NSA directing foreign/FMS policy |
+| **Donald J. Trump** | `POLITICIAN` | `POLITICAL_COMMAND` | 0.92 | **Pete Hegseth** | `REGULATOR_CENTRAL_BANKER` | Defense Secretary directing Golden Dome &amp; Pentagon reallocation |
+| **Jeff Miller** | `LOBBYIST_FIRM` | `LOBBYIST_ACCESS_POLICYMAKER` | 0.90 | **Donald J. Trump** | `POLITICIAN` | Top Trump/GOP mega-fundraiser &amp; elite executive-access broker |
+| **Donald J. Trump** | `POLITICIAN` | `POLITICAL_COMMAND` | 0.90 | **Robert F. Kennedy Jr.** | `REGULATOR_CENTRAL_BANKER` | HHS Secretary executing MAHA &amp; MFN drug-pricing directives |
+| **Larry Fink** | `HEDGE_FUND_ASSET_MGR` | `CAPITAL_PARTNER_JV` | 0.90 | **Satya Nadella** | `CEO_FOUNDER` | Co-founders of $100B AIP AI Infrastructure Partnership (BlackRock/GIP + Microsoft + MGX + Nvidia) |
+| **Stanley Druckenmiller** | `HEDGE_FUND_ASSET_MGR` | `MENTOR_PROTEGE` | 0.96 | **Scott Bessent** | `REGULATOR_CENTRAL_BANKER` | Longtime mentor &amp; Soros trading partner to U.S. Treasury Secretary Scott Bessent |
+| **Elon Musk** | `CEO_FOUNDER` | `PAYPAL_MAFIA_THIELVERSE` | 0.92 | **David Sacks** | `POLITICIAN` | PayPal Mafia co-executives, X/Twitter acquisition partner &amp; AI/DOGE policy allies |
+| **Donald J. Trump** | `POLITICIAN` | `POLITICAL_COMMAND` | 0.90 | **Jamieson Greer** | `REGULATOR_CENTRAL_BANKER` | USTR executing Section 301 tariffs &amp; 2026 USMCA negotiations |
+| **Larry Fink** | `HEDGE_FUND_ASSET_MGR` | `CAPITAL_PARTNER_JV` | 0.86 | **Jensen Huang** | `CEO_FOUNDER` | Nvidia joined BlackRock/Microsoft/MGX $100B AIP AI infrastructure consortium |
+| **Donald J. Trump** | `POLITICIAN` | `POLITICAL_ALLY` | 0.82 | **Kevin Warsh** | `REGULATOR_CENTRAL_BANKER` | Nominated Warsh as 17th Fed Chair (confirmed May 2026); ongoing rate-policy tension |
+| **Mark Zuckerberg** | `CEO_FOUNDER` | `REGULATOR_VS_CEO` | 0.84 | **Donald J. Trump** | `POLITICIAN` | Mar-a-Lago/White House policy alignment on EU DMA retaliation &amp; US AI competitiveness |
+| **Stephen Schwarzman** | `BANKER_PE` | `POLITICAL_ALLY` | 0.86 | **Donald J. Trump** | `POLITICIAN` | Longtime personal confidant, 2024 financial backer &amp; Wall Street-White House advisor |
+| **Larry Fink** | `HEDGE_FUND_ASSET_MGR` | `CAPITAL_PARTNER_JV` | 0.90 | **Sheikh Tahnoun bin Zayed Al Nahyan** | `POLITICIAN` | BlackRock + UAE MGX co-anchoring $100B AIP global AI data-center &amp; energy infrastructure |
+| **Satya Nadella** | `CEO_FOUNDER` | `POLITICAL_COMMAND` | 0.92 | **Amy Hood** | `EXECUTIVE_CHAIR_DIRECTOR` | CEO-CFO leadership duo steering ~$3.9T Microsoft &amp; ~$90B+ AI CapEx |
+| **Larry Ellison** | `EXECUTIVE_CHAIR_DIRECTOR` | `POLITICAL_ALLY` | 0.86 | **Donald J. Trump** | `POLITICIAN` | Close Oval Office ally unveiling Stargate at the White House &amp; TikTok/healthcare AI initiatives |
+| **Jensen Huang** | `CEO_FOUNDER` | `POLITICAL_COMMAND` | 0.90 | **Colette Kress** | `EXECUTIVE_CHAIR_DIRECTOR` | CEO-CFO executive partnership steering ~$5.1T Nvidia guidance &amp; supply commitments |
+| **Peter Thiel** | `VC` | `PAYPAL_MAFIA_THIELVERSE` | 0.88 | **Elon Musk** | `CEO_FOUNDER` | PayPal co-founders &amp; Founders Fund anchor early investment in SpaceX |
+
+---
+
+## 11. CORUM Graph Node Power Map (Who Moves Critical Macro &amp; Sector Nodes)
+
+### `FED_RATE` (Live CORUM Call: `MACRO_DRIVER`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **Kevin Warsh** | `REGULATOR_CENTRAL_BANKER` | Board of Governors of the Federal Reserve System (FOMC) | 91.58 | 1.00 | `+/-` |
+| **Stanley Druckenmiller** | `HEDGE_FUND_ASSET_MGR` | Duquesne Family Office | 76.79 | 0.80 | `+/-` |
+| **Michelle Bowman** | `REGULATOR_CENTRAL_BANKER` | Board of Governors of the Federal Reserve System (FOMC) | 75.97 | 0.65 | `+` |
+| **Jerome Powell** | `REGULATOR_CENTRAL_BANKER` | Board of Governors of the Federal Reserve System (FOMC) | 66.34 | 0.65 | `+/-` |
+
+### `AI_DEMAND` (Live CORUM Call: `MACRO_DRIVER`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **Jensen Huang** | `CEO_FOUNDER` | Nvidia | 94.22 | 0.95 | `+` |
+| **Sam Altman** | `CEO_FOUNDER` | OpenAI | 87.05 | 0.95 | `+` |
+| **Satya Nadella** | `CEO_FOUNDER` | Microsoft | 88.74 | 0.92 | `+` |
+| **Mark Zuckerberg** | `CEO_FOUNDER` | Meta Platforms | 86.79 | 0.88 | `+` |
+| **Masayoshi Son** | `VC` | SoftBank Group / Vision Fund | 83.00 | 0.90 | `+` |
+| **Larry Fink** | `HEDGE_FUND_ASSET_MGR` | BlackRock, Inc. | 87.26 | 0.84 | `+` |
+
+### `TARIFFS` (Live CORUM Call: `MACRO_DRIVER`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **Donald J. Trump** | `POLITICIAN` | Executive Office of the President (White House) | 98.36 | 1.00 | `+/-` |
+| **Scott Bessent** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of the Treasury | 87.20 | 0.82 | `+/-` |
+| **Jamieson Greer** | `REGULATOR_CENTRAL_BANKER` | Office of the U.S. Trade Representative (USTR) | 75.39 | 0.94 | `+` |
+| **Howard Lutnick** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of Commerce (incl. BIS) | 77.80 | 0.90 | `+` |
+| **Xi Jinping** | `POLITICIAN` | People&#x27;s Republic of China (CCP Politburo / State Council / MOFCOM) | 85.30 | 0.80 | `+/-` |
+| **Brian Ballard** | `LOBBYIST_FIRM` | Ballard Partners | 75.25 | 0.78 | `-` |
+
+### `AI_SEMIS` (Live CORUM Call: `FRAGILE`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **Jensen Huang** | `CEO_FOUNDER` | Nvidia | 94.22 | 0.98 | `+` |
+| **C. C. Wei** | `CEO_FOUNDER` | TSMC | 85.36 | 0.95 | `+` |
+| **Masayoshi Son** | `VC` | SoftBank Group / Vision Fund | 83.00 | 0.85 | `+` |
+| **Howard Lutnick** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of Commerce (incl. BIS) | 77.80 | 0.88 | `+/-` |
+| **Hock Tan** | `CEO_FOUNDER` | Broadcom | 73.90 | 0.90 | `+` |
+| **Philippe Laffont** | `HEDGE_FUND_ASSET_MGR` | Coatue Management | 76.58 | 0.84 | `+` |
+
+### `FAB_FOUNDRY` (Live CORUM Call: `FRAGILE`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **C. C. Wei** | `CEO_FOUNDER` | TSMC | 85.36 | 0.98 | `+` |
+| **Xi Jinping** | `POLITICIAN` | People&#x27;s Republic of China (CCP Politburo / State Council / MOFCOM) | 85.30 | 0.85 | `-` |
+| **Jensen Huang** | `CEO_FOUNDER` | Nvidia | 94.22 | 0.71 | `+/-` |
+| **Howard Lutnick** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of Commerce (incl. BIS) | 77.80 | 0.85 | `+/-` |
+| **John Ternus** | `CEO_FOUNDER` | Apple Inc. | 73.29 | 0.88 | `+` |
+| **Lai Ching-te** | `POLITICIAN` | Government of Taiwan (Presidential Office &amp; MOEA) | 67.17 | 0.90 | `+/-` |
+
+### `HEALTHCARE_POLICY` (Live CORUM Call: `MACRO_DRIVER`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **Donald J. Trump** | `POLITICIAN` | Executive Office of the President (White House) | 98.36 | 0.85 | `-` |
+| **Robert F. Kennedy Jr.** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of Health and Human Services (HHS) | 77.84 | 0.95 | `-` |
+| **Chuck Schumer** | `POLITICIAN` | United States Senate (119th Lame-Duck -&gt; 120th Dem Majority) | 80.20 | 0.80 | `+` |
+| **Ron Wyden** | `POLITICIAN` | Senate Finance Committee (SFC) | 75.42 | 0.80 | `+/-` |
+| **Hakeem Jeffries** | `POLITICIAN` | U.S. House of Representatives (119th -&gt; 120th Dem Majority) | 74.56 | 0.80 | `+` |
+| **Stephen Hemsley** | `CEO_FOUNDER` | UnitedHealth Group | 69.31 | 0.86 | `+/-` |
+
+### `DEFENSE_SPENDING` (Live CORUM Call: `MACRO_DRIVER`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **Donald J. Trump** | `POLITICIAN` | Executive Office of the President (White House) | 98.36 | 0.90 | `+` |
+| **Pete Hegseth** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of Defense (Pentagon) | 75.58 | 0.95 | `+` |
+| **Marco Rubio** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of State &amp; NSC | 75.91 | 0.82 | `+` |
+| **Vladimir Putin** | `POLITICIAN` | Russian Federation (Kremlin) | 72.81 | 0.85 | `+` |
+| **Stephen Feinberg** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of Defense (Pentagon) | 71.17 | 0.85 | `+` |
+| **Eric Fanning** | `LOBBYIST_FIRM` | Aerospace Industries Association (AIA) | 67.52 | 0.82 | `+` |
+
+### `OIL_PRICE` (Live CORUM Call: `EARLY`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **Mohammed bin Salman** | `POLITICIAN` | Kingdom of Saudi Arabia &amp; OPEC+ Leadership | 81.56 | 0.95 | `+/-` |
+| **Donald J. Trump** | `POLITICIAN` | Executive Office of the President (White House) | 98.36 | 0.70 | `-` |
+| **Scott Bessent** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of the Treasury | 87.20 | 0.72 | `+/-` |
+| **Vladimir Putin** | `POLITICIAN` | Russian Federation (Kremlin) | 72.81 | 0.85 | `+/-` |
+| **Yasir Al-Rumayyan** | `HEDGE_FUND_ASSET_MGR` | Public Investment Fund (Saudi PIF) | 74.00 | 0.82 | `+/-` |
+| **Benjamin Netanyahu** | `POLITICIAN` | State of Israel (Prime Minister&#x27;s Office &amp; Security Cabinet) | 65.83 | 0.85 | `+` |
+
+### `CRYPTO_BTC` (Live CORUM Call: `AVOID`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **Larry Fink** | `HEDGE_FUND_ASSET_MGR` | BlackRock, Inc. | 87.26 | 0.90 | `+` |
+| **Donald J. Trump** | `POLITICIAN` | Executive Office of the President (White House) | 98.36 | 0.75 | `+` |
+| **David Sacks** | `POLITICIAN` | Executive Office of the President (White House) | 80.11 | 0.85 | `+` |
+| **Kevin Warsh** | `REGULATOR_CENTRAL_BANKER` | Board of Governors of the Federal Reserve System (FOMC) | 91.58 | 0.70 | `+/-` |
+| **Elon Musk** | `CEO_FOUNDER` | Tesla | 90.44 | 0.65 | `+/-` |
+| **Brian Armstrong** | `CEO_FOUNDER` | Coinbase | 66.57 | 0.86 | `+` |
+
+### `BANKS` (Live CORUM Call: `RIDE`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **Jamie Dimon** | `BANKER_PE` | JPMorgan Chase | 79.21 | 0.98 | `+` |
+| **Kevin Warsh** | `REGULATOR_CENTRAL_BANKER` | Board of Governors of the Federal Reserve System (FOMC) | 91.58 | 0.80 | `+/-` |
+| **Scott Bessent** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of the Treasury | 87.20 | 0.80 | `+` |
+| **Michelle Bowman** | `REGULATOR_CENTRAL_BANKER` | Board of Governors of the Federal Reserve System (FOMC) | 75.97 | 0.90 | `+` |
+| **Charlie Scharf** | `BANKER_PE` | Wells Fargo | 66.19 | 0.86 | `+` |
+| **David Solomon** | `BANKER_PE` | Goldman Sachs | 62.56 | 0.88 | `+` |
+
+### `PRIVATE_CREDIT` (Live CORUM Call: `RIDE`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **Larry Fink** | `HEDGE_FUND_ASSET_MGR` | BlackRock, Inc. | 87.26 | 0.85 | `+` |
+| **Stephen Schwarzman** | `BANKER_PE` | Blackstone Inc. | 82.04 | 0.90 | `+` |
+| **Marc Rowan** | `BANKER_PE` | Apollo Global Management | 73.60 | 0.98 | `+` |
+| **Khaldoon Al Mubarak** | `HEDGE_FUND_ASSET_MGR` | Mubadala Investment Company | 70.97 | 0.82 | `+` |
+| **Howard Marks** | `HEDGE_FUND_ASSET_MGR` | Oaktree Capital Management | 64.18 | 0.84 | `+/-` |
+| **Michael Intrator** | `CEO_FOUNDER` | CRWV | 68.62 | 0.65 | `+/-` |
+
+### `NUCLEAR_IPP_MERCHANT` (Live CORUM Call: `AVOID`)
+| Actor | Archetype | Institution | CIF | Leverage | Dir |
+|---|---|---|---:|---:|:---:|
+| **Satya Nadella** | `CEO_FOUNDER` | Microsoft | 88.74 | 0.72 | `+` |
+| **Joseph Dominguez** | `CEO_FOUNDER` | Constellation Energy | 66.54 | 0.96 | `+` |
+| **Chris Wright** | `REGULATOR_CENTRAL_BANKER` | U.S. Department of Energy (DOE &amp; NNSA) | 72.30 | 0.85 | `+` |
+| **Bruce Flatt** | `BANKER_PE` | Brookfield Corporation ($1T+ AUM) | 69.54 | 0.88 | `+` |
+| **Philippe Laffont** | `HEDGE_FUND_ASSET_MGR` | Coatue Management | 76.58 | 0.74 | `+` |
+| **Scott Strazik** | `CEO_FOUNDER` | GE Vernova | 68.39 | 0.60 | `+/-` |
+
+---
+
+## 12. Highest-Convexity Tail-Shock Actors to Monitor (Late 2026 – 2027)
+
+| Person | Archetype | Tail Shock | CIF | Key Bear / Tail Risk | 2026–2027 Watch Triggers |
+|---|---|---:|---:|---|---|
+| **Donald J. Trump** | `POLITICIAN` | **98.5** | 98.36 | Escalating Section 232 semiconductor/pharma tariffs, sudden MFN drug-pricing executive mandates, clashes with incoming 120th Democratic Congress triggering a Dec 12 shutdown or 2027 debt-ceiling crisis. | Dec 12, 2026 CR / shutdown standoff; Section 232 pharma &amp; semiconductor tariff exemptions; USMCA 2026 review; China tariff truce renewal; bilateral Hormuz/Russia energy diplomacy. |
+| **Elon Musk** | `CEO_FOUNDER` | **97.3** | 90.44 | Key-person bandwidth/governance distraction, political brand polarization in Europe/China, EU/Chinese retaliation against Tesla/X, or FSD regulatory setbacks. | Tesla Robotaxi &amp; Optimus production ramps; SpaceX Starship orbital milestones &amp; potential Starlink spin; xAI Colossus GPU expansion. |
+| **Jensen Huang** | `CEO_FOUNDER` | **97.2** | 94.22 | Hyperscaler ASIC displacement (Google TPU, Amazon Trainium, Broadcom XPU), BIS China/transshipment export clampdowns, or AI CapEx ROI digestion pause. | Quarterly datacenter gross-margin &amp; Rubin ramp guidance; BIS Gulf/China licensing rulings; hyperscaler 2027 CapEx prints. |
+| **Kevin Warsh** | `REGULATOR_CENTRAL_BANKER` | **96.6** | 91.58 | Hawkish surprise hike (Dec 2026 FOMC live risk tracked in CORUM worldmodel) or aggressive QT balance-sheet shrinkage spiking real 10Y yields and widening CREDIT_SPREADS. | Dec 9, 2026 FOMC rate decision (tracked in worldmodel fomc-v0.1); QT balance-sheet runoff pace; Fed independence friction with White House &amp; incoming Senate Banking Chair Warren. |
+| **Xi Jinping** | `POLITICIAN` | **95.5** | 85.30 | Expanded MOFCOM export bans on heavy rare earths, magnets, gallium, or battery anode materials; retaliatory antitrust/procurement bans on U.S. tech (AAPL, NVDA, BA); Taiwan Strait blockade/quarantine escalation. | Bilateral Trump-Xi summit &amp; tariff truce; NPC March 2027 fiscal stimulus quota; MOFCOM critical-mineral export licensing updates; PLA Taiwan Strait exercises. |
+| **C. C. Wei** | `CEO_FOUNDER` | **95.1** | 85.36 | Cross-strait geopolitical escalation, Taiwan grid/earthquake disruption, or harsh U.S. Section 232 semiconductor tariffs. | TSMC annual CapEx &amp; CoWoS capacity guide; Arizona N3/N2 fab ramp; Section 232 tariff exemption negotiations with Lutnick. |
+| **Sam Altman** | `CEO_FOUNDER` | **93.7** | 87.05 | Frontier model commoditization (Anthropic/Google/open-weights), Microsoft partnership friction, or capital-raise fatigue. | OpenAI ARR &amp; enterprise agent adoption; Stargate funding tranches; custom ASIC chip tape-out with Broadcom; IPO preparation. |
+| **Mohammed bin Salman** | `POLITICIAN` | **92.2** | 81.56 | Market-share price war flooding global crude markets (crushing shale/XOM/CVX) or Gulf escalation around Iran/Hormuz. | OPEC+ ministerial quota meetings; Saudi-U.S. sovereign AI compute &amp; defense-pact milestones; Aramco dividend/capex budget. |
+| **Masayoshi Son** | `VC` | **92.0** | 83.00 | Credit/rate shock stressing SoftBank&#x27;s leveraged LTV balance sheet or Stargate execution delays. | Stargate project-debt syndication milestones; OpenAI funding tranches; Arm/Ampere custom AI chip announcements. |
+| **Satya Nadella** | `CEO_FOUNDER` | **91.4** | 88.74 | Any moderation in Microsoft data-center lease/CapEx commitments immediately triggers an AI-infrastructure selloff across semis, power, and cooling. | Quarterly Azure AI growth &amp; FY27 CapEx guidance; OpenAI commercial restructuring/revenue-share terms; nuclear/power PPA buildouts. |
+| **Mark Zuckerberg** | `CEO_FOUNDER` | **90.5** | 86.79 | Runaway CapEx/Reality Labs spend without revenue payback or EU/FTC antitrust/youth-safety enforcement. | Meta annual CapEx guidance; Llama 4/5 frontier performance; AI glasses unit ramp; FTC/EU DMA litigation. |
+| **Vladimir Putin** | `POLITICIAN` | **90.3** | 72.81 | Escalation against energy infrastructure, Black Sea shipping, or Rosatom enriched-uranium export retaliation spiking oil, wheat, uranium, and defense primes. | Trump-Putin summit / Ukraine ceasefire diplomacy; April 2027 expiration of OFAC Russian diesel license; Rosatom SWU export posture. |
+| **Scott Bessent** | `REGULATOR_CENTRAL_BANKER` | **90.0** | 87.20 | Losing internal tariff arguments to hardliners (Navarro/Lutnick) or bond-market indigestion during 2027 debt-ceiling brinkmanship. | Quarterly Refunding Announcements (QRA); 2027 debt-ceiling X-date extraordinary measures; bilateral talks with China&#x27;s He Lifeng; OFAC sanctions licenses. |
+| **Stanley Druckenmiller** | `HEDGE_FUND_ASSET_MGR` | **89.2** | 76.79 | Sharp warning on U.S. fiscal deficits or AI over-investment triggering bond-vigilante repricing. | Quarterly Duquesne 13F rotations; public remarks on Treasury issuance, Fed QT, and AI CapEx. |
+| **Larry Fink** | `HEDGE_FUND_ASSET_MGR` | **88.7** | 87.26 | Passive-concentration antitrust/state-treasurer scrutiny or global fixed-income/credit market stress. | IBIT Bitcoin ETF &amp; tokenized RWA flows; AIP $100B AI data-center/power deployments; GIP Panama/global infrastructure deals. |
+| **Larry Ellison** | `EXECUTIVE_CHAIR_DIRECTOR` | **87.6** | 79.49 | Massive CapEx debt load required to fund Stargate/OCI GPU clusters if frontier-lab cloud contracts slow. | OCI RPO/backlog growth &amp; CapEx financing; Stargate Abilene/global deployments; Oracle Health VA/commercial AI. |
+| **Robert F. Kennedy Jr.** | `REGULATOR_CENTRAL_BANKER` | **87.3** | 77.84 | Aggressive MFN drug-pricing implementation, vaccine-schedule revisions, or FDA bans on synthetic food dyes/additives. | MFN drug-pricing rulemaking &amp; litigation; FDA GRAS food-additive reforms; ACIP vaccine schedule updates; NIH grant restructuring. |
+| **Sundar Pichai** | `CEO_FOUNDER` | **86.6** | 82.84 | Adverse DOJ Chrome/AdTech structural divestiture order or generative-AI search share erosion. | DOJ antitrust remedy appeal rulings; quarterly Search/Cloud growth &amp; CapEx; Waymo commercial ride scaling. |
+| **Christophe Fouquet** | `CEO_FOUNDER` | **86.2** | 61.15 | Expanded U.S. BIS/Dutch government bans on China DUV tool maintenance and spare parts. | Quarterly net bookings &amp; High-NA EUV acceptance milestones; Dutch/U.S. BIS China servicing negotiations. |
+| **Howard Lutnick** | `REGULATOR_CENTRAL_BANKER` | **86.0** | 77.80 | Aggressive Section 232 duties on imported semiconductors/pharma or abrupt BIS export-license cutoffs. | Section 232 semiconductor &amp; pharma tariff rulings; BIS Gulf/China GPU export licenses; CHIPS Act milestone payouts. |
+
+---
+
+## 13. Archetype Deep-Dive Profiles (Selected Leaders with Biographies &amp; Impacts)
+
+### Politicians &amp; Heads of State (`POLITICIAN`)
+#### Donald J. Trump — *47th President of the United States* (CIF: **98.36** | Tail: 98.5 | Bridge: 100.0)
+- **Biography:** 45th and 47th President of the United States; former chairman of the Trump Organization. Returned to office in Jan 2025, enacted the One Big Beautiful Bill Act (OBBBA, July 2025) extending TCJA with $150B defense/Golden Dome and $175B border funding, deployed sweeping IEEPA and Section 232/301 tariffs, created the National Energy Dominance Council and Strategic Bitcoin Reserve, and appointed Kevin Warsh as Fed Chair (May 2026). Following the Nov 3, 2026 midterm Democratic sweep of Congress, governs through executive orders, tariff proclamations, veto power, and bilateral sovereign dealmaking.
+- **Potential Impacts:** Single highest-velocity discretionary shock generator in the CORUM graph. Directly injects exogenous impulses into TARIFFS (66 out-edges), DEFENSE_SPENDING (54 out-edges), HEALTHCARE_POLICY (44 out-edges), OIL_PRICE, and TRUMP_VANCE_POLICY. Can re-price entire sectors intraday via Truth Social tariff announcements, MFN drug-pricing directives, BIS chip waivers, or geopolitical deals (e.g., Oct 2026 Russian diesel license).
+- **Bull / Bear Catalysts:** (+) Bilateral trade truces (US-China APEC deal, USMCA renewal), sovereign AI compute deals with Gulf allies (NVDA/ORCL/AVGO), expedited LNG/nuclear permitting, and bank/crypto deregulation. | (−) Escalating Section 232 semiconductor/pharma tariffs, sudden MFN drug-pricing executive mandates, clashes with incoming 120th Democratic Congress triggering a Dec 12 shutdown or 2027 debt-ceiling crisis.
+- **2026–2027 Watch:** Dec 12, 2026 CR / shutdown standoff; Section 232 pharma &amp; semiconductor tariff exemptions; USMCA 2026 review; China tariff truce renewal; bilateral Hormuz/Russia energy diplomacy.
+
+#### Xi Jinping — *President of the People&#x27;s Republic of China &amp; General Secretary of the CCP* (CIF: **85.30** | Tail: 95.5 | Bridge: 71.0)
+- **Biography:** Paramount leader of the People&#x27;s Republic of China since 2012, chairing the CCP Central Military Commission and top economic/financial commissions. Commands an $18.5T economy, global dominance over rare-earth/gallium/antimony/graphite refining, massive domestic semiconductor/AI self-reliance mobilization (Huawei, SMIC, DeepSeek), and ultimate authority over cross-strait security and U.S.-China trade negotiations.
+- **Potential Impacts:** Second-highest global tail-shock generator in CORUM. Controls CHINA_GROWTH (21 out-edges), RARE_EARTHS/CRITICAL_MINERALS_DEFENSE export bans (MOFCOM dual-use controls), global commodity demand (copper, iron ore, oil, soybeans), and the ultimate tail risk to global AI supply chains (TSMC/Taiwan Strait).
+- **Bull / Bear Catalysts:** (+) Targeted fiscal/consumer stimulus lifting CHINA_GROWTH, copper/commodities, and luxury/autos; pragmatic U.S.-China trade truce extension at bilateral summits. | (−) Expanded MOFCOM export bans on heavy rare earths, magnets, gallium, or battery anode materials; retaliatory antitrust/procurement bans on U.S. tech (AAPL, NVDA, BA); Taiwan Strait blockade/quarantine escalation.
+- **2026–2027 Watch:** Bilateral Trump-Xi summit &amp; tariff truce; NPC March 2027 fiscal stimulus quota; MOFCOM critical-mineral export licensing updates; PLA Taiwan Strait exercises.
+
+#### Sheikh Tahnoun bin Zayed Al Nahyan — *UAE National Security Advisor; Chairman of ADIA, G42, MGX, IHC &amp; Royal Group* (CIF: **84.08** | Tail: 85.9 | Bridge: 100.0)
+- **Biography:** National Security Advisor of the UAE and brother of UAE President Sheikh Mohamed bin Zayed; chairs an unprecedented ~$1.5T+ capital empire spanning Abu Dhabi Investment Authority (ADIA), $100B AI investment vehicle MGX, AI holding company G42, First Abu Dhabi Bank, and IHC. Core equity partner alongside SoftBank, OpenAI, Oracle, Nvidia, Microsoft, and BlackRock in Stargate and global AI data-center buildouts.
+- **Potential Impacts:** Arguably the single most powerful sovereign checkbook in global AI infrastructure. MGX + G42 + ADIA co-invest across OpenAI, Anthropic, xAI, Stargate, and BlackRock&#x27;s AIP $100B AI infrastructure partnership — acting as marginal sovereign equity backstop for hyperscale AI CapEx.
+- **Bull / Bear Catalysts:** (+) Accelerated U.S.-UAE bilateral GPU export licenses unlocking multi-gigawatt Stargate UAE &amp; U.S. AI data-center deployments (NVDA, MSFT, ORCL, VRT, GEV). | (−) U.S. BIS national-security friction over third-country compute leakage pausing Gulf GPU export clearances.
+- **2026–2027 Watch:** MGX/BlackRock AIP capital deployments; U.S. BIS UAE GPU allocation tranches; OpenAI/xAI/Anthropic mega-rounds.
+
+#### Mohammed bin Salman — *Crown Prince &amp; Prime Minister of Saudi Arabia; Chairman of Public Investment Fund (PIF)* (CIF: **81.56** | Tail: 92.2 | Bridge: 54.9)
+- **Biography:** De facto ruler and Prime Minister of Saudi Arabia, architect of Vision 2030, and Chairman of the ~$925B+ Public Investment Fund (PIF) and Saudi Aramco Supreme Council. Simultaneously commands OPEC+&#x27;s primary global crude spare capacity (~3M bpd) and one of the world&#x27;s largest sovereign AI/infrastructure/defense procurement checkbooks.
+- **Potential Impacts:** Dual macro lever: (1) sets global crude oil floors/ceilings via OPEC+ quota decisions (directly feeding OIL_PRICE -&gt; INFLATION -&gt; FED_RATE in CORUM); (2) anchors multi-hundred-billion-dollar sovereign AI data-center, chip (NVDA/AMD), and U.S. defense procurement deals.
+- **Bull / Bear Catalysts:** (+) Disciplined OPEC+ supply management supporting energy equities, paired with massive Saudi sovereign AI compute (HUMAIN/NVDA/AMD) and U.S. defense orders. | (−) Market-share price war flooding global crude markets (crushing shale/XOM/CVX) or Gulf escalation around Iran/Hormuz.
+- **2026–2027 Watch:** OPEC+ ministerial quota meetings; Saudi-U.S. sovereign AI compute &amp; defense-pact milestones; Aramco dividend/capex budget.
+
+#### Chuck Schumer — *U.S. Senator (D-NY); Democratic Leader -&gt; Incoming Senate Majority Leader (Jan 2027)* (CIF: **80.20** | Tail: 78.4 | Bridge: 54.9)
+- **Biography:** Senior U.S. Senator from New York and longtime Senate Democratic Leader. Following the November 3, 2026 Democratic midterm sweep winning a ~54–56 seat Senate majority, resumes the Senate Majority Leader gavel on January 3, 2027. Controls the Senate floor calendar, Article II Sec. 2 judicial and executive confirmation gate, and Wall Street/CHIPS/IRA legislative firewalls.
+- **Potential Impacts:** Governs the divided-government regime of 2027–2028. Permanently blocks Reconciliation 2.0 fiscal expansion (compressing 10Y Treasury term premia), firewalls IRA Section 45X/45Y/48E clean-energy credits (FSLR, NEE, GEV) and Medicaid funding (HCA, CNC, MOH), and holds veto power over Fed/SEC/FTC/cabinet replacements.
+- **Bull / Bear Catalysts:** (+) 10Y Treasury term-premium compression via fiscal gridlock; permanent protection of IRA solar/nuclear/grid credits and Medicaid/ACA hospital funding; bipartisan CHIPS/defense omnibus. | (−) Confirmation blockades on deregulatory nominees; Dec 12 CR or 2027 debt-ceiling brinkmanship; bipartisan PBM &amp; pharma pricing pincer.
+- **2026–2027 Watch:** Dec 12, 2026 lame-duck omnibus &amp; ACA ePTC extension; Jan 3, 2027 120th Senate organization; 2027 debt-ceiling X-date.
+
+### Cabinet, Regulators &amp; Central Bankers (`REGULATOR_CENTRAL_BANKER`)
+#### Kevin Warsh — *17th Chair of the Board of Governors of the Federal Reserve System* (CIF: **91.58** | Tail: 96.6 | Bridge: 54.9)
+- **Biography:** Former Federal Reserve Governor (2006–2011), Morgan Stanley M&amp;A banker, Hoover Institution Distinguished Visiting Fellow, and longtime partner/advisor to Stanley Druckenmiller at Duquesne Family Office. Confirmed by the Senate 54–45 on May 13, 2026 and sworn in May 22, 2026 as the 17th Federal Reserve Chair succeeding Jerome Powell. Advocates a smaller Fed balance sheet (QT), skepticism of forward-guidance mission creep, and structural bank-regulation tailoring.
+- **Potential Impacts:** Commands FED_RATE — the single highest-out-degree node in the entire CORUM graph (96 out-edges, 46.18 weighted out-strength) — plus LONG_RATE (47 out-edges) and USD. Every FOMC statement, SEP dot plot, or balance-sheet commentary immediately reprices global equities, duration, credit spreads, gold, housing, and crypto.
+- **Bull / Bear Catalysts:** (+) AI productivity disinflation allowing measured rate cuts paired with SLR/bank-capital relief unlocking bank lending and risk-asset multiples. | (−) Hawkish surprise hike (Dec 2026 FOMC live risk tracked in CORUM worldmodel) or aggressive QT balance-sheet shrinkage spiking real 10Y yields and widening CREDIT_SPREADS.
+- **2026–2027 Watch:** Dec 9, 2026 FOMC rate decision (tracked in worldmodel fomc-v0.1); QT balance-sheet runoff pace; Fed independence friction with White House &amp; incoming Senate Banking Chair Warren.
+
+#### Scott Bessent — *79th U.S. Secretary of the Treasury* (CIF: **87.20** | Tail: 90.0 | Bridge: 63.7)
+- **Biography:** Veteran global macro hedge fund titan: former Chief Investment Officer of Soros Fund Management (key architect of the 1992 GBP and 2013 JPY trades alongside Stanley Druckenmiller) and founder of Key Square Group. Sworn in as Treasury Secretary in Jan 2025; leads the &#x27;3-3-3&#x27; economic framework, Treasury Quarterly Refunding (QRA) duration issuance, U.S.-China economic negotiations, OFAC energy/sanctions waivers, CFIUS vetoes, and bank deregulation via FSOC.
+- **Potential Impacts:** Wall Street&#x27;s most trusted shock absorber inside the Trump administration. Directly controls LONG_RATE via Treasury QRA bill-vs-bond issuance, USD policy, OFAC Russian/Iranian oil sanctions (including Oct 2026 diesel licensing), and acts as the primary market-calming voice during tariff turbulence.
+- **Bull / Bear Catalysts:** (+) Treasury QRA limiting long-end coupon supply (compressing 10Y yields), pragmatic bilateral tariff off-ramps with China/allies, and SLR/bank capital deregulation. | (−) Losing internal tariff arguments to hardliners (Navarro/Lutnick) or bond-market indigestion during 2027 debt-ceiling brinkmanship.
+- **2026–2027 Watch:** Quarterly Refunding Announcements (QRA); 2027 debt-ceiling X-date extraordinary measures; bilateral talks with China&#x27;s He Lifeng; OFAC sanctions licenses.
+
+#### Robert F. Kennedy Jr. — *26th U.S. Secretary of Health and Human Services (HHS)* (CIF: **77.84** | Tail: 87.3 | Bridge: 71.0)
+- **Biography:** Environmental attorney, founder of Children&#x27;s Health Defense, and Secretary of Health and Human Services since Feb 2025 overseeing $1.8T across CMS, FDA, NIH, and CDC. Drives the Make America Healthy Again (MAHA) agenda targeting ultra-processed foods, vaccine schedules, MFN international drug-pricing benchmarks, and chronic-disease/preventive care restructuring.
+- **Potential Impacts:** Extreme sector-specific tail-shock generator across PHARMA, BIOTECH, FOOD_BEVERAGE, and HEALTHCARE_POLICY (44 CORUM out-edges). Single press conferences or FDA/CDC advisory directives routinely gap vaccine makers (PFE, MRNA, BNTX), GLP-1/brand pharma (LLY, NVO, ABBV), and packaged food giants.
+- **Bull / Bear Catalysts:** (+) Progressive FDA pathways for chronic/longevity/regenerative therapies and diagnostic/preventive health tech; PBM spread-pricing crackdown. | (−) Aggressive MFN drug-pricing implementation, vaccine-schedule revisions, or FDA bans on synthetic food dyes/additives.
+- **2026–2027 Watch:** MFN drug-pricing rulemaking &amp; litigation; FDA GRAS food-additive reforms; ACIP vaccine schedule updates; NIH grant restructuring.
+
+#### Howard Lutnick — *41st U.S. Secretary of Commerce* (CIF: **77.80** | Tail: 86.0 | Bridge: 43.5)
+- **Biography:** Longtime Chairman &amp; CEO of Cantor Fitzgerald and BGC Group (a primary U.S. Treasury dealer and major Tether/crypto custodian), co-chair of the Trump 2024 transition team, and Secretary of Commerce since Feb 2025. Controls Section 232 national-security tariff investigations (semiconductors, pharma, steel, copper), CHIPS Act grant renegotiation, and BIS export-control licensing.
+- **Potential Impacts:** Directly conditions Section 232 tariff exemptions and CHIPS funding on multi-billion-dollar U.S. fab/manufacturing commitments from TSMC, Micron, Intel, Apple, Nvidia, and Eli Lilly, while steering BIS AI-chip export enforcement.
+- **Bull / Bear Catalysts:** (+) Exemption deals for U.S.-investing chipmakers (TSM, MU, INTC, NVDA) and accelerated domestic fab/packaging CapEx (AMAT, LRCX, KLAC). | (−) Aggressive Section 232 duties on imported semiconductors/pharma or abrupt BIS export-license cutoffs.
+- **2026–2027 Watch:** Section 232 semiconductor &amp; pharma tariff rulings; BIS Gulf/China GPU export licenses; CHIPS Act milestone payouts.
+
+#### Kazuo Ueda — *Governor of the Bank of Japan (BoJ)* (CIF: **76.13** | Tail: 84.6 | Bridge: 43.5)
+- **Biography:** MIT PhD economist (trained under Stanley Fischer alongside Bernanke and Draghi), former University of Tokyo professor, and Governor of the Bank of Japan since 2023. Ended Japan&#x27;s negative interest rate policy and Yield Curve Control, now navigating multi-decade-high wage inflation and yen weakness.
+- **Potential Impacts:** Holds the trigger on the multi-trillion-dollar global Yen carry trade (as demonstrated in the Aug 2024 VIX spike and Oct 2026 BoJ hike repricing). Higher BoJ policy rates and JGB yields pull Japanese life-insurer capital home from US Treasuries and trigger violent cross-asset de-grossing.
+- **Bull / Bear Catalysts:** (+) Well-telegraphed gradual BoJ normalization supporting Japanese megabanks (MUFG) without disrupting global dollar funding. | (−) Surprise hawkish BoJ hike or rapid JGB taper triggering JPY surge, global carry-trade unwind, and US 10Y Treasury yield jump.
+- **2026–2027 Watch:** Dec 2026 BoJ policy meeting (worldmodel central-banks-v0.1); Shunto 2027 spring wage negotiations; USD/JPY 155–160 intervention zone.
+
+### CEOs &amp; Founder-Titans (`CEO_FOUNDER`)
+#### Jensen Huang — *Co-Founder, President &amp; CEO of Nvidia Corporation* (CIF: **94.22** | Tail: 97.2 | Bridge: 71.0)
+- **Biography:** Co-founded Nvidia in 1993 and built the world&#x27;s largest public equity by market cap (~$5.1T in CORUM) by pairing GPU silicon (Blackwell, Rubin) with the CUDA software moat, NVLink/InfiniBand networking, and sovereign AI factory partnerships. Directly shapes global hyperscaler CapEx budgets, TSMC CoWoS/2nm packaging allocations, SK Hynix/Micron HBM4 roadmaps, and U.S. sovereign AI export diplomacy.
+- **Potential Impacts:** Single most consequential corporate leader in the CORUM graph. Nvidia sits at Rank #1 in 8 CORUM nodes (74.8% of HUMANOID_EMBODIED_AI, 49.5% of ROBOTAXI_MOBILITY, 47.1% of FAB_FOUNDRY ecosystem cap, 41.8% of AI_SEMIS) directly driving AI_DEMAND (88 out-edges) and AI_CAPABILITY (43 out-edges). One quarterly guidance shift or Rubin/rack-scale supply comment reprices the entire semiconductor, memory, cooling, power-utility, and cloud complex.
+- **Bull / Bear Catalysts:** (+) Rubin / Blackwell Ultra rack-scale ramp, Gulf/allied sovereign AI export deals, and physical AI/robotics software expansion lifting NVDA, TSM, MU, VRT, AVGO, CEG. | (−) Hyperscaler ASIC displacement (Google TPU, Amazon Trainium, Broadcom XPU), BIS China/transshipment export clampdowns, or AI CapEx ROI digestion pause.
+- **2026–2027 Watch:** Quarterly datacenter gross-margin &amp; Rubin ramp guidance; BIS Gulf/China licensing rulings; hyperscaler 2027 CapEx prints.
+
+#### Elon Musk — *CEO of Tesla, SpaceX &amp; xAI; Architect of DOGE Initiative* (CIF: **90.44** | Tail: 97.3 | Bridge: 54.9)
+- **Biography:** Co-founder of PayPal/Zip2; CEO of Tesla (~$1.6T public cap: 77.8% of CORUM AUTOS node), Founder/CEO of SpaceX (~$350B launch &amp; Starlink monopoly), Founder of xAI (~$110B Memphis Colossus supercluster &amp; X platform), and Neuralink/Boring Co. Played a pivotal political role funding Trump&#x27;s 2024 campaign and launching the DOGE federal-efficiency paradigm, creating unmatched cross-domain leverage spanning EVs, robotaxis, humanoid robots (Optimus), orbital launch, LEO satellites, frontier AI, and crypto sentiment.
+- **Potential Impacts:** Unrivaled multi-sector corporate shock generator spanning 6+ distinct CORUM clusters (AUTOS, SPACE_LAUNCH, SATELLITE_COMMS_D2D, HUMANOID_EMBODIED_AI, ROBOTAXI_MOBILITY, FRONTIER_LABS, CRYPTO_BTC). Can re-price Tesla, space/telecom peers, AI compute suppliers (NVDA/SMCI/DELL), and crypto markets in seconds.
+- **Bull / Bear Catalysts:** (+) Unsupervised Cybercab FSD scaling, Optimus humanoid production milestones, SpaceX Starship/Starlink IPO/spin-off, and federal autonomous-vehicle deregulation. | (−) Key-person bandwidth/governance distraction, political brand polarization in Europe/China, EU/Chinese retaliation against Tesla/X, or FSD regulatory setbacks.
+- **2026–2027 Watch:** Tesla Robotaxi &amp; Optimus production ramps; SpaceX Starship orbital milestones &amp; potential Starlink spin; xAI Colossus GPU expansion.
+
+#### Satya Nadella — *Chairman &amp; CEO of Microsoft Corporation* (CIF: **88.74** | Tail: 91.4 | Bridge: 63.7)
+- **Biography:** Microsoft Chairman &amp; CEO since 2014 who transformed Microsoft into a ~$3.9T enterprise cloud and AI powerhouse (Azure, M365 Copilot, GitHub, Activision, LinkedIn) and anchored the $13B+ strategic OpenAI partnership alongside UAE G42 and BlackRock&#x27;s AIP $100B AI infrastructure fund. Microsoft appears across 11 distinct CORUM graph nodes — more than any other public corporation.
+- **Potential Impacts:** Controls the largest enterprise software and hybrid-AI CapEx purse on Earth (~$80B–$100B+/yr CapEx). Directly determines cloud-GPU/memory/power demand (NVDA, AVGO, MU, VRT, CEG Three Mile Island restart) and sets enterprise AI software monetization benchmarks across SaaS, cybersecurity, and legal AI.
+- **Bull / Bear Catalysts:** (+) Azure AI revenue acceleration + Copilot seat monetization validating hyperscale ROI and extending multi-year AI CapEx supercycle. | (−) Any moderation in Microsoft data-center lease/CapEx commitments immediately triggers an AI-infrastructure selloff across semis, power, and cooling.
+- **2026–2027 Watch:** Quarterly Azure AI growth &amp; FY27 CapEx guidance; OpenAI commercial restructuring/revenue-share terms; nuclear/power PPA buildouts.
+
+#### Sam Altman — *Co-Founder &amp; CEO of OpenAI; Former President of Y Combinator* (CIF: **87.05** | Tail: 93.7 | Bridge: 43.5)
+- **Biography:** Former President of Y Combinator (2014–2019), prolific deep-tech angel/VC investor (Helion Fusion, Oklo SMR, Retro Biosciences, Reddit, Stripe), and Co-Founder/CEO of ~$300B+ OpenAI. Architect of the generative-AI supercycle (ChatGPT, o-series reasoning models, GPT-5+) and lead convener of the $500B Stargate AI infrastructure joint venture alongside Masayoshi Son (SoftBank), Larry Ellison (Oracle), and UAE MGX.
+- **Potential Impacts:** Sets global AI capital-expenditure ambition, frontier capability expectations, and nuclear/fusion energy demand narratives. His product launches immediately re-rate vertical SaaS/search/cyber incumbents, while his Stargate/compute commitments underpin multi-hundred-billion-dollar backlogs at NVDA, ORCL, MSFT, AVGO, CRWV, and nuclear/power stocks.
+- **Bull / Bear Catalysts:** (+) Agentic enterprise ARR scaling past $25B–$50B+, Stargate GW deployments on schedule, and potential landmark OpenAI IPO. | (−) Frontier model commoditization (Anthropic/Google/open-weights), Microsoft partnership friction, or capital-raise fatigue.
+- **2026–2027 Watch:** OpenAI ARR &amp; enterprise agent adoption; Stargate funding tranches; custom ASIC chip tape-out with Broadcom; IPO preparation.
+
+#### Mark Zuckerberg — *Founder, Chairman &amp; CEO of Meta Platforms, Inc.* (CIF: **86.79** | Tail: 90.5 | Bridge: 54.9)
+- **Biography:** Co-founded Facebook in 2004 and holds majority voting control (&gt;61% voting power via Class B shares) over ~$1.6T Meta Platforms (Facebook, Instagram, WhatsApp, Llama open-weights AI, Ray-Ban Meta AI wearables). Commands one of the largest pure-play GPU CapEx budgets (~$65B–$80B+/yr) without institutional shareholder veto constraints.
+- **Potential Impacts:** Unilateral founder control lets Zuckerberg deploy $70B+/yr into Nvidia GPUs, Arista/Broadcom optical networking, and nuclear power (Constellation/SMRs) while open-sourcing Llama models — structurally commoditizing closed-model margins for competitors while supercharging AI infrastructure suppliers.
+- **Bull / Bear Catalysts:** (+) AI-driven ad-targeting ROI lifting CPMs, WhatsApp business AI agents, and Ray-Ban AI glasses breakout. | (−) Runaway CapEx/Reality Labs spend without revenue payback or EU/FTC antitrust/youth-safety enforcement.
+- **2026–2027 Watch:** Meta annual CapEx guidance; Llama 4/5 frontier performance; AI glasses unit ramp; FTC/EU DMA litigation.
+
+### C-Suite, Chairs &amp; Board Interlocks (`EXECUTIVE_CHAIR_DIRECTOR`)
+#### Larry Ellison — *Co-Founder, Executive Chairman &amp; CTO of Oracle Corporation* (CIF: **79.49** | Tail: 87.6 | Bridge: 27.4)
+- **Biography:** Co-founded Oracle in 1977 and holds ~41% controlling ownership (&gt;10% SEC flag) while serving as Executive Chairman and CTO (having appointed co-CEOs Clay Magouyrk and Mike Sicilia). Key White House/Trump confidant, co-architect of the $500B Stargate AI data-center venture with Sam Altman and Masayoshi Son, architect of Oracle Cloud Infrastructure&#x27;s (OCI) Nvidia GPU superclusters, and owner of Cerner federal/VA healthcare EHR plus Paramount/Skydance family media empire.
+- **Potential Impacts:** Sits at the nexus of AI GPU cloud demand (OCI&#x27;s massive RPO backlog for OpenAI/xAI/Meta), U.S. government/White House access, TikTok U.S. cloud hosting, and national AI healthcare/EHR data modernization.
+- **Bull / Bear Catalysts:** (+) OCI $100B+ RPO backlog conversion + Stargate GW buildout + Oracle Health AI clinical EHR rollout + TikTok U.S. cloud permanence. | (−) Massive CapEx debt load required to fund Stargate/OCI GPU clusters if frontier-lab cloud contracts slow.
+- **2026–2027 Watch:** OCI RPO/backlog growth &amp; CapEx financing; Stargate Abilene/global deployments; Oracle Health VA/commercial AI.
+
+#### Amy Hood — *Executive Vice President &amp; CFO of Microsoft Corporation* (CIF: **78.22** | Tail: 84.7 | Bridge: 54.9)
+- **Biography:** Microsoft CFO since 2013 (former Goldman Sachs banker) widely regarded as Wall Street&#x27;s premier mega-cap tech CFO. Governs Microsoft&#x27;s ~$80B–$100B+/yr AI data-center CapEx cadence, depreciation schedules, and cloud gross-margin guidance.
+- **Potential Impacts:** Every single sentence Amy Hood delivers on Microsoft&#x27;s quarterly earnings call regarding CapEx trajectory (&#x27;CapEx growing slower than revenue&#x27; vs. &#x27;accelerating&#x27;) instantaneously moves NVDA, AVGO, MU, VRT, ANET, and CEG by hundreds of billions in combined market cap.
+- **Bull / Bear Catalysts:** (+) Sustained multi-year Azure CapEx guidance paired with disciplined operating-margin leverage. | (−) Any commentary signaling CapEx digestion or extended GPU server depreciation pressures AI-infra multiples.
+- **2026–2027 Watch:** Quarterly Microsoft CapEx guide &amp; cloud gross-margin commentary.
+
+#### Tim Cook — *Executive Chairman of Apple Inc. (CEO 2011-Aug 2026); Nike Lead Independent Director* (CIF: **74.62** | Tail: 78.7 | Bridge: 54.9)
+- **Biography:** Led Apple from $350B to ~$5T over 15 years as CEO (2011–Aug 2026) before transitioning to Executive Chairman on September 1, 2026 (handing CEO duties to John Ternus) to focus on high-level strategy and global policy engagement. Maintains unmatched direct diplomatic channels simultaneously with President Trump, Beijing leadership, and India&#x27;s Modi government.
+- **Potential Impacts:** Serves as Big Tech&#x27;s premier corporate diplomat navigating Section 232 electronics tariffs, China market access, and U.S. domestic manufacturing pledges ($500B+ U.S. investment framework), while holding Nike&#x27;s Lead Independent Director seat.
+- **Bull / Bear Catalysts:** (+) Securing durable tariff carve-outs for Apple&#x27;s U.S./India/China supply chain while preserving China revenue stability. | (−) U.S.-China geopolitical rupture overwhelming bilateral corporate diplomacy.
+- **2026–2027 Watch:** Apple tariff exemption renewals; China iPhone regulatory treatment; strategic M&amp;A/AI partnerships.
+
+#### Colette Kress — *Executive Vice President &amp; CFO of Nvidia Corporation* (CIF: **73.50** | Tail: 84.3 | Bridge: 27.4)
+- **Biography:** Nvidia CFO since 2013 (former Cisco/Microsoft finance executive) overseeing ~$5.1T Nvidia&#x27;s quarterly revenue guidance, 70%+ gross-margin profile, TSMC supply prepayments, $50B+ buybacks, and sovereign AI revenue disclosures.
+- **Potential Impacts:** Nvidia&#x27;s quarterly gross-margin guide and Blackwell/Rubin supply commentary delivered by Kress are among the highest-volatility equity events on the global calendar.
+- **Bull / Bear Catalysts:** (+) Gross margin holding mid-70s through Rubin ramp + accelerating sovereign &amp; networking revenue. | (−) Gross-margin compression below 70% from HBM4/packaging cost inflation or China write-downs.
+- **2026–2027 Watch:** Quarterly NVDA gross-margin guidance &amp; sovereign-AI revenue breakdown.
+
+#### Sir Demis Hassabis — *Co-Founder &amp; CEO of Google DeepMind &amp; Isomorphic Labs* (CIF: **71.59** | Tail: 82.4 | Bridge: 8.0)
+- **Biography:** 2024 Nobel Prize in Chemistry laureate (AlphaFold2), neuroscientist, and Co-Founder/CEO of Google DeepMind and Alphabet&#x27;s AI drug-discovery spinout Isomorphic Labs (partnered with Eli Lilly and Novartis). Unifies all of Alphabet&#x27;s frontier AI research (Gemini, AlphaGenome, Genie world models, robotics).
+- **Potential Impacts:** Sets the global scientific frontier of AI_CAPABILITY (43 CORUM out-edges) and AI-driven pharmaceutical discovery (AI_MATERIALS_CHEMISTRY, BIOTECH), directly driving Alphabet&#x27;s competitive moat against OpenAI and Anthropic.
+- **Bull / Bear Catalysts:** (+) Gemini frontier leadership + Isomorphic Labs AI-designed clinical drug candidates entering human trials. | (−) Talent attrition or commercialization lag vs. OpenAI/Anthropic enterprise revenue.
+- **2026–2027 Watch:** Next-gen Gemini/world-model releases; Isomorphic Labs first clinical trial entries with Lilly/Novartis.
+
+### Venture Capitalists &amp; Frontier Kingmakers (`VC`)
+#### Masayoshi Son — *Founder, Chairman &amp; CEO of SoftBank Group Corp.; Chairman of Arm Holdings &amp; Stargate* (CIF: **83.00** | Tail: 92.0 | Bridge: 54.9)
+- **Biography:** Founder &amp; CEO of SoftBank Group (~$180B+ asset base), ~90% owner and Chairman of Arm Holdings (ARM), and Chairman of the $500B Stargate U.S. AI datacenter joint venture with OpenAI, Oracle, and UAE MGX. Committed up to $40B directly to OpenAI and Ampere Computing ($6.5B) to build an integrated Arm-to-AI-factory empire.
+- **Potential Impacts:** Acts as the world&#x27;s highest-beta marginal liquidity provider for frontier AI infrastructure (Stargate/OpenAI/Arm/Ampere) — his leverage-backed funding rounds set valuation ceilings across private AI and move Arm, Nvidia, Oracle, and Japanese equities simultaneously.
+- **Bull / Bear Catalysts:** (+) Stargate project-finance syndication + Arm datacenter royalty surge + OpenAI IPO multiplying SoftBank NAV. | (−) Credit/rate shock stressing SoftBank&#x27;s leveraged LTV balance sheet or Stargate execution delays.
+- **2026–2027 Watch:** Stargate project-debt syndication milestones; OpenAI funding tranches; Arm/Ampere custom AI chip announcements.
+
+#### Peter Thiel — *Co-Founder &amp; Managing Partner of Founders Fund; Co-Founder &amp; Chairman of Palantir* (CIF: **81.06** | Tail: 84.4 | Bridge: 63.7)
+- **Biography:** Co-founder of PayPal, Palantir (~$465B, Chairman &amp; Class F founder controller), and Founders Fund ($17B+ AUM); first outside investor in Meta (Facebook) and anchor early backer of SpaceX, Stripe, OpenAI, Anduril, and biotech/longevity startups. Mentored and funded Vice President JD Vance (former Mithril principal) and seeded a deep network of Silicon Valley operators across the 2025–2026 Trump-Vance administration (David Sacks, Jim O&#x27;Neill at HHS, Trae Stephens/Anduril).
+- **Potential Impacts:** Highest cross-domain network-brokerage score in private capital — directly linking the Vice Presidency, Pentagon defense-tech procurement (Palantir, Anduril, SpaceX), HHS longevity policy, and frontier Silicon Valley VC cap tables.
+- **Bull / Bear Catalysts:** (+) Defense-tech &amp; AI procurement supercycle (PLTR, Anduril, SpaceX) + longevity/FDA regulatory modernization + renewed tech IPO window. | (−) Political backlash from 120th Democratic Congressional oversight targeting Palantir/Thiel-orbit federal contracts.
+- **2026–2027 Watch:** Founders Fund defense/AI deployments; Palantir AIP &amp; Golden Dome wins; Vance 2028 coalition alignment.
+
+#### Brad Gerstner — *Founder &amp; CEO of Altimeter Capital* (CIF: **70.80** | Tail: 75.7 | Bridge: 8.0)
+- **Biography:** Founder &amp; CEO of $12B+ Altimeter Capital; famous for his 2022 open letter catalyzing Meta&#x27;s &#x27;Year of Efficiency&#x27; (sparking a &gt;5x stock surge), major Snowflake/Nvidia/OpenAI investor, and co-host of BG2 Pod alongside Bill Gurley shaping institutional tech/AI narrative.
+- **Potential Impacts:** High-velocity narrative and governance catalyst for mega-cap tech CapEx discipline and AI public-private valuation benchmarking.
+- **Bull / Bear Catalysts:** (+) Disciplined AI ROI + enterprise software efficiency unlocking mega-cap free cash flow. | (−) Public criticism of AI CapEx overspending triggering valuation air-pockets in cloud/semis.
+- **2026–2027 Watch:** Altimeter 13F shifts (NVDA/META/MSFT/SNOW/UBER); OpenAI &amp; frontier private valuations.
+
+#### Marc Andreessen — *Co-Founder &amp; General Partner of Andreessen Horowitz (a16z); Board Director of Meta* (CIF: **68.36** | Tail: 75.2 | Bridge: 54.9)
+- **Biography:** Co-creator of Mosaic/Netscape and co-founder of $46B+ Andreessen Horowitz (a16z), Silicon Valley&#x27;s largest venture firm and most aggressive Washington lobbying/policy engine (co-funding the $200M+ Fairshake crypto PAC and advocating American Dynamism defense/nuclear/AI acceleration). Sits on Meta&#x27;s Board of Directors and actively advises White House AI/crypto/DOGE leadership.
+- **Potential Impacts:** Directly steers billions of venture dollars into defense/aerospace (Anduril, SpaceX), open-source AI (Mistral, xAI, OpenAI, Databricks), crypto (Coinbase, Solana), and federal deregulation lobbying.
+- **Bull / Bear Catalysts:** (+) Light-touch federal AI preemption, SEC/CFTC crypto clarity, and American Dynamism defense/industrial IPO wave. | (−) Over-capitalized AI startup valuations compressing late-stage VC DPI or 120th Congress pushback on crypto/AI bills.
+- **2026–2027 Watch:** a16z $20B+ mega-fund deployments; Meta AI board decisions; Fairshake PAC 2027 legislative agenda.
+
+#### Josh Kushner — *Founder &amp; Managing Partner of Thrive Capital* (CIF: **67.63** | Tail: 74.1 | Bridge: 54.9)
+- **Biography:** Founded $25B+ Thrive Capital at age 24; led OpenAI&#x27;s landmark multi-billion-dollar funding rounds (largest single VC check writer into OpenAI), co-founded Oscar Health, and holds core concentrated stakes in Stripe, Databricks, Anduril, Cursor, and SpaceX. Brother of Jared Kushner (President Trump&#x27;s son-in-law and Affinity Partners founder), creating discreet high-trust proximity to both White House circles and Gulf sovereign funds.
+- **Potential Impacts:** Directly underwrites valuations of the top 5 private technology companies in the world (OpenAI, Stripe, Databricks, Anduril, Cursor) while linking Wall Street/Gulf LPs to frontier AI founders.
+- **Bull / Bear Catalysts:** (+) OpenAI/Stripe/Databricks/Anduril mega-IPOs generating historic venture returns and reopening late-stage liquidity. | (−) Concentration risk if frontier closed-model margins compress.
+- **2026–2027 Watch:** OpenAI restructuring &amp; IPO path; Thrive Holdings AI roll-up platform.
+
+### Hedge Funds, Asset Managers &amp; SWFs (`HEDGE_FUND_ASSET_MGR`)
+#### Larry Fink — *Co-Founder, Chairman &amp; CEO of BlackRock, Inc.* (CIF: **87.26** | Tail: 88.7 | Bridge: 43.5)
+- **Biography:** Co-founded BlackRock in 1988 and built an $11.5T+ AUM global financial colossus controlling iShares ETFs, the Aladdin institutional risk platform, the #1 spot Bitcoin ETF (IBIT), Global Infrastructure Partners (GIP, acquired for $12.5B), HPS Investment Partners ($12B private credit), and the $100B AI Infrastructure Partnership (AIP) with Microsoft, Nvidia, and UAE MGX.
+- **Potential Impacts:** Single most interconnected capital allocator on Earth: BlackRock is a top-3 shareholder of nearly every S&amp;P 500 company, advises central banks and heads of state, drives global spot BTC ETF inflows (IBIT), and finances AI data-center power/grid buildouts via GIP/AIP.
+- **Bull / Bear Catalysts:** (+) AI infrastructure (AIP) + private-credit (HPS) + tokenized Treasuries/IBIT flows compounding BlackRock&#x27;s structural dominance. | (−) Passive-concentration antitrust/state-treasurer scrutiny or global fixed-income/credit market stress.
+- **2026–2027 Watch:** IBIT Bitcoin ETF &amp; tokenized RWA flows; AIP $100B AI data-center/power deployments; GIP Panama/global infrastructure deals.
+
+#### Ken Griffin — *Founder &amp; CEO of Citadel; Founder &amp; Majority Owner of Citadel Securities* (CIF: **77.80** | Tail: 85.5 | Bridge: 54.9)
+- **Biography:** Founded Citadel in 1990 (most profitable hedge fund in history, ~$65B+ AUM across equities, fixed income, commodities/natural gas, and quant) and Citadel Securities (market maker executing ~25% of all U.S. equity volume, ~35%+ of retail options flow, and major U.S. Treasury/rates dealer). Top national GOP mega-donor and vocal macroeconomic critic of destabilizing tariffs and fiscal deficits.
+- **Potential Impacts:** Dual systemic impact: (1) Citadel Securities sits directly inside U.S. equity/options/Treasury market-microstructure liquidity (any stress or regulatory overhaul of payment-for-order-flow / Treasury clearing directly hits market depth); (2) Citadel&#x27;s massive commodities/power trading desk moves U.S. natural gas and power markets.
+- **Bull / Bear Catalysts:** (+) Higher equity/options volatility + Treasury clearing mandate + SEC/CFTC deregulation boosting Citadel Securities market-making revenues. | (−) Multi-manager pod-shop de-grossing cascades amplifying cross-sector factor drawdowns during macro shocks.
+- **2026–2027 Watch:** SEC market-structure/Treasury-clearing rules; Citadel natural-gas/power trading expansion; public macro/tariff warnings.
+
+#### Stanley Druckenmiller — *Founder, Chairman &amp; CEO of Duquesne Family Office* (CIF: **76.79** | Tail: 89.2 | Bridge: 43.5)
+- **Biography:** Achieved ~30% annualized returns over 30 years at Duquesne Capital without a single losing year and co-engineered the 1992 Bank of England trade at Soros Fund Management. Uniquely positioned in 2026 as the direct personal mentor and former partner to BOTH U.S. Treasury Secretary Scott Bessent AND Federal Reserve Chair Kevin Warsh — giving his macro views (U.S. fiscal debt sustainability, AI compute/power, biotech, Argentina, Treasuries) extraordinary gravitational pull on both markets and Washington.
+- **Potential Impacts:** Dual influence: (1) Direct intellectual mentor to the two most powerful economic policymakers in America (Bessent at Treasury &amp; Warsh at the Fed); (2) His quarterly 13F filings and conference talks immediately move Treasuries, AI/semis, biotech, and macro currencies.
+- **Bull / Bear Catalysts:** (+) Warsh-Bessent coordinated fiscal restraint + AI productivity boom + disciplined long-end Treasury management. | (−) Sharp warning on U.S. fiscal deficits or AI over-investment triggering bond-vigilante repricing.
+- **2026–2027 Watch:** Quarterly Duquesne 13F rotations; public remarks on Treasury issuance, Fed QT, and AI CapEx.
+
+#### Philippe Laffont — *Founder &amp; Portfolio Manager of Coatue Management ($54B+ AUM)* (CIF: **76.58** | Tail: 83.3 | Bridge: 8.0)
+- **Biography:** MIT graduate and Julian Robertson &#x27;Tiger Cub&#x27; who founded $54B+ Coatue Management, operating seamlessly across public mega-cap tech/semis (NVDA, TSM, META, MSFT, CEG, GEV, VRT) and private frontier giants (OpenAI, SpaceX, Databricks, CoreWeave, ByteDance, Anthropic). His annual &#x27;East Meets West&#x27; AI thesis decks are institutional bible reads on Wall Street.
+- **Potential Impacts:** Directly links private frontier-AI valuation marks to public semiconductor, power-utility, and hyperscaler flows — Coatue&#x27;s rotations across AI semis, software, and power stocks routinely trigger multi-billion-dollar follow-on hedge-fund flows.
+- **Bull / Bear Catalysts:** (+) AI power/compute supercycle broadening into software agents and robotics + SpaceX/Databricks/OpenAI IPO wave. | (−) Aggressive TMT de-grossing if AI application ROI lags hyperscaler CapEx.
+- **2026–2027 Watch:** Coatue quarterly 13F top convictions &amp; annual East Meets West AI thesis.
+
+#### Yasir Al-Rumayyan — *Governor of Saudi Public Investment Fund ($925B+ AUM); Chairman of Saudi Aramco* (CIF: **74.00** | Tail: 82.9 | Bridge: 27.4)
+- **Biography:** Governor of Saudi Arabia&#x27;s ~$925B+ Public Investment Fund (PIF), Chairman of ~$1.8T Saudi Aramco, and key operational executor of Crown Prince MBS&#x27;s Vision 2030. Directs massive sovereign LP commitments into U.S. PE/VC (Blackstone, Silver Lake, Andreessen Horowitz, SoftBank), Saudi sovereign AI (HUMAIN), EVs, mining/critical minerals (Ma&#x27;aden), and U.S. defense/aerospace.
+- **Potential Impacts:** Controls the world&#x27;s largest oil company chairmanship AND a nearly $1T sovereign wealth fund simultaneously — acting as anchor LP for Wall Street PE/VC and mega-buyer of AI compute and global mining assets.
+- **Bull / Bear Catalysts:** (+) Accelerated PIF allocations into U.S. AI infrastructure, critical minerals, and private equity funds. | (−) Lower Brent crude (&lt;$60/bbl) forcing PIF to trim foreign equity/VC commitments to fund domestic Vision 2030 giga-projects.
+- **2026–2027 Watch:** Aramco dividend/capex budget; PIF FII Riyadh AI/PE investment pledges; Ma&#x27;aden critical-mineral JVs.
+
+### Bankers, G-SIBs &amp; PE/Credit Chiefs (`BANKER_PE`)
+#### Stephen Schwarzman — *Co-Founder, Chairman &amp; CEO of Blackstone Inc. ($1.1T+ AUM)* (CIF: **82.04** | Tail: 84.9 | Bridge: 54.9)
+- **Biography:** Co-founded $1.1T+ Blackstone in 1985 and built the world&#x27;s largest alternative asset manager spanning real estate ($330B+), private equity, $450B+ credit/insurance, and the #1 global hyperscale data-center developer (QTS + AirTrunk, &gt;$80B AI data-center pipeline). Close personal advisor to President Trump and global sovereign leaders (China Schwarzman Scholars, Saudi PIF).
+- **Potential Impacts:** Directly controls massive private capital inflows into AI data-center real estate/power (QTS, CoreWeave debt facilities), commercial real estate recovery, and private credit — while serving as a high-trust Wall Street bridge to both Washington and Beijing.
+- **Bull / Bear Catalysts:** (+) Rate cuts + M&amp;A revival accelerating PE realizations + hyperscale QTS/AirTrunk data-center leasing boom. | (−) Higher-for-longer 10Y yields pressuring BREIT/commercial real estate valuations or private-credit default upticks.
+- **2026–2027 Watch:** Blackstone QTS/AirTrunk AI data-center leasing; realization/carry recovery; private-wealth inflows.
+
+#### Jamie Dimon — *Chairman &amp; CEO of JPMorgan Chase &amp; Co.* (CIF: **79.21** | Tail: 85.4 | Bridge: 63.7)
+- **Biography:** Chairman &amp; CEO of ~$911B JPMorgan Chase ($4.2T+ assets; #1 U.S. bank in investment banking, markets, commercial banking, payments, and consumer deposits; acquired First Republic in 2023). Universally recognized as the unofficial spokesman for the U.S. financial system; his annual shareholder letter and earnings-day macro warnings (&#x27;stagflation&#x27;, &#x27;private-credit cockroaches&#x27;, &#x27;geopolitical axis&#x27;) move Treasury yields, bank stocks, and policy debates globally.
+- **Potential Impacts:** JPMorgan accounts for 33.6% of CORUM&#x27;s BANKS node and 36.9% of POLICY_DOGE_GOVTECH_DEREG. Dimon acts as the ultimate systemic barometer for U.S. credit quality, consumer/SMB health, Basel III/SLR deregulation, and capital-markets M&amp;A revival.
+- **Bull / Bear Catalysts:** (+) Basel III Endgame / SLR capital relief unlocking $30B+ excess capital + booming M&amp;A/IPO advisory fees + resilient net interest income. | (−) Credit-cycle deterioration in commercial/private credit, sharp Dimon macro warnings, or unplanned CEO succession optics.
+- **2026–2027 Watch:** JPMorgan quarterly NII &amp; credit-loss provisions; Basel III/SLR final rules under Bowman; Dimon CEO succession timeline.
+
+#### Michael Klein — *Founder &amp; Managing Partner of M. Klein &amp; Company* (CIF: **76.12** | Tail: 77.4 | Bridge: 54.9)
+- **Biography:** Former Chairman of Citigroup Institutional Clients Group who built M. Klein &amp; Co. into the premier sovereign-capital and geopolitical M&amp;A boutique — personally advising Saudi Aramco&#x27;s IPO, Saudi PIF/Yasir Al-Rumayyan, UAE MGX/Sheikh Tahnoun, OpenAI&#x27;s commercial restructuring &amp; Stargate financing, and DowDuPont/Glencore mega-deals.
+- **Potential Impacts:** Indispensable human bridge wiring Gulf sovereign checkbooks ($2T+ Saudi PIF &amp; UAE MGX) directly into U.S. frontier AI (OpenAI/Stargate) and global commodities/industrials.
+- **Bull / Bear Catalysts:** (+) Structuring multi-hundred-billion-dollar sovereign AI project finance &amp; OpenAI public-market transition. | (−) Geopolitical/CFIUS friction interrupting Gulf-to-U.S. sovereign tech dealmaking.
+- **2026–2027 Watch:** OpenAI corporate restructuring/IPO advisory; Saudi/UAE sovereign AI &amp; mining mega-deals.
+
+#### Marc Rowan — *Co-Founder &amp; CEO of Apollo Global Management, Inc. ($750B+ AUM)* (CIF: **73.60** | Tail: 81.1 | Bridge: 43.5)
+- **Biography:** Co-founded Apollo Global Management in 1990 and pioneered the retirement-annuity + investment-grade private-credit model via Athene ($750B+ total AUM), directly financing massive corporate infrastructure deals (Intel $11B Fab 34 JV, Sony, AB InBev, air-finance, AI infrastructure) and lobbying aggressively to open $12T U.S. 401(k) plans to private assets. Was a top finalist for Trump&#x27;s Treasury Secretary.
+- **Potential Impacts:** Architect of the structural shift transferring trillions of corporate/infrastructure debt from regulated G-SIB banks onto non-bank private-credit &amp; insurer balance sheets — directly impacting CORUM&#x27;s PRIVATE_CREDIT, BANKS, and CREDIT_SPREADS nodes.
+- **Bull / Bear Catalysts:** (+) 401(k) private-asset inclusion + $1T+ AUM target via investment-grade private-credit origination (chips, power, data centers). | (−) Systemic credit-cycle downturn or Senate Banking Chair Warren scrutiny of insurer-owned private-credit capital charges.
+- **2026–2027 Watch:** DOL/SEC 401(k) private-market rulemaking; Apollo high-grade corporate infrastructure JVs; Athene spread earnings.
+
+#### Adebayo Ogunlesi — *Chairman &amp; CEO of Global Infrastructure Partners (GIP); Senior MD &amp; Board Member of BlackRock* (CIF: **70.83** | Tail: 73.4 | Bridge: 27.4)
+- **Biography:** Nigerian-born Harvard Law/MBA former Supreme Court clerk and Credit Suisse IB chief who founded $170B+ Global Infrastructure Partners (acquired by BlackRock in 2024 for $12.5B, making Ogunlesi a top BlackRock shareholder and board member alongside Goldman Sachs&#x27;s board). Directs GIP&#x27;s global airports, LNG terminals, Panama/global port consortium deals, and operational execution of the $100B BlackRock/Microsoft/MGX/Nvidia AIP AI infrastructure fund.
+- **Potential Impacts:** Bridges BlackRock&#x27;s $11.5T balance sheet, Goldman Sachs&#x27;s boardroom, global energy/port geopolitics (Panama Canal ports), and $100B AI power/datacenter financing.
+- **Bull / Bear Catalysts:** (+) AIP $100B AI datacenter/power buildout + global port/LNG/grid privatization supercycle. | (−) Geopolitical/national-security interference in cross-border port and energy infrastructure deals.
+- **2026–2027 Watch:** AIP capital deployments; BlackRock/GIP Panama &amp; global port transaction completions.
+
+### Lobby Firms, K-Street &amp; Policy Brokers (`LOBBYIST_FIRM`)
+#### Jeff Miller — *Founder &amp; CEO of Miller Strategies* (CIF: **78.67** | Tail: 79.9 | Bridge: 100.0)
+- **Biography:** Prominent Republican mega-fundraiser, close Trump/McCarthy/Cabinet ally, and Founder/CEO of Miller Strategies — whose federal lobbying revenue tripled in 2025–2026 by signing the defining roster of the AI supercycle: OpenAI, SoftBank, Palantir, Micron, Apple, and leading defense/energy titans.
+- **Potential Impacts:** Direct K-Street conduit translating OpenAI&#x27;s Stargate ambitions, SoftBank&#x27;s $500B U.S. investment pledge, Micron&#x27;s CHIPS/Section 232 memory positioning, Apple&#x27;s tariff strategy, and Palantir&#x27;s Pentagon/DOGE contracts into White House &amp; Commerce/DoD action.
+- **Bull / Bear Catalysts:** (+) Accelerating Stargate energy/permitting approvals, Micron CHIPS/tariff security, and Palantir/OpenAI federal AI deployments. | (−) Loss of Republican House majority in Jan 2027 requiring bipartisan hedging on Capitol Hill.
+- **2026–2027 Watch:** LDA client filings for OpenAI, SoftBank, Micron, Apple, and Palantir; Section 232 semi/tariff outcomes.
+
+#### Brian Ballard — *President &amp; Founder of Ballard Partners (#1 US Lobbying Firm: $88.2M FY25 / ~$98M Q1-Q3 26)* (CIF: **75.25** | Tail: 78.4 | Bridge: 100.0)
+- **Biography:** Longtime Florida power broker, top Trump fundraiser, and founder of Ballard Partners — which shattered every K-Street revenue record in 2025 ($88.2M, #1 nationally) and surged to ~$98.0M through Q3 2026 alone. Unmatched West Wing revolving-door pedigree: White House Chief of Staff Susie Wiles ran Ballard&#x27;s Florida offices and Attorney General Pam Bondi was a Ballard partner, drawing hundreds of Fortune 500, tech, energy, defense, crypto, and sovereign clients.
+- **Potential Impacts:** Single most influential K-Street access channel into the Oval Office, DOJ, and Cabinet agencies. Corporate tariff exemptions, antitrust settlement openings, and agency permitting clearances routinely traverse Ballard&#x27;s client roster (Chevron, JPMorgan, Palantir, Amazon, NFL, telecom/crypto/foreign sovereigns).
+- **Bull / Bear Catalysts:** (+) Securing targeted Section 232/301 tariff carve-outs, DOJ behavioral merger remedies, and regulatory relief for marquee Fortune 500 clients. | (−) 120th Democratic House Oversight ethics/lobbying subpoenas targeting White House-to-K-Street access pipelines.
+- **2026–2027 Watch:** Quarterly LDA client additions &amp; fees; corporate tariff exemption wins; 120th Congress House Oversight probes.
+
+#### Heather Podesta — *Founder &amp; CEO of Invariant* (CIF: **69.10** | Tail: 71.6 | Bridge: 100.0)
+- **Biography:** Founder &amp; CEO of Invariant (~$40M+ annual lobbying &amp; strategic-communications powerhouse) and one of Washington&#x27;s most connected Democratic/bipartisan operators — representing Apple, Microsoft, Alphabet, major healthcare/pharma, clean energy, and financial titans. Her strategic value surged immediately after the Nov 3, 2026 Democratic sweep of both House and Senate.
+- **Potential Impacts:** Go-to corporate defender in the incoming 120th Democratic Congress: guides Apple, Microsoft, Alphabet, clean-energy, and healthcare CEOs through Schumer/Jeffries/Wyden/Warren/Neal hearings, subpoenas, IRA credit defense, and bipartisan AI/healthcare negotiations.
+- **Bull / Bear Catalysts:** (+) Protecting Big Tech, IRA clean-energy tax credits, and healthcare budgets from bipartisan populist overreach in 2027–2028. | (−) Heightened progressive House Oversight &amp; Senate Banking hostility toward Big Tech/finance clients.
+- **2026–2027 Watch:** Invariant 2027 client additions ahead of Jan 3, 2027 120th Congress swearing-in.
+
+#### Eric Fanning — *President &amp; CEO of the Aerospace Industries Association (AIA); Former 22nd Secretary of the Army* (CIF: **67.52** | Tail: 71.9 | Bridge: 63.5)
+- **Biography:** Former 22nd Secretary of the Army, Acting Secretary of the Air Force, and Chief of Staff to Defense Secretary Ash Carter; now leads the Aerospace Industries Association (AIA) representing Lockheed Martin, RTX, Northrop Grumman, Boeing, and General Dynamics.
+- **Potential Impacts:** Classic Pentagon revolving-door bridge defending multi-year $950B+ defense prime appropriations, FMS export speed, and aerospace supply-chain tariff exemptions inside both DoD and 120th Congress SASC/HASC.
+- **Bull / Bear Catalysts:** (+) Bipartisan $950B+ FY27 NDAA + tariff exemptions for aerospace titanium/avionics supply chains. | (−) Pentagon 8% internal reallocation shifting share from AIA legacy primes to non-traditional startups (Anduril/SpaceX).
+- **2026–2027 Watch:** FY27/FY28 NDAA prime procurement lines; aerospace tariff exemptions; FAA certification modernization.
+
+#### David Urban — *Managing Director of BGR Government Affairs (#2 K-Street: $71.2M FY25 / ~$65.2M Q1-Q3 26)* (CIF: **65.37** | Tail: 74.0 | Bridge: 47.5)
+- **Biography:** West Point graduate, Army veteran, former Chief of Staff to Sen. Arlen Specter, senior Trump 2016/2020 Pennsylvania architect, and Managing Director at BGR Government Affairs (one of K Street&#x27;s top-2 highest-grossing firms alongside Ballard and Brownstein; clients span defense primes, energy, healthcare, pharma, and tech).
+- **Potential Impacts:** Core bridge connecting defense/industrial/energy CEOs (Raytheon/RTX, Lockheed, steel/critical minerals, pharma) with Pentagon leadership, White House advisors, and Senate appropriators.
+- **Bull / Bear Catalysts:** (+) Securing defense appropriations, critical-mineral DPA Title III awards, and healthcare/industrial regulatory relief. | (−) Divided-Congress appropriations friction in 2027.
+- **2026–2027 Watch:** BGR quarterly LDA defense/pharma/energy revenue and NDAA/reconciliation wins.
+
+---
+
+## 14. Programmatic Usage (CLI &amp; SQLite Queries)
+
+```bash
+cd Corum
+python3 -m corum.people pull                          # Pull live SEC 13F, Form 4, Congress, FEC &amp; Wiki
+python3 -m corum.people build                         # Rebuild SQLite DB, JSON, CSV, HTML &amp; Report
+python3 -m corum.people top --limit 30                # Full leaderboard
+python3 -m corum.people top --archetype LOBBYIST_FIRM # Filter by archetype
+python3 -m corum.people person &quot;Stanley Druckenmiller&quot; # Full bio, impacts, 13F holdings &amp; peers
+python3 -m corum.people crowding --limit 20           # Most crowded Q3 2026 SEC 13F CORUM stocks
+python3 -m corum.people insiders --limit 15           # Top 12m Form 4 open-market buyers &amp; sellers
+python3 -m corum.people pacs                          # Live 2025-2026 FEC PAC war chests
+python3 -m corum.people ticker NVDA                   # Every CEO/CFO/Regulator/13F/Lobbyist on NVDA
+python3 -m corum.people node FED_RATE                 # Who moves a CORUM graph node
+python3 -m corum.people path &quot;Brian Ballard&quot; &quot;Sam Altman&quot;  # Shortest interpersonal power chain
+python3 -m corum.people audit                         # Archetype balance, bridges &amp; live feed audit
+```
+</pre>
+    </article>
+  </main>
+  
+<div id='corum-public-bar' style='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;gap:14px;align-items:center;padding:7px 14px;background:#15172e;color:#f3f4fb;font:14px/1.35 system-ui,sans-serif'><span style='flex:1'>CORUM research snapshot, 1 Dec 2026. Research notes produced with AI assistance. Not investment advice. May be wrong or out of date.</span><a href='../reports.html' style='color:#9db4ff'>All reports</a><button type='button' aria-label='Hide this notice' onclick='this.parentNode.remove()' style='background:none;border:1px solid #656b87;color:inherit;border-radius:4px;padding:2px 9px;cursor:pointer'>Hide</button></div><script>if(window.top!==window.self){var b=document.getElementById('corum-public-bar');if(b)b.remove()}</script><script>(function(){var ok=["ai_for_engineers_network.html", "ai_legal_ecosystem_deep_research_report.html", "ai_legal_network.html", "ai_security_cyber_network.html", "ai_security_cybersecurity_ecosystem_deep_research_report.html", "ai_startup_landscape_network.html", "ai_startup_landscape_three_circles_nov2026_report.html", "ai_startup_landscape_three_circles_oct2026_report.html", "ai_startup_systema_site.html", "btc_causal_macro_flow_controller_pang_report.html", "btc_executable_agent_pang_report.html", "btc_pang_perp_outlook_report.html", "btc_political_macro_flow_50k_verdict.html", "btc_whales_halving_mining_mstr_deep_dive.html", "cell_and_gene_network.html", "cell_and_gene_therapies_ecosystem_deep_research_report.html", "corum_ai_for_engineers_deep_dive_report_nov2026.html", "corum_ai_for_engineers_deep_dive_report_oct2026.html", "corum_external_overview_and_economic_trends_oct2026.html", "corum_key_people_impact_database_report.html", "corum_key_people_network.html", "corum_physical_ai_and_robotics_deep_dive_report_nov2026.html", "corum_sector_board_behavior_and_drivers_deep_report.html", "cyrx_cryoport_cgt_cold_chain_monopoly_deep_research_report.html", "defense_ecosystem_network.html", "energy_utilities_grid_ecosystem_deep_research_report.html", "energy_utilities_network.html", "financials_ecosystem_network.html", "financials_private_credit_insurance_ecosystem_deep_research_report.html", "fintech_crypto_blockchain_ecosystem_deep_research_report.html", "fintech_crypto_network.html", "industrials_comms_consumer_reits_ecosystem_deep_research_report.html", "longevity_biotech_ecosystem_deep_research_report.html", "materials_critical_minerals_ecosystem_deep_research_report.html", "materials_ecosystem_network.html", "memory_datacenter_cloud_network.html", "memory_dram_hbm_hyperscaler_cloud_ecosystem_deep_research_report.html", "mxct_maxcyte_electroporation_spl_royalty_engine_deep_research_report.html", "neurodegenerative_diseases_ecosystem_deep_research_report.html", "neurodegenerative_diseases_network.html", "neurodegenerative_network.html", "parkinsons_disease_network.html", "physical_supply_chain_chokepoints_ecosystem_report_nov2026.html", "quantum_ecosystem_deep_research_report.html", "quantum_ecosystem_network.html", "real_economy_network.html", "rice_agent_network.html", "rice_ecosystem_deep_research_report.html", "rice_network.html", "rice_world_model.html", "sector_agents_scenario_analysis.html", "space_ecosystem_deep_research_report.html", "space_ecosystem_network.html", "state_of_global_photonics_manufacturing_and_vietnam_strategy_2026.html", "thermal_acoustic_sensing_ecosystem_deep_research_report.html", "thermal_acoustic_sensing_network.html", "us_government_power_company_network.html", "us_government_secretaries_undersecretaries_congress_company_graph_report.html", "us_healthcare_system_ecosystem_deep_research_report.html", "us_healthcare_system_network.html", "vietnam_law_sme_ai_legal_ecosystem_deep_research_report.html", "vietnam_law_sme_ai_legal_network.html"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^(https?:|mailto:|#)/i.test(h))return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;var p=u.pathname.split('/').pop().toLowerCase();if(/\.(html|md)$/.test(p)||p===''){if(/\/reports\//.test(u.pathname)&&ok.indexOf(p)<0){e.preventDefault();a.title='Not published'}}},true)})();</script></body>
+</html>

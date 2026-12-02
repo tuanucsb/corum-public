@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bitcoin Causal Macro &amp; Flow-Controller PANG Report (`BTC-FLOW-PANG-002`) · CORUM Research</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      --ground: #faf8f3;
+      --paper: #fdfcf9;
+      --line: #e4ded3;
+      --line-soft: #efe9df;
+      --sand: #f1ece2;
+      --ink: #16191d;
+      --muted: #5f656c;
+      --teal: #1d4e5f;
+      --gold: #8a6d1f;
+      --gold-ink: #735a14;
+      --green: #14614a;
+      --red: #9c2f22;
+      --green-bg: #e1efe8;
+      --red-bg: #f6e3df;
+      --amber-bg: #fbf3e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--teal);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all .15s ease;
+    }
+    .back-btn:hover {
+      border-color: var(--teal);
+      background: var(--sand);
+    }
+    .badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #fff;
+    }
+    .stats {
+      margin-left: auto;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .action-btn {
+      font: inherit;
+      font-size: 12px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .action-btn:hover { border-color: var(--teal); }
+    .content-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+    .article-header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font-family: Newsreader, Georgia, serif;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 12px 0 16px;
+      color: var(--ink);
+    }
+    h2 {
+      font-family: Newsreader, Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+      margin: 36px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--ink);
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 24px 0 10px;
+      color: var(--ink);
+    }
+    h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 18px 0 8px;
+    }
+    p, ul, ol {
+      margin: 0 0 16px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    a {
+      color: var(--teal);
+      text-underline-offset: 3px;
+    }
+    a.ticker-chip {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 6px;
+      margin: 0 2px;
+      background: #eef4f6;
+      border: 1px solid #c8d9df;
+      border-radius: 4px;
+      color: var(--teal);
+      text-decoration: none;
+    }
+    a.ticker-chip:hover {
+      background: var(--teal);
+      color: #fff;
+    }
+    .tablewrap {
+      overflow-x: auto;
+      margin: 20px 0 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: var(--sand);
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover td {
+      background: #fbf9f5;
+    }
+    code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      background: var(--sand);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: #f4eee2;
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+    }
+    blockquote {
+      margin: 18px 0;
+      padding: 12px 18px;
+      background: var(--amber-bg);
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+      font-size: 13.5px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 32px 0;
+    }
+    .article-body img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 20px auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 6px;
+    }
+    @media (max-width: 768px) {
+      .content-wrap { padding: 20px 16px 60px; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 20px; }
+      .topbar { padding: 8px 14px; }
+      .stats { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="../index.html" target="_top" class="back-btn">← Back to CORUM Reports</a>
+    <span class="badge">Institutional Research</span>
+    <span class="stats">5 min read · 1,204 words · 2026-11-26</span>
+    
+    <button onclick="window.print()" class="action-btn">Print / PDF</button>
+  </div>
+  <main class="content-wrap">
+    <article class="article-body">
+      <pre style='white-space:pre-wrap;font-family:inherit'># Bitcoin Causal Macro &amp; Flow-Controller PANG Report (`BTC-FLOW-PANG-002`)
+
+**Generated:** `2026-11-26T20:47:15Z` · **Live Coinbase Spot:** `$60,426.14` · **Realized On-Chain Cost Basis:** `$53,048` (`MVRV = 1.136`)
+
+## 1. Who Controls Bitcoin Flows Right Now (`2026-11-26`)?
+
+| Controller / Entity | Physical Mechanism | Live Measured Reading (`2026-11-26`) | Flow Z-State | Current Pressure on BTC |
+|---|---|---|---:|---|
+| **1. Tether (`USDT`) + Circle (`USDC`)** | Offshore crypto USD minting / redemption rail (`$282.2B` total) | **`-10.01B` (30d)** / `-14.18B` (90d) | `-0.12σ` | **HEAVY DRAIN (Bearish)** |
+| **2. Wall St Spot ETFs (`IBIT`, `FBTC`, `ARKB`, `BITB`, `GBTC`)** | Primary AP Creations: **`UNCOVERED`** (secondary Nasdaq CLV turnover proxy shown) | Sec. CLV: `$-0.36B` (5d) · CFTC AssetMgr `+11,425 BTC` | `-0.15σ` | **UNCOVERED (Primary) / Negative Sec.** |
+| **3. Exact-DTE Futures Basis &amp; CFTC Lev Money** | Clock-synced Deribit `BTC-25DEC26` carry vs `DGS2` (`4.63%`) | **`+4.29%` ann (`-0.34%` vs DGS2)** · LevMoney `-6,055 BTC` | `-0.98σ` | **NEGATIVE CARRY (No Arb Bid)** |
+| **4. Corporate Treasuries (`MSTR` / Strategy)** | Reflexive mNAV ATM share sales &amp; 0% convert BTC buying | `+0.45%` 30d share growth (stalled from `+7.1%` 90d) | `-0.03σ` | **STALLED VALVE (Neutral/Weak)** |
+| **5. Bitcoin Miners (`1072.3 EH/s`)** | `450 BTC/d` issuance + reserve sales under power margin squeeze | Hashprice **`$28.26/PH/d`** (`-30.1%` 90d); Ribbon **`0.9919 &lt; 1`** | `-0.62σ` | **ACTIVE CAPITULATION (Bearish)** |
+| **6. Closed-Stock Exchange Float (`SplyExNtv`)** | Stock change only (FlowOut-FlowIn dropped due to `+101,689 BTC` gap) | **`+18,603 BTC`** added to exchanges in 30d | `+0.05σ` | **SUPPLY OVERHANG (Bearish)** |
+| **7. Deribit Options Dealer GEX &amp; Skew** | `1,040` live contracts (`$60k / $58k / $55k / $50k` Put OI walls) | Near-10% GEX **`$-84.3M / 1%`** · `11DEC26` IV `51.9%`, `RR25 = -6.18` | — | **NEGATIVE GAMMA BELOW $60k** |
+| **7. Cost-Basis Thermostat (`MVRV` &amp; Sentiment)** | Holder breakeven defense at Network Realized Price (`$53,048`) | **`MVRV = 1.136`** · Retail Fear &amp; Greed = **`11/100`** | `+1.26σ` | **STRONG VALUE CUSHION (Bullish Floor)** |
+| **8. Fed FOMC / US Treasury TGA / BoJ Carry** | Net Fed Liq (`WALCL - TGA - RRP`), `10Y Real`, `USD/JPY` carry | Net Liq `$5.825T` (`TGA $916.6B`) · `USD/JPY 159.26` | `-0.20σ` | **TIGHT / CARRY WATCH** |
+
+---
+
+## 2. Multi-Horizon Causal Macro + Flow-Controller Price Predictions
+
+### 2A. Post-ETF Institutional Daily Flow PANG (`1d` to `30d`)
+| Horizon | P(Up) | Causal Median | Expected Return | 10% – 90% Corridor | 25%-Touch Low | Per-Controller Net Attribution (`$/BTC`) |
+|---|---:|---:|---:|---|---:|---|
+| **1d** | 47.2% | **$60,362** | -0.11% | $58,738 – $62,050 | $58,811 | `MACRO_CARRY_PULSE`: +151, `PERP_FUNDING_CARRY`: +6, `MSTR_TREASURY_VALVE`: -158, `MINER_HASH_HEALTH`: -57 |
+| **3d** | 39.1% | **$59,805** | -1.03% | $56,938 – $62,959 | $57,211 | `MACRO_CARRY_PULSE`: +12, `PERP_FUNDING_CARRY`: +16, `MSTR_TREASURY_VALVE`: -465, `MINER_HASH_HEALTH`: -154, `ONCHAIN_VALUE_FLOOR`: +8 |
+| **7d (1w)** | 38.5% | **$59,413** | -1.68% | $55,174 – $64,216 | $55,410 | `MACRO_CARRY_PULSE`: -16, `PERP_FUNDING_CARRY`: +34, `MSTR_TREASURY_VALVE`: -649, `MINER_HASH_HEALTH`: -318, `ONCHAIN_VALUE_FLOOR`: +17 |
+| **14d (2w)** | 42.4% | **$59,412** | -1.68% | $53,195 – $66,525 | $53,571 | `MACRO_CARRY_PULSE`: -22, `PERP_FUNDING_CARRY`: +59, `MSTR_TREASURY_VALVE`: -673, `MINER_HASH_HEALTH`: -527, `ONCHAIN_VALUE_FLOOR`: +30 |
+| **30d (1m)** | 44.1% | **$59,204** | -2.02% | $49,963 – $70,129 | $50,634 | `MACRO_CARRY_PULSE`: -24, `PERP_FUNDING_CARRY`: +93, `MSTR_TREASURY_VALVE`: -691, `MINER_HASH_HEALTH`: -778, `ONCHAIN_VALUE_FLOOR`: +47 |
+
+### 2B. Full-Cycle Weekly Macro + Flow PANG (`1w` to `6m`)
+| Horizon | P(Up) | Causal Median | Expected Return | 10% – 90% Corridor | 25%-Touch Low | Per-Controller Net Attribution (`$/BTC`) |
+|---|---:|---:|---:|---|---:|---|
+| **1w** | 44.7% | **$59,935** | -0.81% | $55,654 – $65,541 | $55,918 | `MACRO_LIQ_PULSE`: -236, `MINER_HEALTH`: -190 |
+| **2w** | 43.2% | **$59,441** | -1.63% | $52,767 – $67,918 | $53,148 | `MACRO_LIQ_PULSE`: -267, `MINER_HEALTH`: -548 |
+| **1m (4w)** | 44.5% | **$59,264** | -1.92% | $49,070 – $71,685 | $49,913 | `MACRO_LIQ_PULSE`: -273, `INST_ETF_BASIS_FLOW`: -10, `MINER_HEALTH`: -1099, `VALUATION_THERMOSTAT`: +22 |
+| **3m (13w)** | 44.5% | **$58,237** | -3.62% | $39,317 – $84,565 | $41,836 | `MACRO_LIQ_PULSE`: -281, `INST_ETF_BASIS_FLOW`: -10, `MINER_HEALTH`: -2135, `VALUATION_THERMOSTAT`: +65 |
+| **6m (26w)** | 46.3% | **$58,051** | -3.93% | $32,361 – $99,594 | $35,244 | `MACRO_LIQ_PULSE`: -283, `INST_ETF_BASIS_FLOW`: -10, `MINER_HEALTH`: -2378, `VALUATION_THERMOSTAT`: +90 |
+
+---
+
+## 3. Multi-Actor Counterfactual Scenarios (`do_action` Policy Interventions)
+
+| Horizon | Multi-Actor Scenario | Controlling Entities | Shock Delta | Projected BTC Price |
+|---|---|---|---:|---:|
+| **30d (1m)** | Baseline (Current Measured Controller Trajectory) | Status Quo: TGA=$917B, Stablecoins -$10B/30d, Miners capitulating, MVRV=1.14 floor cushion | +0.00% | **$59,074** (-2.3%) |
+| **30d (1m)** | Bull Pivot: TGA Spend-Down + Fed 50bp Cut + $10B Stablecoin Mint + ETF Inflows | US Treasury + FOMC + Tether/Circle + BlackRock/Fidelity RIAs | +2.98% | **$60,863** (+0.7%) |
+| **30d (1m)** | Seller Exhaustion Rebound: Basis Unwind Complete + Whale Cold-Storage Squeeze + Miner Recovery | CME Basis Hedge Funds + On-Chain Whales + Mining Pools | +8.72% | **$64,455** (+6.5%) |
+| **30d (1m)** | MSTR $3B Convert/ATM Activation + Wirehouse Spot ETF Allocation | Strategy (MSTR) + Wall Street Wirehouses | +2.25% | **$60,417** (-0.0%) |
+| **30d (1m)** | Bear Stress: BoJ Yen-Carry Unwind (USD/JPY-&gt;148) + -$10B Stablecoin Burn + ETF/Miner Flush | Bank of Japan + Stablecoin Redemptions + ETFs + Miners | -11.73% | **$52,534** (-14.0%) |
+| **3m (13w)** | Baseline (Current Measured Controller Trajectory) | Status Quo: TGA=$917B, Stablecoins -$10B/30d, Miners capitulating, MVRV=1.14 floor cushion | +0.00% | **$57,958** (-4.2%) |
+| **3m (13w)** | Bull Pivot: TGA Spend-Down + Fed 50bp Cut + $10B Stablecoin Mint + ETF Inflows | US Treasury + FOMC + Tether/Circle + BlackRock/Fidelity RIAs | +3.93% | **$60,284** (-0.2%) |
+| **3m (13w)** | Seller Exhaustion Rebound: Basis Unwind Complete + Whale Cold-Storage Squeeze + Miner Recovery | CME Basis Hedge Funds + On-Chain Whales + Mining Pools | +11.49% | **$65,013** (+7.3%) |
+| **3m (13w)** | MSTR $3B Convert/ATM Activation + Wirehouse Spot ETF Allocation | Strategy (MSTR) + Wall Street Wirehouses | +0.56% | **$58,286** (-3.6%) |
+| **3m (13w)** | Bear Stress: BoJ Yen-Carry Unwind (USD/JPY-&gt;148) + -$10B Stablecoin Burn + ETF/Miner Flush | Bank of Japan + Stablecoin Redemptions + ETFs + Miners | -15.17% | **$49,802** (-19.3%) |
+
+---
+
+## 4. Walk-Forward Out-of-Sample Perp Backtest (`2025-05-01` → `2026-11-26`)
+
+| Strategy | Effective Leverage | Regime Entries | Total Return | Max Drawdown | Annualized Sharpe |
+|---|---:|---:|---:|---:|---:|
+| `buy_and_hold` | **1.0x** | 1 | **-40.14%** | -54.76% | **-0.58** |
+| `causal_flow_pure_long_short` | **1.0x** | 71 | **-41.85%** | -60.55% | **-0.69** |
+| `causal_flow_pure_long_short` | **2.0x** | 71 | **-73.77%** | -86.54% | **-0.69** |
+| `causal_flow_plus_200sma_regime` | **1.0x** | 47 | **-7.19%** | -37.27% | **0.06** |
+| `causal_flow_plus_200sma_regime` | **1.5x** | 47 | **-18.14%** | -53.72% | **0.05** |
+| `causal_flow_plus_200sma_regime` | **2.0x** | 47 | **-31.59%** | -67.35% | **0.04** |
+| `causal_flow_plus_200sma_regime` | **3.0x** | 47 | **-59.55%** | -85.87% | **0.04** |
+| `causal_flow_plus_200sma_regime` | **5.0x** | 47 | **-93.20%** | -98.59% | **0.03** |
+| `causal_flow_plus_200sma_regime` | **10.0x** | 11 | **-100.00%** | -100.00% | **-9.99** |
+| `causal_flow_plus_200sma_regime` | **15.0x** | 11 | **-100.00%** | -100.00% | **-9.99** |
+</pre>
+    </article>
+  </main>
+  
+<div id='corum-public-bar' style='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;gap:14px;align-items:center;padding:7px 14px;background:#15172e;color:#f3f4fb;font:14px/1.35 system-ui,sans-serif'><span style='flex:1'>CORUM research snapshot, 1 Dec 2026. Research notes produced with AI assistance. Not investment advice. May be wrong or out of date.</span><a href='../reports.html' style='color:#9db4ff'>All reports</a><button type='button' aria-label='Hide this notice' onclick='this.parentNode.remove()' style='background:none;border:1px solid #656b87;color:inherit;border-radius:4px;padding:2px 9px;cursor:pointer'>Hide</button></div><script>if(window.top!==window.self){var b=document.getElementById('corum-public-bar');if(b)b.remove()}</script><script>(function(){var ok=["ai_for_engineers_network.html", "ai_legal_ecosystem_deep_research_report.html", "ai_legal_network.html", "ai_security_cyber_network.html", "ai_security_cybersecurity_ecosystem_deep_research_report.html", "ai_startup_landscape_network.html", "ai_startup_landscape_three_circles_nov2026_report.html", "ai_startup_landscape_three_circles_oct2026_report.html", "ai_startup_systema_site.html", "btc_causal_macro_flow_controller_pang_report.html", "btc_executable_agent_pang_report.html", "btc_pang_perp_outlook_report.html", "btc_political_macro_flow_50k_verdict.html", "btc_whales_halving_mining_mstr_deep_dive.html", "cell_and_gene_network.html", "cell_and_gene_therapies_ecosystem_deep_research_report.html", "corum_ai_for_engineers_deep_dive_report_nov2026.html", "corum_ai_for_engineers_deep_dive_report_oct2026.html", "corum_external_overview_and_economic_trends_oct2026.html", "corum_key_people_impact_database_report.html", "corum_key_people_network.html", "corum_physical_ai_and_robotics_deep_dive_report_nov2026.html", "corum_sector_board_behavior_and_drivers_deep_report.html", "cyrx_cryoport_cgt_cold_chain_monopoly_deep_research_report.html", "defense_ecosystem_network.html", "energy_utilities_grid_ecosystem_deep_research_report.html", "energy_utilities_network.html", "financials_ecosystem_network.html", "financials_private_credit_insurance_ecosystem_deep_research_report.html", "fintech_crypto_blockchain_ecosystem_deep_research_report.html", "fintech_crypto_network.html", "industrials_comms_consumer_reits_ecosystem_deep_research_report.html", "longevity_biotech_ecosystem_deep_research_report.html", "materials_critical_minerals_ecosystem_deep_research_report.html", "materials_ecosystem_network.html", "memory_datacenter_cloud_network.html", "memory_dram_hbm_hyperscaler_cloud_ecosystem_deep_research_report.html", "mxct_maxcyte_electroporation_spl_royalty_engine_deep_research_report.html", "neurodegenerative_diseases_ecosystem_deep_research_report.html", "neurodegenerative_diseases_network.html", "neurodegenerative_network.html", "parkinsons_disease_network.html", "physical_supply_chain_chokepoints_ecosystem_report_nov2026.html", "quantum_ecosystem_deep_research_report.html", "quantum_ecosystem_network.html", "real_economy_network.html", "rice_agent_network.html", "rice_ecosystem_deep_research_report.html", "rice_network.html", "rice_world_model.html", "sector_agents_scenario_analysis.html", "space_ecosystem_deep_research_report.html", "space_ecosystem_network.html", "state_of_global_photonics_manufacturing_and_vietnam_strategy_2026.html", "thermal_acoustic_sensing_ecosystem_deep_research_report.html", "thermal_acoustic_sensing_network.html", "us_government_power_company_network.html", "us_government_secretaries_undersecretaries_congress_company_graph_report.html", "us_healthcare_system_ecosystem_deep_research_report.html", "us_healthcare_system_network.html", "vietnam_law_sme_ai_legal_ecosystem_deep_research_report.html", "vietnam_law_sme_ai_legal_network.html"];document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^(https?:|mailto:|#)/i.test(h))return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;var p=u.pathname.split('/').pop().toLowerCase();if(/\.(html|md)$/.test(p)||p===''){if(/\/reports\//.test(u.pathname)&&ok.indexOf(p)<0){e.preventDefault();a.title='Not published'}}},true)})();</script></body>
+</html>
